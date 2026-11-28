@@ -25,3 +25,7 @@ Each app is a direct-upload Cloudflare Pages project named after its folder. To 
 Or with wrangler: `npx wrangler pages deploy bundle-shop --project-name=bundle-shop`
 
 The other apps and URLs are untouched. The earlier per-app repos are archived and read-only; this repo is the code home for all five apps.
+
+## Updating an app
+
+See UPDATING.md. Standing fleet rule: a new app goes into its category repo as a new folder and deploys from that folder to its own URL; a standalone repo is created only when no category repo fits. This repo's main always equals what is live.
