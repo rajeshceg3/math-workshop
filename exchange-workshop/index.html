@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Exchange Workshop</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='22' width='52' height='24' rx='12' fill='%23c8a271' stroke='%23241a12' stroke-width='3'/%3E%3Ccircle cx='20' cy='34' r='9' fill='%23e8913f' stroke='%23241a12' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="grain" aria-hidden="true"></div>
+
+<header id="topbar">
+  <div id="wordmark">The Exchange Workshop</div>
+</header>
+
+<button id="btn-back" class="pill" aria-label="Back one step">&#8592;</button>
+
+<main id="main">
+  <section id="stage-wrap">
+    <svg id="stage" viewBox="0 0 1200 700" role="img" aria-label="A hand-drawn workshop bench with a bead-packing machine, a rack of bead rolls and a tray of loose beads.">
+      <defs>
+        <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" seed="7" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/>
+        </filter>
+        <radialGradient id="beadG" cx="38%" cy="32%" r="75%">
+          <stop offset="0%" style="stop-color:var(--bead-hi)"/>
+          <stop offset="55%" style="stop-color:var(--bead)"/>
+          <stop offset="100%" style="stop-color:var(--bead-deep)"/>
+        </radialGradient>
+        <linearGradient id="kraftG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" style="stop-color:var(--kraft-hi)"/>
+          <stop offset="100%" style="stop-color:var(--kraft)"/>
+        </linearGradient>
+        <linearGradient id="benchG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" style="stop-color:var(--bench-hi)"/>
+          <stop offset="100%" style="stop-color:var(--bench)"/>
+        </linearGradient>
+      </defs>
+
+      <!-- static scenery, hand-inked -->
+      <g id="scenery" filter="url(#wobble)">
+        <!-- hanging lamp -->
+        <g id="lamp">
+          <line x1="600" y1="0" x2="600" y2="52" class="inkline thin"/>
+          <path d="M560 96 Q600 40 640 96 Z" class="lampshade"/>
+          <ellipse cx="600" cy="98" rx="40" ry="7" class="inkline thin fill-none"/>
+          <circle cx="600" cy="112" r="10" class="bulb"/>
+        </g>
+        <!-- rolls rack on the wall -->
+        <g id="rack">
+          <rect x="52" y="86" width="316" height="244" rx="18" class="rackboard"/>
+          <g id="pegs"></g>
+          <text id="rack-label" x="210" y="364" class="traylabel" text-anchor="middle">tens</text>
+        </g>
+        <!-- packing machine -->
+        <g id="machine">
+          <path d="M512 128 L688 128 L656 196 L544 196 Z" class="hopper"/>
+          <rect x="498" y="196" width="204" height="240" rx="20" class="machinebody"/>
+          <rect x="528" y="226" width="144" height="120" rx="12" class="machinewindow"/>
+          <rect id="stamp" x="556" y="238" width="88" height="34" rx="8" class="stamphead"/>
+          <g id="crankwheel">
+            <circle cx="600" cy="396" r="20" class="crank"/>
+            <line x1="600" y1="396" x2="618" y2="384" class="inkline thin"/>
+          </g>
+          <path d="M470 300 Q480 288 498 296 L498 330 Q478 334 466 322 Z" class="chute"/>
+        </g>
+        <!-- bench -->
+        <g id="bench">
+          <rect x="28" y="428" width="1144" height="34" rx="14" class="benchtop"/>
+          <rect x="48" y="460" width="1104" height="238" rx="16" class="benchfront"/>
+          <line x1="90" y1="520" x2="1110" y2="520" class="woodline"/>
+          <line x1="90" y1="600" x2="1110" y2="600" class="woodline"/>
+        </g>
+        <!-- ones tray -->
+        <g id="tray">
+          <rect x="788" y="452" width="372" height="168" rx="20" class="traybox"/>
+          <g id="slots"></g>
+          <text id="tray-label" x="974" y="652" class="traylabel" text-anchor="middle">ones</text>
+        </g>
+        <!-- order crate -->
+        <g id="crate" class="hidden">
+          <rect x="470" y="478" width="240" height="150" rx="14" class="cratebox"/>
+          <line x1="470" y1="528" x2="710" y2="528" class="inkline thin"/>
+          <text id="crate-label" x="590" y="472" class="cratelabel" text-anchor="middle"></text>
+          <g id="crate-beads"></g>
+        </g>
+      </g>
+
+      <!-- dynamic layers -->
+      <rect id="spillmat" class="hidden" x="14" y="352" width="732" height="304" rx="24"/>
+      <g id="rolls"></g>
+      <g id="beads"></g>
+      <g id="fx"></g>
+      <g id="tags"></g>
+    </svg>
+    <div id="bignumber" class="hidden" aria-hidden="true"></div>
+    <div id="card" class="hidden" aria-hidden="true"></div>
+  </section>
+
+  <section id="side">
+    <p id="line" role="status"></p>
+    <p id="cue"></p>
+    <div id="tokens" class="hidden"></div>
+  </section>
+</main>
+
+<nav id="dock" aria-label="Steps">
+  <button id="btn-next" aria-label="Next step"><span class="word">Next</span><span class="arr" aria-hidden="true">&#8594;</span></button>
+</nav>
+
+<div id="overlay" class="hidden">
+  <button id="overlay-back" class="pill backpill" aria-label="Back to the bench">&#8592;</button>
+  <div id="overlay-inner">
+    <div id="overlay-q"></div>
+    <div id="overlay-tokens"></div>
+    <div id="overlay-note"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

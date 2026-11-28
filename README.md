@@ -1,6 +1,6 @@
 # Math Workshop
 
-Five tactile math apps for ages 7 to 10. One folder per app; each app keeps its own Cloudflare Pages project and its own live URL.
+Six tactile math apps for ages 7 to 10. One folder per app; each app keeps its own Cloudflare Pages project and its own live URL.
 
 | Folder | App | Topic | Live URL |
 | --- | --- | --- | --- |
@@ -9,6 +9,7 @@ Five tactile math apps for ages 7 to 10. One folder per app; each app keeps its 
 | array-maker/ | Array Maker | multiplication | https://array-maker.pages.dev/ |
 | make-change/ | Make Change | money | https://make-change.pages.dev/ |
 | clock-reader/ | Clock Reader | time | https://clock-reader.pages.dev/ |
+| exchange-workshop/ | Exchange Workshop | place value (trading) | https://exchange-workshop.vercel.app/ |
 
 ## Structure
 
@@ -16,7 +17,7 @@ Each app folder holds exactly the files its live site serves: index.html, styles
 
 ## Deploy one app (its URL stays the same)
 
-Each app is a direct-upload Cloudflare Pages project named after its folder. To publish changes to one app:
+Each Pages app is a direct-upload Cloudflare Pages project named after its folder. Exchange Workshop is a Vercel project (not git-connected): deploy its folder with the Vercel CLI linked to the existing exchange-workshop project. To publish changes to one app:
 
 1. Zip the folder's contents, not the folder itself:
    `cd bundle-shop && zip -r ../bundle-shop.zip . && cd ..`
@@ -24,7 +25,7 @@ Each app is a direct-upload Cloudflare Pages project named after its folder. To 
 
 Or with wrangler: `npx wrangler pages deploy bundle-shop --project-name=bundle-shop`
 
-The other apps and URLs are untouched. The earlier per-app repos are archived and read-only; this repo is the code home for all five apps.
+The other apps and URLs are untouched. The earlier per-app repos are archived and read-only; this repo is the code home for all six apps.
 
 ## Updating an app
 

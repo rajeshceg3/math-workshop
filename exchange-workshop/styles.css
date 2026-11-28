@@ -1,0 +1,361 @@
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/Fraunces-500.ttf) format('truetype')}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/Fraunces-700.ttf) format('truetype')}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/Fraunces-900.ttf) format('truetype')}
+@font-face{font-family:'Karla';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/Karla-400.ttf) format('truetype')}
+@font-face{font-family:'Karla';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/Karla-600.ttf) format('truetype')}
+@font-face{font-family:'Karla';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/Karla-700.ttf) format('truetype')}
+/* The Exchange Workshop — night-bench dark + warm paper day.
+   Palette traced to: oiled walnut workbench, brass hand-press fittings,
+   amber glass seed beads, kraft-paper rolls tied with twine, pencil on kraft tags. */
+
+:root{
+  --font-display:"Fraunces",Georgia,"Iowan Old Style",serif;
+  --font-body:"Karla",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --settle:cubic-bezier(.25,.9,.3,1);
+}
+html[data-theme="dark"]{
+  --bg:#241a12; --bg2:#2e2216; --panel:#2e2216;
+  --ink:#f2e6d0; --ink-dim:#c4ae8d;
+  --brass:#e2a85c; --brass-deep:#8a5a17;
+  --bead:#e8913f; --bead-hi:#ffd9a0; --bead-deep:#a3541a;
+  --kraft:#c8a271; --kraft-hi:#e0c096; --twine:#8f6c48;
+  --bench:#3a2b1c; --bench-hi:#4a3823;
+  --machine:#54402a; --window:#1d1409;
+  --btn-ink:#241a12;
+  --lesson-action:#e8913f; --lesson-action-ink:#241a12; --lesson-action-shadow:#a3541a;
+  --lesson-action-off:#4a3823; --lesson-action-off-ink:#e0c096; --lesson-action-off-shadow:#2e2216; --lesson-action-focus:#ffd9a0;
+  --shadow:rgba(0,0,0,.45);
+  --grain-op:.07; --grain-blend:overlay;
+}
+html[data-theme="paper"]{
+  --bg:#f4ead6; --bg2:#eee0c4; --panel:#fbf5e7;
+  --ink:#43301f; --ink-dim:#6d5844;
+  --brass:#8a5a17; --brass-deep:#6e4711;
+  --bead:#d97e2b; --bead-hi:#f2b267; --bead-deep:#9c5413;
+  --kraft:#c19a6b; --kraft-hi:#d8bc93; --twine:#8a6845;
+  --bench:#e5d3ae; --bench-hi:#efe0bd;
+  --machine:#caa96f; --window:#f8efdc;
+  --btn-ink:#f8efdc;
+  --lesson-action:#9c5413; --lesson-action-ink:#fbf5e7; --lesson-action-shadow:#6e3a0c;
+  --lesson-action-off:#e5d3ae; --lesson-action-off-ink:#5e4a37; --lesson-action-off-shadow:#b79c6a; --lesson-action-focus:#43301f;
+  --shadow:rgba(90,60,20,.25);
+  --grain-op:.08; --grain-blend:multiply;
+}
+
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--font-body);
+  overflow:hidden;
+  transition:background .5s var(--settle), color .5s var(--settle);
+}
+
+#grain{
+  position:fixed; inset:0; pointer-events:none; z-index:40;
+  opacity:var(--grain-op); mix-blend-mode:var(--grain-blend);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- top bar ---------- */
+#topbar{
+  position:fixed; top:0; left:0; right:0; z-index:30;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:14px 18px; pointer-events:none;
+}
+#wordmark{
+  font-family:var(--font-display); font-weight:700; font-size:17px;
+  letter-spacing:.02em; color:var(--ink-dim); pointer-events:auto;
+}
+.pill{
+  width:38px; height:38px; border-radius:50%;
+  border:1.5px solid var(--ink-dim); background:transparent; color:var(--ink-dim);
+  font-family:var(--font-body); font-size:15px; font-weight:700;
+  cursor:pointer; display:grid; place-items:center;
+  transition:transform .25s var(--spring), color .3s, border-color .3s, opacity .3s;
+}
+.pill:hover{transform:scale(1.1)}
+.pill:active{transform:scale(.92)}
+.pill.off{opacity:.45}
+
+/* ---------- layout ---------- */
+#main{
+  height:100%; display:flex; flex-direction:column;
+  padding:56px 12px 118px;
+}
+#stage-wrap{
+  position:relative; flex:1 1 auto; min-height:0;
+  display:grid; place-items:center;
+}
+#stage{width:100%; height:100%; max-height:62vh}
+#side{
+  flex:0 0 auto; display:flex; flex-direction:column; align-items:center;
+  gap:8px; padding:6px 8px 0; text-align:center; min-height:96px;
+}
+#line{
+  margin:0; font-family:var(--font-display); font-weight:700;
+  font-size:clamp(19px,2.4vh + 12px,26px); line-height:1.25;
+  max-width:34ch; min-height:1.25em;
+  transition:opacity .18s var(--settle);
+}
+#cue{
+  margin:0; font-size:15px; font-weight:600; color:var(--ink-dim);
+  min-height:1.2em; transition:opacity .4s var(--settle);
+}
+#cue.gone{opacity:0}
+
+/* tokens (tap choices, never a dropdown) */
+#tokens{display:flex; gap:10px; flex-wrap:wrap; justify-content:center}
+#tokens.hidden{display:none}
+.token{
+  font-family:var(--font-display); font-weight:700; font-size:16px;
+  padding:12px 20px; border-radius:16px; cursor:pointer;
+  border:2px solid var(--brass); color:var(--ink); background:transparent;
+  transition:transform .3s var(--spring), background .3s, opacity .3s;
+  animation:tokenin .5s var(--spring) backwards;
+}
+.token:nth-child(2){animation-delay:.09s}
+.token:nth-child(3){animation-delay:.18s}
+@keyframes tokenin{from{opacity:0; transform:translateY(14px) scale(.94)}}
+.token:hover{transform:translateY(-2px)}
+.token:active{transform:scale(.95)}
+.token.picked{background:var(--brass); color:var(--btn-ink)}
+.token.wrong{opacity:.4; pointer-events:none}
+
+/* ---------- dock: Next first, badge clearance 196px right ---------- */
+#dock{
+  position:fixed; left:76px; right:196px; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:30;
+  display:flex; align-items:center;
+}
+#btn-back{
+  position:fixed; left:16px; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:30;
+  width:46px; height:46px;
+}
+#btn-next{
+  flex:1 1 auto; min-width:0; height:62px; border:none; border-radius:20px;
+  background:var(--lesson-action); color:var(--lesson-action-ink);
+  font-family:var(--font-display); font-weight:900; font-size:19px;
+  letter-spacing:.01em; cursor:pointer;
+  box-shadow:0 6px 0 var(--lesson-action-shadow), 0 10px 24px var(--shadow);
+  transition:transform .18s var(--spring), box-shadow .18s var(--spring), opacity .3s, filter .3s;
+}
+#btn-next .arr{margin-left:10px; display:inline-block; transition:transform .3s var(--spring)}
+/* very small phones: 196px badge clearance leaves <100px for Next, so it becomes an arrow pill */
+@media (max-width:385px){
+  #dock{left:70px}
+  #btn-next .word{display:none}
+  #btn-next .arr{margin-left:0}
+}
+#btn-next:hover .arr{transform:translateX(5px)}
+#btn-next:active{transform:translateY(4px) scale(.98); box-shadow:0 2px 0 var(--lesson-action-shadow), 0 4px 10px var(--shadow)}
+#btn-next:focus-visible, #overlay .bigfinish:focus-visible{outline:3px solid var(--lesson-action-focus); outline-offset:3px}
+#btn-next.locked{background:var(--lesson-action-off); color:var(--lesson-action-off-ink); border:2px dashed var(--lesson-action-off-ink); opacity:1; filter:none; pointer-events:none; box-shadow:0 2px 0 var(--lesson-action-off-shadow)}
+#btn-next.pulse{animation:nextpulse 1.6s var(--settle) infinite}
+#btn-next.pulse:active{animation:none; transform:translateY(4px) scale(.98)}
+@keyframes nextpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.dock-small{flex:0 0 auto; width:46px; height:46px}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important; transition:none!important}
+}
+
+/* ---------- svg scene ---------- */
+.inkline{stroke:var(--ink); stroke-width:3; stroke-linecap:round; fill:none}
+.inkline.thin{stroke-width:2}
+.fill-none{fill:none}
+.woodline{stroke:var(--twine); stroke-width:2; opacity:.35; stroke-linecap:round}
+.lampshade{fill:var(--brass); stroke:var(--ink); stroke-width:2.5}
+.bulb{fill:var(--bead-hi); opacity:.9}
+html[data-theme="dark"] .bulb{filter:drop-shadow(0 0 14px var(--bead-hi))}
+.rackboard{fill:var(--bg2); stroke:var(--ink); stroke-width:2.5}
+.machinebody{fill:var(--machine); stroke:var(--ink); stroke-width:3}
+.machinewindow{fill:var(--window); stroke:var(--ink); stroke-width:2.5}
+.stamphead{fill:var(--brass); stroke:var(--ink); stroke-width:2}
+#crankwheel{transform-origin:600px 396px; transform-box:view-box}
+.crank{fill:var(--brass); stroke:var(--ink); stroke-width:2.5}
+.hopper{fill:var(--kraft); stroke:var(--ink); stroke-width:2.5}
+.chute{fill:var(--kraft); stroke:var(--ink); stroke-width:2.5}
+.benchtop{fill:var(--bench-hi); stroke:var(--ink); stroke-width:3}
+.benchfront{fill:var(--bench); stroke:var(--ink); stroke-width:2.5}
+.traybox{fill:var(--bg2); stroke:var(--ink); stroke-width:3}
+.traybox.full{stroke:var(--brass); stroke-width:4}
+.slotcircle{fill:none; stroke:var(--ink-dim); stroke-width:1.6; stroke-dasharray:5 6; opacity:.6}
+html[data-theme="paper"] .slotcircle{opacity:.9}
+.finale-anim{display:block; margin:0 auto 18px; width:min(320px,80vw)}
+.traylabel{
+  font-family:var(--font-display); font-weight:700; font-size:26px;
+  fill:var(--ink-dim); opacity:0; transition:opacity .6s var(--settle);
+}
+.traylabel.on{opacity:1}
+.cratebox{fill:var(--kraft); stroke:var(--ink); stroke-width:3}
+.cratelabel{font-family:var(--font-display); font-weight:900; font-size:24px; fill:var(--ink)}
+#crate{transition:transform .5s var(--spring), opacity .4s}
+#crate.hidden{transform:translateY(40px); opacity:0; pointer-events:none}
+
+.bead{cursor:pointer}
+.bead .face{stroke:var(--ink); stroke-width:2}
+.tag{
+  font-family:var(--font-display); font-weight:700; font-size:20px; fill:var(--brass);
+  pointer-events:none;
+}
+.rollbody{stroke:var(--ink); stroke-width:2.5}
+.roll{cursor:pointer}
+.rollten{opacity:0; transition:opacity .6s var(--settle)}
+body[data-named="1"] .rollten{opacity:1}
+.rolldot{
+  font-family:var(--font-display); font-weight:900; font-size:22px; fill:var(--btn-ink);
+  pointer-events:none;
+}
+.pulse-ring{fill:none; stroke:var(--brass); stroke-width:4; opacity:0; pointer-events:none}
+.pulsing .pulse-ring{animation:ringpulse 1.3s ease-out infinite}
+@keyframes ringpulse{0%{opacity:.9; transform:scale(.7)}100%{opacity:0; transform:scale(1.5)}}
+.particle{pointer-events:none}
+.spark{stroke:var(--brass); stroke-width:3; stroke-linecap:round}
+.digit-pop{transition:transform .4s var(--spring), opacity .4s}
+
+/* big number reveal */
+#bignumber{
+  position:absolute; top:6%; left:50%; transform:translateX(-50%);
+  font-family:var(--font-display); font-weight:900;
+  font-size:clamp(54px,9vw,110px); color:var(--brass);
+  text-shadow:0 4px 0 var(--shadow); pointer-events:none;
+  transition:opacity .5s var(--settle);
+}
+#bignumber.hidden{opacity:0}
+#bignumber .d{display:inline-block; transition:transform .45s var(--spring)}
+#bignumber .d.lit{transform:scale(1.25); color:var(--ink)}
+
+/* column card (kraft tag) */
+#card{
+  position:absolute; right:2%; bottom:4%;
+  font-family:var(--font-display); font-weight:700;
+  background:var(--kraft); color:#3a2a16;
+  border:2px solid var(--twine); border-radius:14px;
+  padding:10px 18px; font-size:30px; line-height:1.15;
+  box-shadow:0 8px 20px var(--shadow);
+  transform:rotate(-2deg);
+  transition:opacity .4s var(--settle), transform .5s var(--spring);
+  white-space:pre; text-align:right;
+}
+#card.hidden{opacity:0; transform:rotate(-2deg) translateY(20px); pointer-events:none}
+#card .carry{color:#8a4a12; font-size:20px; vertical-align:super}
+#card .rule{display:block; width:100%; border-top:3px solid currentColor; margin:2px 0; height:0}
+
+/* phone: the lamp crowds the machine, so it steps out */
+/* phone: the card leaves the scene and joins the reading flow */
+@media (max-width:899px){
+  #stage-wrap{display:contents}
+  #card{position:static; margin:10px auto 0; font-size:24px}
+  #card.hidden{display:none}
+  #lamp{display:none}
+}
+
+/* ---------- overlay (question-alone, finale) ---------- */
+#overlay{
+  position:fixed; inset:0; z-index:35; display:grid; place-items:center;
+  background:var(--bg); transition:opacity .45s var(--settle);
+}
+#overlay.hidden{opacity:0; pointer-events:none}
+body.overlay-next #dock{z-index:40}
+#overlay-inner{max-width:560px; padding:24px; text-align:center}
+#overlay-q{
+  font-family:var(--font-display); font-weight:900;
+  font-size:clamp(28px,4.5vh + 14px,44px); line-height:1.15;
+}
+#overlay-tokens{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:28px}
+#overlay-note{margin-top:22px; color:var(--ink-dim); font-size:16px; min-height:1.3em}
+#overlay .finale-word{
+  font-family:var(--font-display); font-weight:900;
+  font-size:clamp(34px,6vh + 16px,58px); color:var(--brass);
+}
+#overlay .finale-sub{margin-top:14px; font-size:17px; color:var(--ink-dim); max-width:38ch; margin-inline:auto}
+#overlay .finale-actions{margin-top:30px; display:flex; flex-direction:column; gap:14px; align-items:center}
+#overlay .bigfinish{
+  height:60px; padding:0 34px; border:none; border-radius:18px; cursor:pointer;
+  background:var(--lesson-action); color:var(--lesson-action-ink);
+  font-family:var(--font-display); font-weight:900; font-size:20px;
+  box-shadow:0 6px 0 var(--lesson-action-shadow), 0 10px 24px var(--shadow);
+  transition:transform .18s var(--spring), box-shadow .18s var(--spring);
+}
+#overlay .bigfinish:active{transform:translateY(4px) scale(.98); box-shadow:0 2px 0 var(--lesson-action-shadow)}
+#overlay .backpill{position:fixed; top:14px; left:18px; z-index:37}
+#overlay .quiet{
+  background:none; border:none; color:var(--ink-dim); font-size:15px;
+  font-weight:600; cursor:pointer; text-decoration:underline; text-underline-offset:4px;
+}
+
+
+/* ---------- desktop ---------- */
+@media (min-width:900px){
+  #main{
+    flex-direction:row; align-items:center; gap:24px;
+    padding:70px 48px 120px;
+  }
+  #stage-wrap{flex:1 1 auto; height:100%}
+  #stage{max-height:none; height:100%}
+  #side{
+    flex:0 0 380px; align-items:flex-start; text-align:left;
+    gap:14px; min-height:0;
+  }
+  #line{font-size:30px; max-width:22ch}
+  #cue{font-size:17px}
+  #tokens{justify-content:flex-start}
+  #dock{
+    left:auto; right:196px; bottom:34px; width:min(480px,42vw);
+  }
+  #btn-back{left:48px; bottom:40px}
+  #btn-next{height:68px; font-size:23px}
+  #wordmark{font-size:19px}
+  #card{position:absolute; right:5%; top:8%; left:auto; bottom:auto; transform:rotate(1.5deg)}
+  #card.hidden{transform:rotate(1.5deg) translateY(-12px)}
+  #bignumber{top:1%; left:58%; transform:none}
+}
+
+/* 14px floor for SVG text on the phone layout (--fs14 is 0 on desktop, so desktop is unchanged) */
+.tag{font-size:max(20px, var(--fs14,0px))}
+.rolldot{font-size:max(22px, calc(var(--fs14,0px) / .8))}
+#tray .traylabel{font-size:max(26px, calc(var(--fs14,0px) * 1.05))}
+#rack .traylabel{font-size:max(26px, calc(var(--fs14,0px) * 1.05))}
+.cratelabel{font-size:max(24px, calc(var(--fs14,0px) / .8))}
+/* back is a plain 46px circle */
+.pill{width:46px; height:46px}
+#overlay .quiet{min-height:44px; padding:0 8px}
+@media (max-width:899px){ #overlay-inner{padding:20px 20px 112px} #overlay-tokens{margin-top:18px; gap:10px} #overlay-note{margin-top:12px} #overlay-q{font-size:clamp(24px,4vh + 12px,36px)} }
+@media (max-width:899px) and (max-height:700px){
+  #stage{max-height:44vh}
+  #card{font-size:20px; padding:6px 14px; margin-top:4px}
+  #bignumber{font-size:clamp(40px,8vw,64px)}
+  #overlay{place-items:start center; overflow:auto}
+  #overlay-inner{padding-top:64px}
+  #overlay .finale-word{font-size:30px}
+  #overlay .finale-sub{font-size:15px; margin-top:8px}
+  #overlay .finale-actions{margin-top:14px; gap:6px}
+  #overlay .finale-anim{margin-bottom:6px; width:min(240px,70vw)}
+}
+@media (max-width:899px) and (max-height:700px){
+  #overlay-q{font-size:clamp(22px,2.6vh + 8px,30px)}
+  #overlay-inner{padding-top:60px}
+  #overlay-tokens .token{padding:9px 16px; min-height:44px}
+}
+@media (max-width:899px){ #bignumber{top:30px} }
+@media (max-width:899px){ #bignumber{top:44px} }
+
+/* gate cc5: on short phones the column card sits beside the caption, so the scene keeps its height and its 14px text floor */
+@media (max-width:899px) and (max-height:700px){
+  #main:has(#card:not(.hidden)){display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; column-gap:8px; align-items:center}
+  #main:has(#card:not(.hidden)) #stage{grid-column:1 / -1; grid-row:1; max-height:none; min-height:0}
+  #main:has(#card:not(.hidden)) #card{grid-column:1; grid-row:2; margin:0; font-size:20px; padding:6px 12px}
+  #main:has(#card:not(.hidden)) #side{grid-column:2; grid-row:2; min-height:0; padding:0; align-items:flex-start; text-align:left}
+  #main:has(#card:not(.hidden)) #line{font-size:20px; line-height:1.25; max-width:none}
+}
+/* the pulse must not outrank the pressed translate */
+@media (max-width:899px){
+  /* the big numeral rides in the title band, clear of the rack and the machine; roll faces drop their tiny "10" (the rack says tens) */
+  #bignumber{position:fixed; top:6px; right:14px; left:auto; transform:none; font-size:40px; line-height:1; z-index:5}
+  .rollten{display:none}
+}
+/* gate cc6: spill cloth under the counting beads on phones */
+#spillmat{fill:var(--bench);stroke:var(--twine);stroke-width:2.5;stroke-dasharray:10 7;opacity:.97}
+html[data-theme="paper"] #spillmat{fill:var(--kraft-hi)}
+#spillmat.hidden{display:none}

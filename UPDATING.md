@@ -6,7 +6,7 @@ Update loop for any app:
 
 1. Pull this repo. Re-verify the folder still equals live before editing: `scripts/verify-live.sh <folder> <live-url>` (catches drift if someone touched the live site directly).
 2. Edit the folder. Gate the change (the fleet's two independent design gates).
-3. Deploy from the folder: `npx wrangler pages deploy <folder> --project-name=<folder> --branch=main` with the fleet Cloudflare token. All five projects are direct-upload Cloudflare Pages; bundle-shop sits on the main Cloudflare account, the other four on the Pages Overflow account (deploy those through the dashboard: Workers and Pages, pick the project, Create deployment, upload a zip of the folder's contents; the current token cannot see the Overflow account).
+3. Deploy from the folder (Exchange Workshop: `npx vercel deploy --prod` inside the folder, linked to the existing exchange-workshop Vercel project): `npx wrangler pages deploy <folder> --project-name=<folder> --branch=main` with the fleet Cloudflare token. All five projects are direct-upload Cloudflare Pages; bundle-shop sits on the main Cloudflare account, the other four on the Pages Overflow account (deploy those through the dashboard: Workers and Pages, pick the project, Create deployment, upload a zip of the folder's contents; the current token cannot see the Overflow account).
 4. Verify live bytes match the folder: `scripts/verify-live.sh <folder> <live-url>`. If anything mismatches, redeploy; do not commit until live == folder.
 5. Commit and push this repo.
 
@@ -21,3 +21,4 @@ Proven 2026-11-28: bundle-shop deployed from this repo's folder with wrangler; 7
 | array-maker/ | Array Maker | https://array-maker.pages.dev/ | Cloudflare Pages (Overflow) | array-maker | direct upload |
 | make-change/ | Make Change | https://make-change.pages.dev/ | Cloudflare Pages (Overflow) | make-change | direct upload |
 | clock-reader/ | Clock Reader | https://clock-reader.pages.dev/ | Cloudflare Pages (Overflow) | clock-reader | direct upload |
+| exchange-workshop/ | Exchange Workshop | https://exchange-workshop.vercel.app/ | Vercel | exchange-workshop | Vercel CLI deploy of folder (project not git-connected; checked 2026-11-28) |
