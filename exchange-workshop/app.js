@@ -42,10 +42,13 @@ const Sound = (() => {
 
 /* ---------- theme ---------- */
 const Theme = (() => {
-  const mq = window.matchMedia("(prefers-color-scheme: dark)");
-  const apply = () => { document.documentElement.dataset.theme = params.get("mode") || (mq.matches ? "dark" : "paper"); };
+  /* light (paper) by default; only a URL choice or a saved choice turns dark on */
+  const apply = () => {
+    let saved = "";
+    try { saved = localStorage.getItem("ew-theme") || ""; } catch (e) {}
+    document.documentElement.dataset.theme = params.get("mode") || saved || "paper";
+  };
   apply();
-  if (mq.addEventListener) mq.addEventListener("change", apply); else if (mq.addListener) mq.addListener(apply);
   return {};
 })();
 

@@ -11,8 +11,8 @@ const scatter = makeScatter();
 
 /* theme */
 const tbtn = $('theme-toggle');
-function setTheme(d) { root.dataset.theme = d ? 'dark' : 'light'; tbtn.setAttribute('aria-pressed', String(d)); const l = d ? 'Switch to light' : 'Switch to dark'; tbtn.setAttribute('aria-label', l); tbtn.title = l; tbtn.textContent = d ? '☀' : '☾'; }
-setTheme(matchMedia('(prefers-color-scheme: dark)').matches);
+function setTheme(d) { root.dataset.theme = d ? 'dark' : 'light'; try { localStorage.setItem('bs-theme', d ? 'dark' : 'light'); } catch (e) {} tbtn.setAttribute('aria-pressed', String(d)); const l = d ? 'Switch to light' : 'Switch to dark'; tbtn.setAttribute('aria-label', l); tbtn.title = l; tbtn.textContent = d ? '☀' : '☾'; }
+setTheme((() => { try { return localStorage.getItem('bs-theme') === 'dark'; } catch (e) { return false; } })());
 tbtn.addEventListener('click', () => setTheme(root.dataset.theme !== 'dark'));
 
 /* the machine: a drawn Bundling Press on a bench. Seeds are built once, then only moved */
