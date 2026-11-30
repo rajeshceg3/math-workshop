@@ -21,4 +21,4 @@ Proven 2026-11-28: bundle-shop deployed from this repo's folder with wrangler; 7
 | array-maker/ | Array Maker | https://array-maker.pages.dev/ | Cloudflare Pages (Overflow) | array-maker | direct upload |
 | make-change/ | Make Change | https://make-change.pages.dev/ | Cloudflare Pages (Overflow) | make-change | direct upload |
 | clock-reader/ | Clock Reader | https://clock-reader.pages.dev/ | Cloudflare Pages (Overflow) | clock-reader | direct upload |
-| exchange-workshop/ | Exchange Workshop | https://exchange-workshop.vercel.app/ | Vercel | exchange-workshop | Vercel CLI deploy of folder (project not git-connected; checked 2026-11-28) |
+| exchange-workshop/ | Exchange Workshop | https://exchange-workshop.vercel.app/ | Vercel | exchange-workshop | Vercel CLI deploy from a PARENT dir containing exchange-workshop/ (project Root Directory setting is "exchange-workshop"); use the instinct-shelf-globe API token - the fleet CLI token has no quiet-workshop-7n8 team access (updated 2026-11-30) |

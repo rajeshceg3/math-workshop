@@ -15,7 +15,7 @@ const params = new URLSearchParams(location.search);
 
 /* ---------- sound (synthesized, starts after first tap, mute remembered) ---------- */
 const Sound = (() => {
-  let ctx = null, muted = localStorage.getItem("ew-mute") === "1";
+  let ctx = null, muted = localStorage.getItem("ew-mute") !== "0";
   function ac(){ if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); return ctx; }
   function blip(freq, dur, type, gain, slide){
     if (muted) return;
@@ -39,6 +39,12 @@ const Sound = (() => {
     toggle(){ muted = !muted; localStorage.setItem("ew-mute", muted ? "1" : "0"); return muted; }
   };
 })();
+
+/* ---------- mute control (Blueprint shell pattern) ---------- */
+const MUTE_BTN = document.querySelector("#mute");
+function paintMute(){ MUTE_BTN.classList.toggle("off", Sound.muted); MUTE_BTN.setAttribute("aria-pressed", String(Sound.muted)); MUTE_BTN.setAttribute("aria-label", Sound.muted ? "Sound is off, tap to unmute" : "Sound is on, tap to mute"); }
+MUTE_BTN.addEventListener("click", () => { Sound.toggle(); paintMute(); if (!Sound.muted) Sound.tick(); });
+paintMute();
 
 /* ---------- theme ---------- */
 const Theme = (() => {
