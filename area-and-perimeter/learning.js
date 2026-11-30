@@ -40,6 +40,7 @@ export const steps = [
     act: 'Lay the tiles', done: 'I saw it',
     frames: [
       { rects: [G(5, 2)], read: '5 wide, 2 tall', cap: 'An empty garden, 5 wide and 2 tall.' },
+      { rects: [G(5, 2, { fill: 5 })], read: '1 row is 5', cap: 'One row takes 5 tiles.' },
       { rects: [G(5, 2, { fill: 10 })], read: 'Area is 10', cap: 'Two rows of 5 make 10 tiles.' }
     ] },
   { key: 'same', name: 'Same area',

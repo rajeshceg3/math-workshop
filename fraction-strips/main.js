@@ -36,7 +36,8 @@ new ResizeObserver(fit).observe(svg);
 
 /* the trail is one control: current topic plus a list of all topics, 44px rows */
 const mq = matchMedia('(orientation: landscape) and (max-height: 520px)');
-function placeTrail() { const t = $('trail'), b = $('back'), hd = document.querySelector('header'); if (mq.matches) { hd.insertBefore(t, tbtn); hd.insertBefore(b, hd.firstChild); } else { $('panel').insertBefore(t, $('words')); $('bar').insertBefore(b, $('bar').firstChild); } }
+function placeTrail() { const t = $('trail'), b = $('back'), hd = document.querySelector('header'); if (mq.matches) { hd.insertBefore(t, tbtn); hd.insertBefore(b, hd.firstChild); } else { $('panel').insertBefore(t, $('words')); $('bar').insertBefore(b, $('bar').firstChild); }
+  const cap = $('cap'); if (mq.matches) $('panel').insertBefore(cap, $('bar')); else $('stage').append(cap); }
 mq.addEventListener('change', placeTrail); placeTrail();
 const ui = { q: $('q'), coach: $('coach'), chips: $('chips'), act: $('act'), next: $('next'), back: $('back'), cap: $('cap'), trail: $('trail'), topic: $('topic'), topics: $('topics') };
 const show = (e, on) => { e.hidden = !on; };

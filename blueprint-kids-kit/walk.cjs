@@ -27,6 +27,17 @@ for(const dark of [false,true])for(const [w,h] of SIZES){
    const svg=document.getElementById('machine');const gb=svg.getBoundingClientRect();
    const ruler=svg.querySelector('.nl-ruler,.fs-rack,.ap-plot');
    const top=Math.round(gb.top-m.top),bot=Math.round(m.bottom-gb.bottom);
+   const hd=document.querySelector('header').getBoundingClientRect();
+   const stR=document.getElementById('stage').getBoundingClientRect();
+   const side=stR.right<vw*0.6&&stR.bottom>vh*0.5&&vw>vh*1.1&&!(vw<=899&&vh>520)||(vw>=900&&vh>520);
+   const ids=['stage','trail','cap','words','chips','bar'];
+   let blocks=ids.map(i=>document.getElementById(i)).filter(e=>e&&!e.hidden&&!e.closest('[hidden]')).map(e=>e.getBoundingClientRect()).filter(r=>r.height>0&&r.width>0);
+   if(vw>vh*1.1){const colL=stR.right;blocks=blocks.filter(r=>r.left>=colL-1);}
+   blocks.sort((a,b)=>a.top-b.top);
+   const topEdge=hd.bottom;let gaps=[],prev=topEdge;
+   const desk=vw>=900&&vh>520;blocks.forEach((r,i)=>{if(!(desk&&i===0))gaps.push(r.top-prev);prev=Math.max(prev,r.bottom)});if(!desk)gaps.push(vh-prev);
+   const mx=Math.round(Math.max(...gaps));
+   if(mx>60)bad.push('band '+mx);
    return {bad,top,bot,stageH:Math.round(st.height)};
   });
   checks++; if(r.bad.length){fails++;log.push(tag+' '+label+' '+r.bad.join('; '))}
@@ -56,5 +67,5 @@ for(const dark of [false,true])for(const [w,h] of SIZES){
  if(errs.length){fails++;log.push(tag+' console '+errs.join('|'))}
  await ctx.close();
 }
-console.log('checks',checks,'fails',fails);console.log(log.slice(0,40).join('\n'));
+console.log('checks',checks,'fails',fails);console.log(log.slice(0,200).join('\n'));
 await b.close();srv.close();})();

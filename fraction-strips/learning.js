@@ -37,7 +37,7 @@ export const steps = [
       'The parts are different sizes, so compare in eighths. 3/4 is 6/8, which is more than 5/8.',
       'In eighths, 3/4 is 6/8 and the other is 5/8. Six is not equal to five, so 3/4 is more.'
     ],
-    act: 'Cut quarters into eighths', done: 'I saw it',
+    act: 'Cut into eighths', done: 'I saw it',
     frames: [
       { rows: [R(4, 3), R(8, 5)], read: '3/4 and 5/8', cap: 'The parts are different sizes.' },
       { rows: [R(8, 6, '3/4'), R(8, 5)], line: 6 / 8, read: '3/4 is 6/8', cap: 'Each quarter is cut in two: 3/4 is 6/8.' },

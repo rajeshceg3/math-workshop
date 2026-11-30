@@ -36,10 +36,10 @@ export function createScene(svg) {
     }
     (f.mark || []).forEach((v) => marks.append(el('circle', { cx: X(v), cy: 178, r: 6, class: 'nl-mark' })));
     const ax = X(f.at);
-    marker.style.transform = `translate(${ax}px, 160px)`;
+    marker.style.transform = `translate(${ax}px, 168px)`;
     (f.hops || []).forEach(([a, b, txt], i) => {
       const x1 = X(a), x2 = X(b), mid = (x1 + x2) / 2, peak = 120 - Math.min(40, Math.abs(x2 - x1) * 0.35) - (i % 2) * 0;
-      arcs.append(el('path', { d: `M${x1} 150 Q${mid} ${peak - 20} ${x2} 150`, class: 'nl-arc' }));
+      arcs.append(el('path', { d: `M${x1} 158 Q${mid} ${peak - 12} ${x2} 158`, class: 'nl-arc' }));
       if (txt) { const t = el('text', { x: mid, y: peak - 8 - (i % 2) * 14, 'text-anchor': 'middle', class: 'nl-hop' }); t.textContent = txt; t.style.fontSize = sizeFor(16) + 'px'; arcs.append(t); }
     });
     readout.textContent = fr.read || '';
