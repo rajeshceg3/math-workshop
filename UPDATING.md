@@ -22,3 +22,6 @@ Proven 2026-11-28: bundle-shop deployed from this repo's folder with wrangler; 7
 | make-change/ | Make Change | https://make-change.pages.dev/ | Cloudflare Pages (Overflow) | make-change | direct upload |
 | clock-reader/ | Clock Reader | https://clock-reader.pages.dev/ | Cloudflare Pages (Overflow) | clock-reader | direct upload |
 | exchange-workshop/ | Exchange Workshop | https://exchange-workshop.vercel.app/ | Vercel | exchange-workshop | Vercel CLI deploy from a PARENT dir containing exchange-workshop/ (project Root Directory setting is "exchange-workshop"); use the instinct-shelf-globe API token - the fleet CLI token has no quiet-workshop-7n8 team access (updated 2026-11-30) |
+| number-line-jumps/ | Number Line Jumps | https://number-line-jumps.pages.dev/ | Cloudflare Pages (Overflow) | number-line-jumps | direct upload (created 2026-11-30, r8) |
+| fraction-strips/ | Fraction Strips | https://fraction-strips.pages.dev/ | Cloudflare Pages (Overflow) | fraction-strips | direct upload (created 2026-11-30, r8) |
+| area-and-perimeter/ | Area and Perimeter | https://area-and-perimeter.pages.dev/ | Cloudflare Pages (Overflow) | area-and-perimeter | direct upload (created 2026-11-30, r8) |
