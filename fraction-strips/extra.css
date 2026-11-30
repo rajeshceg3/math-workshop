@@ -1,5 +1,0 @@
-.fs-off{fill:var(--card);stroke:var(--card-line);stroke-width:1.5}
-.fs-on{fill:var(--brass);stroke:var(--line);stroke-width:2}
-.fs-frame{fill:none;stroke:var(--line);stroke-width:3}
-.fs-lab{fill:var(--ink);font:700 16px Georgia,serif}
-.fs-guide{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:6 5}
