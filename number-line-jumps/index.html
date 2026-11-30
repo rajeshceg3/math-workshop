@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Number Line Jumps</title>
+    <meta name="description" content="Jump along a number line to add tens, split numbers, round and estimate, for ages 8 to 10." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='4' width='10' height='24' rx='4' fill='%23c9962f'/%3E%3Crect x='9' y='13' width='14' height='4' fill='%238a6a3b'/%3E%3C/svg%3E" />
+    <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <span class="brand">Number Line Jumps</span>
+      <button id="theme-toggle" class="icon" type="button" aria-pressed="false" aria-label="Switch to dark" title="Switch to dark">☾</button>
+    </header>
+    <main id="bench">
+      <section id="stage" aria-label="A number line with a brass marker that jumps along a wooden ruler">
+        <svg id="machine" role="img" aria-label="A number line with a brass marker that jumps along a wooden ruler"></svg>
+        <p id="cap" aria-live="polite"></p>
+      </section>
+      <section id="panel" aria-label="Guided journey">
+        <div id="trail">
+          <button id="topic" type="button" aria-expanded="false" aria-controls="topics"></button>
+          <ul id="topics" hidden></ul>
+        </div>
+        <div id="words">
+          <h1 id="q" tabindex="-1"></h1>
+          <p id="coach"></p>
+        </div>
+        <div id="chips" role="group" aria-label="Answers"></div>
+        <div id="bar">
+          <button id="back" class="icon" type="button" aria-label="Previous step" title="Previous step">←</button>
+          <button id="act" type="button"></button>
+          <button id="next" type="button"></button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
