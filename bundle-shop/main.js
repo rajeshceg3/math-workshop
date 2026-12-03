@@ -11,9 +11,19 @@ const scatter = makeScatter();
 
 /* theme */
 const tbtn = $('theme-toggle');
-function setTheme(d) { root.dataset.theme = d ? 'dark' : 'light'; try { localStorage.setItem('bs-theme', d ? 'dark' : 'light'); } catch (e) {} tbtn.setAttribute('aria-pressed', String(d)); const l = d ? 'Switch to light' : 'Switch to dark'; tbtn.setAttribute('aria-label', l); tbtn.title = l; tbtn.textContent = d ? '☀' : '☾'; }
-setTheme((() => { try { return localStorage.getItem('bs-theme') === 'dark'; } catch (e) { return false; } })());
+function setTheme(d) { root.dataset.theme = d ? 'dark' : 'light'; tbtn.setAttribute('aria-pressed', String(d)); const l = d ? 'Switch to light' : 'Switch to dark'; tbtn.setAttribute('aria-label', l); tbtn.title = l; tbtn.textContent = d ? '☀' : '☾'; }
+setTheme(false);
 tbtn.addEventListener('click', () => setTheme(root.dataset.theme !== 'dark'));
+addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.defaultPrevented) return;
+  const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+  if (t && t.tagName === 'BUTTON' && !['next', 'back', 'act'].includes(t.id)) return;
+  const vis = (b) => b && !b.hidden && b.offsetParent !== null;
+  let b = null;
+  if (e.key === 'ArrowRight') { if (vis(ui.next)) b = ui.next; else if (vis(ui.act) && ui.act.dataset.do && !['reset', 'replay'].includes(ui.act.dataset.do)) b = ui.act; }
+  else if (e.key === 'ArrowLeft') { if (vis(ui.back)) b = ui.back; }
+  if (b) { e.preventDefault(); b.click(); }
+});
 
 /* the machine: a drawn Bundling Press on a bench. Seeds are built once, then only moved */
 import { cat } from './model.js';
@@ -155,14 +165,14 @@ function render() {
     } else {
       const lf = st.frames[st.frames.length - 1];
       draw(lf, true); ui.cap.textContent = lf.cap;
-      if (st.teach) { ui.q.textContent = 'One good way to say it.'; ui.coach.textContent = st.reveal; }
+      if (st.teach) { ui.q.textContent = 'Why it works.'; ui.coach.textContent = st.reveal; }
       else {
         ui.q.textContent = J.settled ? 'Here is the one that fits.' : (J.guess === st.answer && !J.replayed ? 'Yes, you got it.' : 'Now you have seen it.');
         ui.coach.textContent = st.why[st.answer];
       }
       show(ui.coach, true); focus = ui.coach; ui.coach.tabIndex = -1;
       if (J.step < STEP_COUNT - 1) { show(ui.next, true); }
-      else { ui.act.textContent = 'Start again'; ui.act.dataset.do = 'reset'; ui.act.classList.add('secondary'); show(ui.act, true); }
+      else { ui.act.textContent = 'Start over'; ui.act.dataset.do = 'reset'; ui.act.classList.add('secondary'); show(ui.act, true); }
       if (!st.teach) { ui.act.textContent = 'Show it again'; ui.act.dataset.do = 'replay'; ui.act.classList.add('secondary'); show(ui.act, true); }
     }
   }
@@ -185,9 +195,9 @@ function render() {
 }
 let started = false;
 function dispatch(a) { J = reduceJourney(J, a); started = true; render(); }
-ui.act.addEventListener('click', () => { const d = ui.act.dataset.do; dispatch({ type: d }); });
-ui.next.addEventListener('click', () => dispatch({ type: 'next' }));
-ui.back.addEventListener('click', () => dispatch({ type: 'back' }));
+ui.act.addEventListener('click', () => { if (ui.act.hidden) return; const d = ui.act.dataset.do; dispatch({ type: d }); });
+ui.next.addEventListener('click', () => { if (ui.next.hidden) return; dispatch({ type: 'next' }); });
+ui.back.addEventListener('click', () => { if (ui.back.hidden) return; dispatch({ type: 'back' }); });
 render();
 addEventListener('resize', () => { for (const k in hideByStep) delete hideByStep[k]; if (J.screen === 'ask' || J.screen === 'retry') render(); });
 export {};

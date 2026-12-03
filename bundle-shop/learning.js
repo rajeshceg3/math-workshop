@@ -8,7 +8,7 @@ export const steps = [
     answer: 1,
     why: [
       'A pancake would hide the count. The press only ties seeds, so all 23 stay. Watch again: same seeds, neat bands.',
-      'Counting 23 one by one is slow. Think of an egg carton: eggs come ten to a box. The seeds are the eggs, the band is the box. Real seeds never come banded, so this is a picture.',
+      'The Bundling Press ties seeds in groups of ten. Twenty three seeds make 2 bands of ten and 3 loose seeds, and all 23 seeds are still there.',
       'Nothing gets thrown away. Count the bands and the loose seeds: it is still 23 in all. The press just makes it easier to read.'
     ],
     act: 'Press the Bundling Press', done: 'I saw it',
@@ -17,12 +17,12 @@ export const steps = [
       { mode: 'shelf', t: 2, o: 3, press: true, cap: 'Press! Two bands of ten and 3 loose seeds. Still 23.' }
     ] },
   { key: 'name', name: 'Name',
-    q: 'Look at the two shelves. What do you think we call a band of ten seeds, and the seeds left loose?',
+    q: 'Two shelves side by side. What do you think we call a band of ten seeds, and the seeds left loose?',
     choices: ['A hundred, and then some tens.', 'A ten, and a few loose ones.', 'A pair, and some singles.'],
     answer: 1,
     why: [
       'A hundred is ten tens, and that is far bigger. Tap again and count a band: only ten seeds ride in it.',
-      'Egg cartons help again. A band of ten is a ten, like one full carton. The loose seeds are ones, like single eggs. Real seeds have no names, so the names are ours.',
+      'A band of ten seeds is called a ten. The seeds left loose are called ones. A tens shelf holds the bands and a ones shelf holds the loose seeds.',
       'A pair means two, and a band holds ten. Tap again and count the seeds in one band. Ten of them, so it is a ten.'
     ],
     act: 'Tap to name the next piece', done: 'I saw it',
@@ -38,7 +38,7 @@ export const steps = [
     why: [
       'A shelf can hold ten ones, yet the shop never leaves ten loose. Press once more and watch ten loose seeds get tied into a single band.',
       'Shelves do not break here, and no seed spills. Watch the tenth seed land: all ten tie into one band that moves to the tens shelf.',
-      'Ten eggs fill one carton, so the carton moves to the box shelf. Ten ones are the eggs, one ten is the carton. A real shop would need a real band, and ours is only a picture.'
+      'Ten ones fill the ones shelf, so the shop ties them into one band of ten. The band moves to the tens shelf, and the ones shelf is empty again.'
     ],
     act: 'Drop in a seed', done: 'I saw it',
     frames: [
@@ -54,7 +54,7 @@ export const steps = [
     answer: 1,
     why: [
       'Order does matter here. Swap the digits again and count: 23 is 2 tens and 3 ones, and 32 is 3 tens and 2 ones. The second pile is much bigger.',
-      'A digit is like a coin whose worth depends on its box. The digit is the coin, the place is the box. A 3 in the tens box is 3 tens. Real coins keep their worth, so this is a picture.',
+      'A digit is worth more or less by its place. The 3 in the tens place is 3 tens, which is 30. The 3 in the ones place is only 3.',
       'A 2 is not heavier than a 3. Look at what each digit points to: in 23 the 2 means 2 tens, and in 32 the 3 means 3 tens, so 32 wins.'
     ],
     act: 'Swap the digits', done: 'I saw it',
@@ -69,7 +69,7 @@ export const steps = [
     why: [
       'Nothing is thrown out. Watch the shelf again: the same seeds stay, and ten of them go into a band. That is why the total stays 32.',
       'Twelve loose ones is a messy shelf. Watch again: the shop always ties ten of them into a band. The loose ones left are the only ones that stay.',
-      'Think of 12 eggs and a carton for ten. Fill it and 2 eggs stay out. The eggs are the ones, the carton is the new ten. We call it carrying. Eggs do not tie themselves, so this is a picture.'
+      'Twelve loose seeds are one band of ten and 2 loose seeds. The press ties ten into a new band, and that move is called carrying. The total stays the same.'
     ],
     act: 'Pour in the next bag', done: 'I saw it',
     frames: [
@@ -83,7 +83,7 @@ export const steps = [
     answer: 1,
     why: [
       'Taking away nothing would leave the job undone. Watch again: the shop has a better move. It opens a band so there are enough ones to take from.',
-      'Break a carton and you get ten single eggs. The band is the carton, the loose seeds are the eggs, and nothing new appears. Opening a ten is called borrowing. Real bands are only a picture.',
+      'Opening a band of ten gives ten single seeds, and no new seeds appear. The tens go down by one and the ones go up by ten. This is called borrowing.',
       'Seeds never appear from thin air. The shop only moves what it has. Watch again: a band opens, and the same ten seeds come loose.'
     ],
     act: 'Open the band', done: 'I saw it',
@@ -94,9 +94,9 @@ export const steps = [
       { mode: 'shelf', t: 1, o: 5, cap: 'Take away a ten. 15 seeds are left.' }
     ] },
   { key: 'teach', name: 'Teach', teach: true,
-    q: 'Say it to a friend: why does the shop tie ten ones into one ten?',
-    reveal: 'One good way: ten ones make a ten, like ten eggs fill one carton. We count the cartons first, then the loose eggs. Real seeds are not banded, so the bands are a picture.',
-    act: 'Show one good way',
+    q: 'Say it to a friend: can you explain why the shop ties ten ones into one ten?',
+    reveal: 'Ten ones make one ten. We count the bands of ten first, then the loose seeds. The bands and the loose seeds together are the whole number.',
+    act: 'Show the reason',
     frames: [{ mode: 'shelf', t: 1, o: 3, cap: '13 is one ten and 3 ones.' }] }
 ];
 
