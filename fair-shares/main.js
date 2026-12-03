@@ -10,8 +10,19 @@ let J = createJourney();
 /* theme */
 const tbtn = $('theme-toggle');
 function setTheme(d) { root.dataset.theme = d ? 'dark' : 'light'; tbtn.setAttribute('aria-pressed', String(d)); const l = d ? 'Switch to light' : 'Switch to dark'; tbtn.setAttribute('aria-label', l); tbtn.title = l; tbtn.textContent = d ? '☀' : '☾'; }
-setTheme(matchMedia('(prefers-color-scheme: dark)').matches);
-tbtn.addEventListener('click', () => setTheme(root.dataset.theme !== 'dark'));
+let saved = null; try { saved = localStorage.getItem('fair-shares-theme'); } catch (e) {}
+setTheme(saved === 'dark');
+tbtn.addEventListener('click', () => { const d = root.dataset.theme !== 'dark'; setTheme(d); try { localStorage.setItem('fair-shares-theme', d ? 'dark' : 'light'); } catch (e) {} });
+addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.defaultPrevented) return;
+  const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+  if (t && t.tagName === 'BUTTON' && !['next', 'back', 'act'].includes(t.id)) return;
+  const vis = (b) => b && !b.hidden && b.offsetParent !== null;
+  let b = null;
+  if (e.key === 'ArrowRight') { if (vis(ui.next)) b = ui.next; else if (vis(ui.act) && ui.act.dataset.do && !['reset', 'replay'].includes(ui.act.dataset.do)) b = ui.act; }
+  else if (e.key === 'ArrowLeft') { if (vis(ui.back)) b = ui.back; }
+  if (b) { e.preventDefault(); b.click(); }
+});
 
 /* the machine: a drawn Fair Cutter on a bench. A flat bread rides a belt under a gate of blades; a fair-check scale sits on top */
 const svg = $('machine');
@@ -71,14 +82,13 @@ function draw(f, instant) {
   prevF = f;
 }
 
-const hideByStep = {}, RETRY_MARGIN = 80;
-/* SVG text is kept at a real 13px or more: size in user units = px / screen scale */
+/* SVG text is kept at a real 15px or more: size in user units = px / screen scale */
 function sizeText() {
   const r = svg.getBoundingClientRect(); if (!r.width) return;
   const sc = Math.min(r.width / 320, r.height / 250);
   const topY = 250 - r.height / sc; tools.forEach((t) => { t.style.display = Number(t.dataset.y) - 8 < topY ? 'none' : ''; });
   const tiny = sc < 0.5; labs.forEach((t) => { t.style.display = tiny ? 'none' : ''; }); // a small preview carries no text under 13px
-  const fs = Math.min(30, Math.max(20, 14 / sc));
+  const fs = Math.min(30, Math.max(20, 15 / sc));
   labs.forEach((t) => { t.style.fontSize = fs + 'px'; t.setAttribute('y', SY + SH / 2 + fs * 0.35); });
 }
 new ResizeObserver(sizeText).observe(svg); sizeText();
@@ -94,7 +104,7 @@ function renderTrail() {
   const ol = document.createElement('ol'); ol.className = 'trail';
   steps.forEach((s, i) => {
     const li = document.createElement('li'); li.className = i + 1 < J.step ? 'done' : i + 1 === J.step ? 'here' : '';
-    li.textContent = s.name; if (i + 1 === J.step) li.setAttribute('aria-current', 'step');
+    { const sp = document.createElement('span'); if (i + 1 !== J.step) sp.className = 'sr'; sp.textContent = i + 1 === J.step && J.screen !== 'result' ? 'Step ' + (i + 1) : s.name; li.append(sp); } if (i + 1 === J.step) li.setAttribute('aria-current', 'step');
     ol.append(li);
   });
   ui.trail.append(ol);
@@ -106,7 +116,7 @@ function chips(st, onPick) {
     b.addEventListener('click', () => onPick(i)); ui.chips.append(b);
   });
 }
-const RETRY = ['Not quite. Here is a hint.', 'Close. Read this clue.', 'Good try. Here is a clue.', 'A fair guess. Look at this.', 'Almost. One more clue.', 'Fair guess. A nudge first.'];
+const RETRY = ['Not quite.', 'Close.', 'Good try.', 'A fair guess.', 'Almost.', 'Fair guess.'];
 let lastKey = '';
 function render() {
   const st = steps[J.step - 1];
@@ -114,35 +124,36 @@ function render() {
   show(ui.trail, J.step > 0); renderTrail();
   show(ui.back, J.step > 0);
   show(ui.chips, false); show(ui.act, false); show(ui.next, false); show(ui.coach, false); show(ui.q, true);
+  ui.coach.classList.remove('nudge');
   ui.act.classList.remove('secondary');
   let focus = ui.q;
   if (J.step === 0) {
     draw({ cuts: [] }, true);
     ui.cap.textContent = '';
-    ui.q.textContent = 'Welcome to Fair Shares. Sharing a treat so nobody feels cheated is a real skill. Ready to meet the Fair Cutter?';
+    ui.q.textContent = 'Welcome to Fair Shares. Sharing a treat so nobody feels cheated is a real skill. Ready to start?';
     ui.act.textContent = 'Start cutting'; show(ui.act, true); ui.act.dataset.do = 'start';
   } else {
     const f = st.frames[Math.min(J.frame, st.frames.length - 1)];
     if (J.screen === 'ask') {
-      draw(st.frames[0], true); ui.cap.textContent = '';
+      draw({ ...st.frames[0], labs: undefined }, true); ui.cap.textContent = '';
       ui.q.textContent = st.q;
       if (st.teach) { ui.act.textContent = st.act; ui.act.dataset.do = 'teach'; show(ui.act, true); }
       else { chips(st, (i) => dispatch({ type: 'guess', choice: i })); show(ui.chips, true); }
     } else if (J.screen === 'watch') {
       draw(f, false); ui.cap.textContent = f.cap;
-      ui.q.textContent = 'Your turn at the cutter.';
+      ui.q.textContent = 'What does the cutter do?';
       const last = J.frame === st.frames.length - 1;
       ui.act.textContent = last ? st.done : st.act; ui.act.dataset.do = last ? 'seen' : 'advance'; show(ui.act, true);
       focus = ui.act;
     } else if (J.screen === 'retry') {
       draw(st.frames[st.frames.length - 1], true); ui.cap.textContent = st.frames[st.frames.length - 1].cap;
-      ui.q.textContent = RETRY[J.step - 1] || 'Here is a hint.';
-      ui.coach.textContent = st.why[J.guess]; show(ui.coach, true);
+      ui.q.textContent = RETRY[J.step - 1] || 'Not quite.';
+      ui.coach.textContent = st.why[J.guess]; show(ui.coach, true); void ui.coach.offsetWidth; ui.coach.classList.add('nudge');
       chips(st, (i) => dispatch({ type: 'pick', choice: i })); show(ui.chips, true);
     } else {
       const lf = st.frames[st.frames.length - 1];
       draw(lf, true); ui.cap.textContent = lf.cap;
-      if (st.teach) { ui.q.textContent = 'One good way to say it.'; ui.coach.textContent = st.reveal; }
+      if (st.teach) { ui.q.textContent = 'Why it works.'; ui.coach.textContent = st.reveal; }
       else {
         ui.q.textContent = J.settled ? 'Here is the one that fits.' : (J.guess === st.answer && !J.replayed ? 'Yes, you got it.' : 'Now you have seen it.');
         ui.coach.textContent = st.why[st.answer];
@@ -151,18 +162,6 @@ function render() {
       if (J.step < STEP_COUNT - 1) { show(ui.next, true); }
       else { ui.act.textContent = 'Start again'; ui.act.dataset.do = 'reset'; ui.act.classList.add('secondary'); show(ui.act, true); }
       if (!st.teach) { ui.act.textContent = 'Show it again'; ui.act.dataset.do = 'replay'; ui.act.classList.add('secondary'); show(ui.act, true); }
-    }
-  }
-  const stg = $('stage'); stg.hidden = false;
-  if (J.screen === 'ask' || J.screen === 'retry') {
-    // the machine itself (not the stage with its caption) must be at least 125px tall (scale 0.5, so the piece labels render 13px or more) or the stage hides
-    const r = svg.getBoundingClientRect(), mh = Math.min(r.height, r.width * 250 / 320);
-    // one decision per step: the retry panel is taller than the ask panel, so an ask that is only just big enough
-    // would lose its stage on retry (a flicker). Ask hides with a margin, retry follows the ask.
-    if (J.step > 0) {
-      const key2 = 'h' + J.step;
-      if (J.screen === 'ask') hideByStep[key2] = mh < 125 + (getComputedStyle($('bench')).display === 'grid' ? 0 : RETRY_MARGIN); // the side-by-side layouts have no taller retry panel to guard against
-      if (hideByStep[key2] || mh < 125) stg.hidden = true;
     }
   }
   sizeText();
@@ -176,5 +175,4 @@ ui.act.addEventListener('click', () => { const d = ui.act.dataset.do; dispatch({
 ui.next.addEventListener('click', () => dispatch({ type: 'next' }));
 ui.back.addEventListener('click', () => dispatch({ type: 'back' }));
 render();
-addEventListener('resize', () => { for (const k in hideByStep) delete hideByStep[k]; if (J.screen === 'ask' || J.screen === 'retry') render(); });
 export {};
