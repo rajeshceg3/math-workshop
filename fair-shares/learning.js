@@ -91,7 +91,7 @@ export const steps = [
       { cuts: [0.25, 0.5, 0.75], split: true, shade: [0], hl: [0], labs: 'shade', tip: 0, cap: 'One quarter. Half the size of a half.' }
     ] },
   { key: 'teach', name: 'Teach', teach: true,
-    q: 'What makes two pieces halves?',
+    q: 'Can you tell a friend what makes two pieces halves?',
     reveal: 'Halves are fair shares, so both pieces must be the same size. If one piece is bigger, the two pieces are not halves and the scale tips.',
     act: 'Show the reason',
     frames: [{ cuts: [0.5], split: true, shade: [0, 1], labs: 'all', tip: 0, cap: 'Two matching pieces. Each one is a half.' }]
