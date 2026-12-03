@@ -10,7 +10,7 @@ let J = createJourney();
 /* theme */
 const tbtn = $('theme-toggle');
 function setTheme(d) { root.dataset.theme = d ? 'dark' : 'light'; tbtn.setAttribute('aria-pressed', String(d)); const l = d ? 'Switch to light' : 'Switch to dark'; tbtn.setAttribute('aria-label', l); tbtn.title = l; tbtn.textContent = d ? '☀' : '☾'; }
-setTheme(matchMedia('(prefers-color-scheme: dark)').matches);
+setTheme(false); // light is the default theme on every learning app
 tbtn.addEventListener('click', () => setTheme(root.dataset.theme !== 'dark'));
 
 /* the machine: a drawn Array Maker on a bench. A stamper drops a row of tiles into a tray, row after row */
@@ -136,14 +136,14 @@ function render() {
     } else {
       const lf = st.frames[st.frames.length - 1];
       draw(lf, true); ui.cap.textContent = lf.cap;
-      if (st.teach) { ui.q.textContent = 'One good way to say it.'; ui.coach.textContent = st.reveal; }
+      if (st.teach) { ui.q.textContent = 'Why it works.'; ui.coach.textContent = st.reveal; }
       else {
         ui.q.textContent = J.settled ? 'Here is the one that fits.' : (J.guess === st.answer && !J.replayed ? 'Yes, you got it.' : 'Now you have seen it.');
         ui.coach.textContent = st.why[st.answer];
       }
       show(ui.coach, true); focus = ui.coach; ui.coach.tabIndex = -1;
       if (J.step < STEP_COUNT - 1) { show(ui.next, true); }
-      else { ui.act.textContent = 'Start again'; ui.act.dataset.do = 'reset'; ui.act.classList.add('secondary'); show(ui.act, true); }
+      else { ui.act.textContent = 'Start over'; ui.act.dataset.do = 'reset'; ui.act.classList.add('secondary'); show(ui.act, true); }
       if (!st.teach) { ui.act.textContent = 'Show it again'; ui.act.dataset.do = 'replay'; ui.act.classList.add('secondary'); show(ui.act, true); }
     }
   }
@@ -167,8 +167,19 @@ function render() {
 let started = false;
 function dispatch(a) { J = reduceJourney(J, a); started = true; render(); }
 ui.act.addEventListener('click', () => { const d = ui.act.dataset.do; dispatch({ type: d }); });
-ui.next.addEventListener('click', () => dispatch({ type: 'next' }));
+ui.next.addEventListener('click', () => {
+  if (ui.next.hidden) return; // the gate lives in the handler, not the styling
+  dispatch({ type: 'next' });
+});
 ui.back.addEventListener('click', () => dispatch({ type: 'back' }));
 render();
+addEventListener('keydown', (e) => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const t = e.target;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.tagName === 'BUTTON' || t.isContentEditable)) return;
+  if (e.key === 'ArrowRight') { if (!ui.next.hidden) { e.preventDefault(); ui.next.click(); } }
+  else if (J.step > 0) { e.preventDefault(); ui.back.click(); }
+});
 addEventListener('resize', () => { for (const k in hideByStep) delete hideByStep[k]; if (J.screen === 'ask' || J.screen === 'retry') render(); });
 export {};

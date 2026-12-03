@@ -8,7 +8,7 @@ export const steps = [
     choices: ['The money left over after you pay.', 'Another toy you get for free, as a prize.', 'The price, said one more time.'],
     answer: 0,
     why: [
-      'Think of a bucket of 10 cups of water. You pour out 7 for the toy, and the water left in the bucket is your change. The bucket is the note. Real money is not water, so this is a picture.',
+      'Change is what is left of the note after you pay. The note is 10 rupees and the toy is 7, so 10 minus 7 leaves 3 rupees of change.',
       'You do not get a second toy. Watch again: the till gives back coins. Change is the money left over from the note after the price is paid.',
       'The price stays 7. Watch again: the note is bigger than the price, so the till gives the extra back as coins. That extra money is the change.'
     ],
@@ -22,7 +22,7 @@ export const steps = [
     choices: ['It counts up from 7: 8, 9, 10 is 3.', 'It adds 7 and 10 together to get 17.', 'It takes 7 away from 7 and gets 0.'],
     answer: 0,
     why: [
-      'Think of climbing stairs from step 7 up to step 10. Each step is one coin: 8, 9, 10. Three steps, so 3 change. Real stairs are not coins, so this is a picture.',
+      'The till counts up from the price to the note, one coin at a time: 8, 9, 10. That is 3 steps, so the change is 3 rupees.',
       'Adding 7 and 10 would make more than the note. Watch again: the till counts up from 7 until it reaches 10, one coin at a time.',
       'Taking 7 from 7 leaves nothing, but change is not nothing. Watch again: the till counts up 8, 9, 10, and each step is a coin.'
     ],
@@ -38,7 +38,7 @@ export const steps = [
     answer: 1,
     why: [
       'Five one-rupee coins work, but they are a heavy handful. Watch again: one five-rupee coin is worth the same, so the till gives just one coin.',
-      'Think of cups and a big jug. Five cups of water fill the same as one jug. The cups are the one-rupee coins, the jug is the five-rupee coin. Real coins are not water, so this is a picture.',
+      'Five one-rupee coins and one five-rupee coin are worth the same. One five-rupee coin is a single coin, so it gives the change in the fewest coins.',
       'A two-rupee coin and a one-rupee coin only make 3, and the change is 5. Watch again: one five-rupee coin is the exact change in one coin.'
     ],
     act: 'Try the big coin', done: 'I saw it',
@@ -52,7 +52,7 @@ export const steps = [
     answer: 1,
     why: [
       'Counting once and trusting it checks nothing new. Watch again: add the price and the change together. If they make the note, the change is right.',
-      'Think of a puzzle with two pieces that fit one hole. The price and the change are the pieces, the note is the hole. 6 and 4 fill 10. Real puzzles are not money, so this is a picture.',
+      'The price and the change together must make the note. Here 6 and 4 make 10, which is the note, so the change of 4 rupees is right.',
       'Taking 4 away from 6 gives 2, and that does not match anything. Watch again: add 6 and 4 and you reach 10, the note.'
     ],
     act: 'Add the change', done: 'I saw it',
@@ -67,7 +67,7 @@ export const steps = [
     why: [
       'Two five-rupee coins make 10, which is too much. Watch again: start with one five-rupee coin, then add only what is still missing to reach 7.',
       'A five-rupee coin and a one-rupee coin make 6, one short. Watch again: after the big coin we still need 2 more, so the till adds a two-rupee coin.',
-      'Think of building a tower. A big block of 5 and a small block of 2 make a tower of 7. The blocks are the coins. Real coins do not stack that way, so this is a picture.'
+      'A five-rupee coin and a two-rupee coin make 7 rupees. The big coin gives 5, and the two-rupee coin adds the 2 that is still missing.'
     ],
     act: 'Add the next coin', done: 'I saw it',
     frames: [
@@ -81,7 +81,7 @@ export const steps = [
     why: [
       'Toys are never free for a small note. Watch again: the note is less than the price, so the till asks for more money.',
       'Change only comes when the note is bigger than the price. Watch again: 5 is smaller than 7, so there is nothing to give back.',
-      'Think of a jar that is 5 full when the line says 7. Two more spoonfuls are needed. The jar is your note. A real till does not use jars, so this is only a picture.'
+      'The note is 5 rupees and the toy costs 7. The note is less than the price, so there is no change yet. You still owe 2 more rupees.'
     ],
     act: 'Pay with the note', done: 'I saw it',
     frames: [
@@ -90,8 +90,8 @@ export const steps = [
     ] },
   { key: 'teach', name: 'Teach', teach: true,
     q: 'Say it to a friend: why does the till count up from the price to the note?',
-    reveal: 'One good way: the gap between the price and the note is the change, like climbing stairs from one step up to another. Each step is a coin. Real stairs are only a picture of it.',
-    act: 'Show one good way',
+    reveal: 'The gap between the price and the note is the change. Counting up from the price to the note, one coin at a time, shows how much the till gives back.',
+    act: 'Show the reason',
     frames: [{ p: 7, q: 10, coins: [1, 1, 1], read: '7 \u2192 10 is 3', cap: 'Count up from 7 to 10. Three steps, three coins.' }]
   }
 ];
