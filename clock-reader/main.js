@@ -134,7 +134,7 @@ function render() {
       }
       show(ui.coach, true); focus = ui.coach; ui.coach.tabIndex = -1;
       if (J.step < STEP_COUNT - 1) { show(ui.next, true); }
-      else { ui.act.textContent = 'Start again'; ui.act.dataset.do = 'reset'; ui.act.classList.add('secondary'); show(ui.act, true); }
+      else { ui.act.textContent = 'Start over'; ui.act.dataset.do = 'reset'; ui.act.classList.add('secondary'); show(ui.act, true); }
       if (!st.teach) { ui.act.textContent = 'Show it again'; ui.act.dataset.do = 'replay'; ui.act.classList.add('secondary'); show(ui.act, true); }
     }
   }
@@ -158,7 +158,10 @@ function render() {
 let started = false;
 function dispatch(a) { J = reduceJourney(J, a); started = true; render(); }
 ui.act.addEventListener('click', () => { const d = ui.act.dataset.do; dispatch({ type: d }); });
-ui.next.addEventListener('click', () => dispatch({ type: 'next' }));
+ui.next.addEventListener('click', () => {
+  if (ui.next.hidden) return; // the gate lives in the handler, not the styling
+  dispatch({ type: 'next' });
+});
 ui.back.addEventListener('click', () => dispatch({ type: 'back' }));
 addEventListener('keydown', (e) => {
   if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
