@@ -11,7 +11,7 @@ var S=[
  {caption:'Now only the music is different. What do you think will happen?',b:'Same sun, same pot, same soil, same water.',A:{m:1,s:1,p:1},B:{m:0,s:1,p:1},hi:3},
  {caption:'Both plants grew the same. So what did the music do?',b:'Nothing at all. A fair test changes one thing and keeps the rest the same.',A:{m:1,s:1,p:1},B:{m:0,s:1,p:1},done:1}
 ];
-var step=0,diff={m:true,s:false,p:false};
+var step=0,diff={m:false,s:false,p:false};
 var nextHidden=false; // tester step: Next hidden until the test is fair
 var plants=[],aids={},L={};
 var VW=300,CX=[80,220];
@@ -102,27 +102,29 @@ function render(){
  document.getElementById('line1').textContent=s.caption;
  document.getElementById('line2').textContent=s.b;
  var t=document.getElementById('tester');t.hidden=!s.tester;document.getElementById('card').className=s.tester?'t':'';
+ var musicFair=diff.m&&!diff.s&&!diff.p;
  if(s.tester){
   var n=(diff.m?1:0)+(diff.s?1:0)+(diff.p?1:0);var v=document.getElementById('verdict');
-  if(n===1){v.className='ok';v.textContent='Fair test. One thing is different.'}
+  if(musicFair){v.className='ok';v.textContent='Fair test. One thing is different.'}
   else if(n===0){v.className='no';v.textContent='Nothing is different yet.'}
+  else if(n===1){v.className='no';v.textContent=diff.s?'You changed the sun, not the music. In a fair test, only the music changes.':'You changed the pot, not the music. In a fair test, only the music changes.'}
   else{v.className='no';v.textContent='Not fair. '+n+' things are different.'}
-  ['m','s','p'].forEach(function(k){var b=aids[k];b.setAttribute('aria-pressed',diff[k]);b.className='sw'+(n===1&&diff[k]?' fairon':'')});
-  nextHidden=n!==1; // the gate lives in state, not styling
+  ['m','s','p'].forEach(function(k){var b=aids[k];b.setAttribute('aria-pressed',diff[k]);b.className='sw'+(musicFair&&diff[k]?' fairon':'')});
+  nextHidden=!musicFair; // the gate lives in state, not styling
  } else nextHidden=false;
  document.getElementById('btnBack').style.visibility=step?'visible':'hidden';
  document.getElementById('btnNext').style.visibility=nextHidden?'hidden':'visible';
  document.getElementById('btnNext').textContent=step===S.length-1?'Again':'Next';
  var d=document.getElementById('dots').children;for(var i=0;i<d.length;i++)d[i].className=i===step?'on':'';
 }
-function go(n){step=Math.max(0,Math.min(S.length-1,n));render()}
+function go(n){step=Math.max(0,Math.min(S.length-1,n));if(S[step].tester)diff={m:false,s:false,p:false};render()}
 build();
 var sw=document.getElementById('switches'),lab={m:'Music',s:'Sun',p:'Pot'};
 ['m','s','p'].forEach(function(k){var b=document.createElement('button');b.id='sw_'+k;b.textContent=lab[k];b.setAttribute('aria-pressed',diff[k]);b.onclick=function(){diff[k]=!diff[k];render()};sw.appendChild(b);aids[k]=b});
 var dots=document.getElementById('dots');S.forEach(function(){dots.appendChild(document.createElement('i'))});
 document.getElementById('btnNext').onclick=function(){if(nextHidden)return;go(step===S.length-1?0:step+1)};
 document.getElementById('btnBack').onclick=function(){go(step-1)};
-document.getElementById('btnReset').onclick=function(){diff={m:true,s:false,p:false};go(0)};
+document.getElementById('btnReset').onclick=function(){diff={m:false,s:false,p:false};go(0)};
 document.addEventListener('keydown',function(e){
  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.defaultPrevented)return;

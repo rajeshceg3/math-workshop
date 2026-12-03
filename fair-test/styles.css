@@ -33,7 +33,7 @@ svg .grow{transition:transform .9s ease}
 svg .fade{transition:opacity .5s ease}
 @media (prefers-reduced-motion:reduce){svg .grow,svg .fade{transition:none}}
 @media (orientation:landscape) and (max-height:480px){
-  body{grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr);column-gap:16px}
+  body{grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr);column-gap:16px;padding:8px 16px}
   #top{grid-column:1/3;min-height:44px}#stage-wrap{grid-row:2/4;grid-column:1}#card{grid-column:2;grid-row:2;margin-top:0;overflow:visible;min-height:0}#card.t #line2{display:none}#card.t{padding:10px 14px}#dock{grid-column:2;grid-row:3}
 }
 
