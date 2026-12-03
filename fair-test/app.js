@@ -12,6 +12,7 @@ var S=[
  {caption:'Both plants grew the same. So what did the music do?',b:'Nothing at all. A fair test changes one thing and keeps the rest the same.',A:{m:1,s:1,p:1},B:{m:0,s:1,p:1},done:1}
 ];
 var step=0,diff={m:true,s:false,p:false};
+var nextHidden=false; // tester step: Next hidden until the test is fair
 var plants=[],aids={},L={};
 var VW=300,CX=[80,220];
 function height(c){return .4+.3*c.s+.3*c.p}
@@ -107,8 +108,10 @@ function render(){
   else if(n===0){v.className='no';v.textContent='Nothing is different yet.'}
   else{v.className='no';v.textContent='Not fair. '+n+' things are different.'}
   ['m','s','p'].forEach(function(k){var b=aids[k];b.setAttribute('aria-pressed',diff[k]);b.className='sw'+(n===1&&diff[k]?' fairon':'')});
- }
+  nextHidden=n!==1; // the gate lives in state, not styling
+ } else nextHidden=false;
  document.getElementById('btnBack').style.visibility=step?'visible':'hidden';
+ document.getElementById('btnNext').style.visibility=nextHidden?'hidden':'visible';
  document.getElementById('btnNext').textContent=step===S.length-1?'Again':'Next';
  var d=document.getElementById('dots').children;for(var i=0;i<d.length;i++)d[i].className=i===step?'on':'';
 }
@@ -117,10 +120,17 @@ build();
 var sw=document.getElementById('switches'),lab={m:'Music',s:'Sun',p:'Pot'};
 ['m','s','p'].forEach(function(k){var b=document.createElement('button');b.id='sw_'+k;b.textContent=lab[k];b.setAttribute('aria-pressed',diff[k]);b.onclick=function(){diff[k]=!diff[k];render()};sw.appendChild(b);aids[k]=b});
 var dots=document.getElementById('dots');S.forEach(function(){dots.appendChild(document.createElement('i'))});
-document.getElementById('btnNext').onclick=function(){go(step===S.length-1?0:step+1)};
+document.getElementById('btnNext').onclick=function(){if(nextHidden)return;go(step===S.length-1?0:step+1)};
 document.getElementById('btnBack').onclick=function(){go(step-1)};
 document.getElementById('btnReset').onclick=function(){diff={m:true,s:false,p:false};go(0)};
-document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(step+1);if(e.key==='ArrowLeft')go(step-1)});
+document.addEventListener('keydown',function(e){
+ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+ if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.defaultPrevented)return;
+ var t=e.target;
+ if(t&&t.closest&&t.closest('input, textarea, select, [contenteditable]'))return; // buttons keep arrow nav: arrows never activate buttons natively
+ if(e.key==='ArrowRight'){e.preventDefault();if(!nextHidden)go(step+1)}
+ if(e.key==='ArrowLeft'){e.preventDefault();go(step-1)}
+});
 var rootEl=document.documentElement,bt=document.getElementById('btnTheme');
 function themeUI(){var d=rootEl.getAttribute('data-theme')==='dark';bt.innerHTML=d?'&#9728;':'&#9790;';bt.setAttribute('aria-label',d?'Switch to light theme':'Switch to dark theme')}
 bt.onclick=function(){var d=rootEl.getAttribute('data-theme')==='dark';if(d)rootEl.removeAttribute('data-theme');else rootEl.setAttribute('data-theme','dark');try{localStorage.setItem('theme',d?'light':'dark')}catch(e){}themeUI()};
