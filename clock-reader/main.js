@@ -9,8 +9,8 @@ let J = createJourney();
 
 /* theme */
 const tbtn = $('theme-toggle');
-function setTheme(d) { root.dataset.theme = d ? 'dark' : 'light'; tbtn.setAttribute('aria-pressed', String(d)); const l = d ? 'Switch to light' : 'Switch to dark'; tbtn.setAttribute('aria-label', l); tbtn.title = l; tbtn.textContent = d ? '☀' : '☾'; }
-setTheme(matchMedia('(prefers-color-scheme: dark)').matches);
+function setTheme(d) { root.dataset.theme = d ? 'dark' : 'light'; try { localStorage.setItem('cr-theme', d ? 'dark' : 'light'); } catch (e) {} tbtn.setAttribute('aria-pressed', String(d)); const l = d ? 'Switch to light' : 'Switch to dark'; tbtn.setAttribute('aria-label', l); tbtn.title = l; tbtn.textContent = d ? '☀' : '☾'; }
+setTheme((() => { try { return localStorage.getItem('cr-theme') === 'dark'; } catch (e) { return false; } })());
 tbtn.addEventListener('click', () => setTheme(root.dataset.theme !== 'dark'));
 
 /* the machine: a drawn clock on a bench. A short hour hand and a long minute hand sweep round the face */
@@ -110,7 +110,7 @@ function render() {
     const f = st.frames[Math.min(J.frame, st.frames.length - 1)];
     if (J.screen === 'ask') {
       draw(st.frames[0], true); ui.cap.textContent = '';
-      ui.q.textContent = st.q;
+      ui.q.textContent = st.prompt;
       if (st.teach) { ui.act.textContent = st.act; ui.act.dataset.do = 'teach'; show(ui.act, true); }
       else { chips(st, (i) => dispatch({ type: 'guess', choice: i })); show(ui.chips, true); }
     } else if (J.screen === 'watch') {
@@ -127,7 +127,7 @@ function render() {
     } else {
       const lf = st.frames[st.frames.length - 1];
       draw(lf, true); ui.cap.textContent = lf.cap;
-      if (st.teach) { ui.q.textContent = 'One good way to say it.'; ui.coach.textContent = st.reveal; }
+      if (st.teach) { ui.q.textContent = 'Why it works.'; ui.coach.textContent = st.reveal; }
       else {
         ui.q.textContent = J.settled ? 'Here is the one that fits.' : (J.guess === st.answer && !J.replayed ? 'Yes, you got it.' : 'Now you have seen it.');
         ui.coach.textContent = st.why[st.answer];
@@ -160,6 +160,15 @@ function dispatch(a) { J = reduceJourney(J, a); started = true; render(); }
 ui.act.addEventListener('click', () => { const d = ui.act.dataset.do; dispatch({ type: d }); });
 ui.next.addEventListener('click', () => dispatch({ type: 'next' }));
 ui.back.addEventListener('click', () => dispatch({ type: 'back' }));
+addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && t.closest && t.closest('input, textarea, select, [contenteditable], button, a, [role="button"]')) return;
+  if (document.querySelector('dialog[open], [role="dialog"]:not([hidden]), .sheet:not([hidden])')) return;
+  if (e.key === 'ArrowRight' && !ui.next.hidden) { e.preventDefault(); dispatch({ type: 'next' }); }
+  if (e.key === 'ArrowLeft' && !ui.back.hidden) { e.preventDefault(); dispatch({ type: 'back' }); }
+});
 render();
 addEventListener('resize', () => { for (const k in hideByStep) delete hideByStep[k]; if (J.screen === 'ask' || J.screen === 'retry') render(); });
 export {};
