@@ -8,7 +8,7 @@ export const steps = [
     choices: ['A grid, 3 rows with 4 tiles in each.', 'One long line made of 4 tiles in all.', 'A pile of 3 loose tiles.'],
     answer: 0,
     why: [
-      'Think of a muffin tin: each press fills one row of cups. The tin is the tray, a row is one press. Three presses make three rows. Real tins have fixed cups, so ours is a picture.',
+      'Each press of the stamper fills one row of the tray. Three presses make three rows, one under the other, so the tiles build a grid with 4 tiles in every row.',
       'One line would come from a single press. Watch again: each new press adds another row of 4 below the last, so the tiles build a grid.',
       'The tiles do not pile up. Watch again: each press sets 4 tiles in a neat row, and three presses give three rows, not 3 loose tiles.'
     ],
@@ -25,7 +25,7 @@ export const steps = [
     answer: 1,
     why: [
       'Adding 3 and 4 gives 7, but there are more tiles than that. Watch again: each row has 4, so add 4 once for every row.',
-      'Think of a bus with 3 benches that each seat 4 kids. Count the seats bench by bench: 4, 8, 12. The benches are rows, the seats are tiles. A real bus is not a grid, so this is a picture.',
+      'Every row has 4 tiles. Count row by row and add: 4, then 8, then 12. Each row adds 4 more, so the tray holds 12 tiles in all.',
       'One row is only part of the tray. Watch again: every row holds 4 tiles, so we add all three rows, not just the first.'
     ],
     act: 'Count the next row', done: 'I saw it',
@@ -40,7 +40,7 @@ export const steps = [
     answer: 1,
     why: [
       'Taking away makes a number smaller, and the tray did not lose a tile. Watch again: the sign tells us how many rows of tiles there are.',
-      'Think of egg cartons: 3 cartons with 4 eggs each is 3 groups of 4. The sign says groups of. Real cartons hold more, so this is only a picture.',
+      'The sign \u00d7 means groups of. Here 3 \u00d7 4 means 3 groups with 4 tiles in each, and every row of the tray is one group.',
       'Adding 3 and 4 would only give 7. Watch again: the sign means 3 groups with 4 tiles in each, and that makes 12.'
     ],
     act: 'Read the sign', done: 'I saw it',
@@ -54,7 +54,7 @@ export const steps = [
     answer: 1,
     why: [
       'Nothing new gets added by turning. Watch again: every tile is still on the tray, only its place has moved, so the total stays 12.',
-      'Think of turning a book on a table. The book is the tray and nothing in it changes. 3 \u00d7 4 and 4 \u00d7 3 both make 12. A tray is only a picture of a book.',
+      'Turning the tray moves the tiles but adds none and takes none. 3 rows of 4 becomes 4 rows of 3, and both make 12 tiles.',
       'No tile falls off when we turn. Watch again: the same 12 tiles are on the tray, now in 4 rows of 3.'
     ],
     act: 'Turn the tray', done: 'I saw it',
@@ -68,7 +68,7 @@ export const steps = [
     answer: 1,
     why: [
       'Counting by 5s would not match these rows, because each row has only 2 tiles. Watch again: we count by 2s, once for every row.',
-      'Think of hopping along a path two stones at a time. Each hop is one row, and the hops say 2, 4, 6, 8, 10. A path has no rows, so this is a picture.',
+      'Each row adds 2 tiles to the count. After one row there are 2, then 4, 6, 8 and 10. Counting by 2 gives the total of all the rows.',
       'Counting by 1s works but is slow. Watch again: each row has 2, so we hop by 2s and say 2, 4, 6, 8, 10 in five hops.'
     ],
     act: 'Hop to the next row', done: 'I saw it',
@@ -85,7 +85,7 @@ export const steps = [
     answer: 1,
     why: [
       'Longer rows help, but tray B has fewer of them. Watch again: B holds 3 rows of 6, and that is 18 tiles, less than A.',
-      'Think of two shelves of jars: 4 rows of 5 beats 3 rows of 6 when you count 5, 10, 15, 20 and 6, 12, 18. The jars are the tiles. Real shelves differ, so this is a picture.',
+      'Count each tray by its rows. 4 rows of 5 gives 5, 10, 15, 20 tiles. 3 rows of 6 gives 6, 12, 18 tiles. 20 is more than 18.',
       'They look alike but the counts differ. Watch again: A makes 20 tiles and B makes 18, so the trays are not the same.'
     ],
     act: 'Show tray B', done: 'I saw it',
@@ -94,9 +94,9 @@ export const steps = [
       { r: 3, c: 6, read: '3 \u00d7 6 = 18', cap: 'Tray B: 3 rows of 6 make 18. Fewer than A.' }
     ] },
   { key: 'teach', name: 'Teach', teach: true,
-    q: 'Say it to a friend: why do 3 rows of 4 and 4 rows of 3 hold the same number of tiles?',
-    reveal: 'One good way: turning the tray moves the same tiles to new places, like turning a muffin tin on the table. Nothing is added or taken away. Real tins are only a picture of it.',
-    act: 'Show one good way',
+    q: 'Say it to a friend: can you explain why 3 rows of 4 and 4 rows of 3 hold the same number of tiles?',
+    reveal: 'Turning the tray moves the same tiles to new places. Nothing is added and nothing is taken away, so 3 rows of 4 and 4 rows of 3 both hold 12 tiles.',
+    act: 'Show the reason',
     frames: [{ r: 3, c: 4, turn: true, read: '4 \u00d7 3 = 12', cap: 'The same 12 tiles, turned.' }]
   }
 ];
