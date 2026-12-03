@@ -62,7 +62,7 @@ function sizeText() {
   const sc = Math.min(r.width / 320, r.height / 250);
   const topY = 250 - r.height / sc; tools.forEach((t) => { t.style.display = Number(t.dataset.y) - 8 < topY ? 'none' : ''; });
   const tiny = sc < 0.5; [readout, ...nums].forEach((t) => { t.style.display = tiny ? 'none' : ''; }); // a small preview carries no text under 13px
-  const fs = Math.min(26, Math.max(20, 14 / sc)), nf = Math.min(24, Math.max(15, 14 / sc));
+  const fs = Math.min(28, Math.max(20, 14 / sc)), nf = Math.min(28, Math.max(15, 14 / sc)); // caps keep rendered >= 14px for any sc >= 0.5
   readout.style.fontSize = fs + 'px'; readout.setAttribute('y', 19 + fs * 0.35);
   nums.forEach((t) => { t.style.fontSize = nf + 'px'; t.setAttribute('y', Number(t.dataset.cy) + nf * 0.35); });
 }
