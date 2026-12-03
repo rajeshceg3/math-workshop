@@ -46,7 +46,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--focus)
 #machine.instant * { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .m-seed, .m-cubby, .m-band { transition: none !important; } .m-plate.go { animation: none; } }
 @media (orientation: landscape) and (max-height: 520px) {
-  header { min-height: 36px; padding: 0 12px; } .icon { width: 44px; height: 44px; } #cap { min-height: 2.6em; font-size: 14px; }
+  header { min-height: 36px; padding: 0 12px; } .icon { width: 44px; height: 44px; } #cap { min-height: 2.6em; font-size: 14px; margin-bottom: 10px; }
   #bench { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr); grid-template-rows: minmax(0, 1fr); gap: 12px; padding-bottom: 8px; }
   header .icon { width: 44px; height: 44px; } header .brand { margin-right: auto; margin-left: 8px; } #q { font-size: 17px; line-height: 1.25; } #coach, .chip, #act, #next { font-size: 16px; }
   .chip { min-height: 44px; padding: 7px 12px; } #act, #next { min-height: 46px; padding: 6px 14px; }
