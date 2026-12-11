@@ -14,6 +14,10 @@ Update loop for any app:
 3. Deploy from the folder (Exchange Workshop: `npx vercel deploy --prod` inside the folder, linked to the existing exchange-workshop Vercel project): `npx wrangler pages deploy <folder> --project-name=<folder> --branch=main` with the fleet Cloudflare token. All five projects are direct-upload Cloudflare Pages; bundle-shop sits on the main Cloudflare account, the other four on the Pages Overflow account (deploy those through the dashboard: Workers and Pages, pick the project, Create deployment, upload a zip of the folder's contents; the current token cannot see the Overflow account).
 4. Verify live bytes match the folder: `scripts/verify-live.sh <folder> <live-url>`. If anything mismatches, redeploy; do not commit until live == folder.
    The script enumerates the app's own file set (the folder, plus everything index.html, the CSS and the ES imports reference) and reads the HTTP status before it hashes anything. A non-200 is a FAIL, not a hash of the error page, and a filename the app does not have can no longer be reported as verified. It exits non-zero on any failure, and it notes files in the folder that nothing references.
+   Two traps that read as a failed deploy and are not:
+   - Right after a deploy the production URL can serve the previous bytes from the edge for up to a minute, while the deployment-specific URL (`https://<deployment-id>.<project>.pages.dev/`) is already correct. A single immediate read is not a verdict; re-read, or read the deployment URL.
+   - `/index.html` answers with a 308 and an empty body, so hashing that file name looks like a mismatch. Compare index.html through the root URL (`/`) and everything else by file name.
+
 5. Commit and push this repo.
 
 Proven 2026-11-28: bundle-shop deployed from this repo's folder with wrangler; 7/7 live files identical to the folder after deploy.
