@@ -109,8 +109,9 @@ for (let i = 0; i < POOL; i++) { const c = el('circle', { r: 16, cx: 0, cy: 0, c
 let prevN = -1;
 const COLOR = { 1: 'c1', 2: 'c2', 5: 'c5' };
 /* f: p price, q note, coins (values in the tray), short, read (plaque), hlLast */
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)');
 function draw(f, instant) {
-  svg.classList.toggle('instant', !!instant);
+  svg.classList.toggle('instant', !!instant || REDUCE.matches);
   readout.textContent = f.read || '';
   const cs = f.coins || [], n = cs.length, cell = Math.min(46, 232 / Math.max(n, 1));
   tag.style.opacity = tagT.style.opacity = f.p !== undefined ? 1 : 0.25; note.style.opacity = noteT.style.opacity = f.q !== undefined ? 1 : 0.25;

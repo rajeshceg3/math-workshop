@@ -78,7 +78,7 @@ export const steps = [
     frames: [ { rows: [R(2, 1), R(4, 2)], line: 0.5, read: '1/2 = 2/4', cap: 'The shaded lengths end at the same line.' } ] }
 ];
 export const copy = {
-  welcome: 'Fraction Strips. Every strip is drawn the same length so parts can be compared. Ready to cut some?',
+  welcome: 'These strips are all the same length. One is cut in 2, one in 4. Which single piece is bigger, and why?',
   start: 'Start cutting',
   coverFrame: { rows: [R(1, 0, 'whole'), R(2, 0, '2 parts'), R(4, 0, '4 parts')], read: '' },
   finishFrame: { rows: [R(2, 1), R(4, 2), R(8, 4)], line: 0.5, read: '' },

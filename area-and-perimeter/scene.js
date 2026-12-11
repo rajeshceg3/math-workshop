@@ -11,7 +11,7 @@ export function createScene(svg) {
   g.append(board, plaque, readout); svg.append(defs, bg, g);
   let scale = 1, sc = 1;
   const sizeFor = (b) => Math.max(b, 14.5 / (sc * scale));
-  function layout(vh, s) { sc = s; scale = Math.min(1.6, vh / 205); g.setAttribute('transform', `translate(${160 - 160 * scale} ${vh / 2 - 150 * scale}) scale(${scale})`); }
+  function layout(vh, s) { sc = s; scale = Math.min(1.0, vh / 205); g.setAttribute('transform', `translate(${160 - 160 * scale} ${vh / 2 - 150 * scale}) scale(${scale})`); }
   function draw(f) {
     board.textContent = '';
     const rs = f.rects, gap = 22, cols = rs.reduce((a, r) => a + r.w, 0), mh = Math.max(...rs.map((r) => r.h));

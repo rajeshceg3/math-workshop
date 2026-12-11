@@ -135,3 +135,13 @@ header .trail { gap: 6px; }
 .k-fade { animation: kfade .3s ease-out both; }
 .k-pop { animation: kfade .3s ease-out both, kpop .45s ease-out; }
 @media (prefers-reduced-motion: reduce) { .k-fade, .k-pop { animation: none; } }
+
+/* the coach line no longer moves the tray when it appears: its space is reserved */
+@media (max-width: 899px) {
+  #coach[hidden] { display: block !important; visibility: hidden; }
+  #coach { min-height: 2.5em; }
+}
+/* reduced motion is honoured everywhere, including the button transition */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}

@@ -97,7 +97,7 @@ export const steps = [
     ] }
 ];
 export const copy = {
-  welcome: 'Number Line Jumps. A marker sits on 46. Ready to jump along the line?',
+  welcome: 'The marker sits on 46 and has to reach 76. What jump would take it there?',
   start: 'Start jumping',
   coverFrame: { lo: 40, hi: 80, label: 10, at: 46, read: 'On 46' },
   finishFrame: { lo: 30, hi: 90, label: 10, at: 78, hops: [[38, 48, ''], [48, 58, ''], [58, 68, ''], [68, 78, '']], read: '' },

@@ -76,7 +76,7 @@ export const steps = [
     frames: [ { rects: [G(4, 3, { fill: 12, fence: true, lab: '14' }), G(6, 2, { fill: 12, fence: true, lab: '16' })], read: '14 and 16', cap: 'Same 12 tiles, different edges.' } ] }
 ];
 export const copy = {
-  welcome: 'Area and Perimeter. Every tile is one square and every fence piece is one tile side. Ready to build a garden?',
+  welcome: 'A garden is 4 tiles wide and 3 tiles tall. Which takes more, the tiles that cover it or the fence pieces around it?',
   start: 'Start building',
   coverFrame: { rects: [G(4, 3, { fill: 12 })], read: '' },
   finishFrame: { rects: [G(4, 3, { fill: 12, fence: true }), G(6, 2, { fill: 12, fence: true })], read: '' },

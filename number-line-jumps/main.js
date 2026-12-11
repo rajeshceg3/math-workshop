@@ -22,16 +22,20 @@ tbtn.addEventListener('click', () => setTheme(root.dataset.theme !== 'dark', tru
 const svg = $('machine');
 svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
 const scene = createScene(svg);
+/* the art fills its stage at every width: the viewBox is the drawing's own box,
+   so the scene is never a small band floating in spare height, and never wider than the stage */
+const VB = [0, 131, 320, 157];
 function fit() {
-  const r = svg.getBoundingClientRect(); if (!r.width || !r.height) return;
-  const vh = Math.max(200, Math.min(520, 320 * r.height / r.width));
-  svg.setAttribute('viewBox', `0 0 320 ${vh}`);
-  const sc = Math.min(r.width / 320, r.height / vh);
-  scene.layout(vh, sc);
+  const r = svg.getBoundingClientRect(); if (!r.width) return;
+  svg.setAttribute('viewBox', VB.join(' '));
+  const sc = r.width / VB[2];
+  scene.layout(380, sc);
   draw(lastFrame, true);
 }
 let lastFrame = copy.coverFrame;
-function draw(f, instant) { lastFrame = f; svg.classList.toggle('instant', !!instant); scene.draw(f); }
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)');
+function draw(f, instant) { lastFrame = f; svg.classList.toggle('instant', !!instant || REDUCE.matches); scene.draw(f); }
+REDUCE.addEventListener('change', () => draw(lastFrame, true));
 new ResizeObserver(fit).observe(svg);
 
 /* the trail is one control: current topic plus a list of all topics, 44px rows */
