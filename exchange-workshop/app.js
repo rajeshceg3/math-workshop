@@ -186,8 +186,8 @@ function makeRoll(x, y){
   mk("circle", { class: "pulse-ring", r: 34 }, inner);
   mk("rect", { class: "rollhit", x: -44, y: -22, width: 88, height: 44, fill: "rgba(0,0,0,0)" }, inner);  // hit area, grown to 44x44 CSS px in updateHits
   mk("rect", { class: "rollbody", x: -38, y: -15, width: 76, height: 30, rx: 15, fill: "url(#kraftG)" }, inner);
-  mk("line", { x1: -12, y1: -15, x2: -12, y2: 15, class: "inkline thin", stroke: "var(--twine)" }, inner);
-  mk("line", { x1: 12, y1: -15, x2: 12, y2: 15, class: "inkline thin", stroke: "var(--twine)" }, inner);
+  mk("line", { x1: -12, y1: -15, x2: -12, y2: 15, class: "inkline thin", style: "stroke:var(--twine)" }, inner);
+  mk("line", { x1: 12, y1: -15, x2: 12, y2: 15, class: "inkline thin", style: "stroke:var(--twine)" }, inner);
   const t = mk("text", { class: "rolldot rollten", "text-anchor": "middle", y: 7 }, inner);
   t.textContent = "10";
   return { el: g, x, y };
