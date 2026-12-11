@@ -78,7 +78,7 @@ export const steps = [
 export const copy = {
   welcome: 'A garden is 4 tiles wide and 3 tiles tall. Which takes more, the tiles that cover it or the fence pieces around it?',
   start: 'Start building',
-  coverFrame: { rects: [G(4, 3, { fill: 12 })], read: '' },
+  coverFrame: { rects: [G(4, 3, { fill: 12 })], read: '4 wide, 3 tall' },
   finishFrame: { rects: [G(4, 3, { fill: 12, fence: true }), G(6, 2, { fill: 12, fence: true })], read: '' },
   watchTitle: 'Watch the garden.',
   retryTitle: 'Have another look.',

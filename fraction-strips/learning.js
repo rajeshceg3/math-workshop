@@ -88,7 +88,7 @@ export const steps = [
 export const copy = {
   welcome: 'These strips are all the same length. One is cut in 2, one in 4. Which single piece is bigger, and why?',
   start: 'Start cutting',
-  coverFrame: { rows: [R(1, 0, 'whole'), R(2, 0, '2 parts'), R(4, 0, '4 parts')], read: '' },
+  coverFrame: { rows: [R(1, 0, 'whole'), R(2, 0, '2 parts'), R(4, 0, '4 parts')], read: '3 strips' },
   finishFrame: { rows: [R(2, 1), R(4, 2), R(8, 4)], line: 0.5, read: '' },
   watchTitle: 'Watch the strips.',
   retryTitle: 'Have another look.',
