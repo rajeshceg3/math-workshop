@@ -50,10 +50,9 @@ const tNum = el('text', { x: 60, y: 46, class: 'm-num', 'text-anchor': 'middle' 
 const oNum = el('text', { x: 260, y: 46, class: 'm-num', 'text-anchor': 'middle' });
 const bands = [0, 1, 2].map((k) => { const g = el('g', { class: 'm-band' }); g.append(el('rect', { x: 26 + k * 30 - 12, y: 66, width: 24, height: 130, rx: 12, class: 'm-cap' }), el('rect', { x: 26 + k * 30 - 13, y: 128, width: 26, height: 9, rx: 3, class: 'm-tie' })); return g; });
 /* pegboard wall behind the bench: fills the space above the machine on tall screens, with hung tools */
-const defs = el('defs'), peg = el('pattern', { id: 'pegs', width: 24, height: 24, patternUnits: 'userSpaceOnUse' });
-peg.append(el('circle', { cx: 12, cy: 12, r: 2.2, class: 'm-peg' })); defs.append(peg);
+const defs = el('defs'); /* a plain wall: no dot field */
 const wall = el('g', { class: 'm-wallg' });
-wall.append(el('rect', { x: -3000, y: -3000, width: 6320, height: 3190, class: 'm-wall' }), el('rect', { x: -3000, y: -3000, width: 6320, height: 3190, fill: 'url(#pegs)' }));
+wall.append(el('rect', { x: -3000, y: -3000, width: 6320, height: 3190, class: 'm-wall' }));
 const tools = []; const tool = (d, x, y) => { const p = el('path', { d, class: 'm-tool', transform: `translate(${x} ${y})` }); p.dataset.y = y; tools.push(p); return p; };
 wall.append(
   tool('M0 0 H64 V16 H0 Z M10 0 V8 M20 0 V6 M30 0 V8 M40 0 V6 M50 0 V8', 18, -86),          // ruler

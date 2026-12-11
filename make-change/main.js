@@ -6,11 +6,15 @@ const el = (n, a = {}) => { const e = document.createElementNS(NS, n); for (cons
 const root = document.documentElement;
 let J = createJourney();
 
-/* theme */
+/* theme: light first, dark only by the toggle, remembered across loads like the other learning apps */
 const tbtn = $('theme-toggle');
-function setTheme(d) { root.dataset.theme = d ? 'dark' : 'light'; tbtn.setAttribute('aria-pressed', String(d)); const l = d ? 'Switch to light' : 'Switch to dark'; tbtn.setAttribute('aria-label', l); tbtn.title = l; tbtn.textContent = d ? '☀' : '☾'; }
-setTheme(false); // light is the default theme on every learning app
-tbtn.addEventListener('click', () => setTheme(root.dataset.theme !== 'dark'));
+function setTheme(d, save) {
+  root.dataset.theme = d ? 'dark' : 'light'; tbtn.setAttribute('aria-pressed', String(d));
+  const l = d ? 'Switch to light' : 'Switch to dark'; tbtn.setAttribute('aria-label', l); tbtn.title = l; tbtn.textContent = d ? '☀' : '☾';
+  if (save) { try { localStorage.setItem('theme', d ? 'dark' : 'light'); } catch (e) {} }
+}
+setTheme(root.dataset.theme === 'dark', false);
+tbtn.addEventListener('click', () => setTheme(root.dataset.theme !== 'dark', true));
 
 /* the machine: a little market stall. An awning over a mint wall, an oak counter,
    a brass till with a display, a hanging price tag, the pay note standing on the
@@ -245,7 +249,8 @@ ui.back.addEventListener('click', () => dispatch({ type: 'back' }));
 svg.addEventListener('click', (ev) => {
   const st = steps[J.step - 1]; if (!st || J.screen !== 'ask') return;
   const t = ev.target;
-  if (st.make && t.classList && (t.classList.contains('m-tray') || t.classList.contains('m-coin'))) dispatch({ type: 'remove' });
+  /* the whole tray is the target, not just its outline: a child told to tap the tray taps anywhere on it */
+  if (st.make && t.closest && (t.closest('.m-trayg') || t.classList.contains('m-coin'))) dispatch({ type: 'remove' });
   else if (st.note && t.closest && t.closest('.m-note')) dispatch({ type: 'checkNote' });
 });
 /* the coin drawer is pinned: the words block reserves the height of its tallest copy,

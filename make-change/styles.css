@@ -22,7 +22,7 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; } /
 #q:focus, #coach:focus { outline: none; } /* programmatic focus targets: no ring (Gate 4B) */
 .icon { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--card-line); background: var(--bench2); font-size: 20px; line-height: 1; display: inline-grid; place-items: center; }
 #bench { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; gap: 6px; padding: 0 14px 12px; max-width: 980px; width: 100%; margin: 0 auto; min-height: 0; }
-#stage { overflow: hidden; border-radius: 28px; flex: 1 1 0; min-height: 0; background: linear-gradient(180deg, var(--wall-top) 0%, var(--wall) 55%, var(--wall-bot) 100%); border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; }
+#stage { overflow: hidden; border-radius: 26px; flex: 1 1 0; min-height: 0; background: linear-gradient(180deg, var(--wall-top) 0%, var(--wall) 55%, var(--wall-bot) 100%); border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; position: relative; }
 #machine { width: 100%; flex: 1 1 0; min-height: 0; display: block; }
 #cap { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); margin: 0; width: max-content; max-width: min(92%, 30ch); padding: 7px 14px; border-radius: 16px; background: var(--card); color: var(--ink); box-shadow: 0 3px 0 rgba(43,31,26,.10), 0 1px 3px rgba(43,31,26,.14); font-size: 15px; font-weight: 700; line-height: 1.3; text-align: center; z-index: 3; }
 #cap:empty { display: none; }
@@ -106,7 +106,7 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; } /
   #cap { font-size: 14px; }
 }
 @media (orientation: landscape) and (max-height: 520px) {
-  header { min-height: 36px; padding: 0 12px; } .icon { width: 44px; height: 44px; } #cap { font-size: 14px; bottom: 8px; }
+  header { min-height: 48px; height: 48px; padding: 0 12px; } .icon { width: 44px; height: 44px; } #cap { font-size: 14px; bottom: 8px; }
   #bench { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr); grid-template-rows: minmax(0, 1fr); gap: 12px; padding-bottom: 8px; }
   header .icon { width: 44px; height: 44px; } header .brand { margin-right: auto; margin-left: 8px; } #q { font-size: 17px; line-height: 1.25; } #coach, #act, #next { font-size: 16px; }
   #act, #next { min-height: 46px; padding: 6px 14px; min-width: 0; white-space: normal; }
@@ -159,3 +159,36 @@ header .trail { gap: 6px; }
 @media (max-height: 640px) and (max-width: 899px) {
   #stage { height: clamp(160px, 34vh, 220px); }
 }
+
+/* landscape: one header height for every step, so the stage top never moves */
+@media (orientation: landscape) and (max-height: 520px) {
+  header { height: 48px; min-height: 48px; }
+}
+
+/* narrow phones (320): the caption strip gets its own band under the art, so the tray a child is
+   told to tap can never sit under the words telling them to tap it. The stage grows by the band
+   rather than the art shrinking into it, so the till keeps its size. Rule, not a nudge: whatever
+   height the caption takes, the drawing area stops above the band. */
+@media (max-width: 340px) and (orientation: portrait) {
+  #stage { height: calc(clamp(190px, 42vh, 340px) + 62px); padding-bottom: 62px; }
+  #cap { bottom: 6px; }
+}
+@media (max-width: 340px) and (orientation: portrait) and (max-height: 640px) {
+  #stage { height: calc(clamp(160px, 34vh, 220px) + 62px); }
+}
+
+/* landscape: the card fills the row it sits in, like the three siblings, so the tray and the
+   caption strip are never squeezed into the same band */
+@media (orientation: landscape) and (max-height: 520px) {
+  #stage { height: auto; align-self: stretch; }
+}
+
+/* landscape: the words and the button travel together as one centred group,
+   never a lone button stranded at the bottom of the panel */
+@media (orientation: landscape) and (max-height: 520px) {
+  #panel { justify-content: center; gap: 8px; }
+  #bar { position: static; margin-top: 0; background: none; padding: 0; }
+}
+
+/* the card's corners match the three siblings' pastel pass, so the family has one
+   card shape in landscape and on the phone, and the full-bleed shape at desktop */
