@@ -11,10 +11,12 @@ export const steps = [
     ],
     act: 'Cut the strip', done: 'I saw it',
     askFrame: { rows: [R(1, 0, 'whole'), R(2, 0, '2 parts'), R(4, 1, '4 parts')], read: '' },
+    /* the cut happens on the strip where it sits in the rack: the rack stays, the bottom strip
+       splits into four, so the child watches the same object the question showed */
     frames: [
-      { rows: [R(1, 0, 'whole')], read: '1 whole', cap: 'One whole strip.' },
-      { rows: [R(4, 0, '4 parts')], read: '4 equal parts', cap: 'Cut into 4 equal parts.' },
-      { rows: [R(4, 1)], read: '1/4 shaded', cap: 'One of the 4 parts is shaded: 1/4.' }
+      { rows: [R(1, 0, 'whole'), R(2, 0, '2 parts'), R(1, 0, 'one strip')], read: '3 strips', cap: 'Three strips, all the same length.' },
+      { rows: [R(1, 0, 'whole'), R(2, 0, '2 parts'), R(4, 0, '4 parts')], read: '4 equal parts', cap: 'The bottom strip is cut into 4 equal parts.' },
+      { rows: [R(1, 0, 'whole'), R(2, 0, '2 parts'), R(4, 1)], read: '1/4 shaded', cap: 'One of the 4 parts is shaded: 1/4.' }
     ] },
   { key: 'eighths', name: 'Compare',
     q: 'Two strips are cut into eighths. One has 3 parts shaded and the other has 5. Which shaded part is longer?',

@@ -230,10 +230,10 @@ function render() {
   }
   sizeText();
   const key = J.step + J.screen;
-  if (key !== lastKey && started) focus.focus({ preventScroll: true });
+  if (key !== lastKey && started && !measuring) focus.focus({ preventScroll: true });
   lastKey = key;
 }
-let started = false;
+let started = false, measuring = false;
 function dispatch(a) { J = reduceJourney(J, a); started = true; render(); }
 ui.act.addEventListener('click', () => { if (ui.act.hidden) return; dispatch({ type: ui.act.dataset.do }); });
 ui.drawer.querySelectorAll('.coin').forEach((b) => b.addEventListener('click', () => dispatch({ type: 'add', v: Number(b.dataset.v) })));
@@ -248,7 +248,35 @@ svg.addEventListener('click', (ev) => {
   if (st.make && t.classList && (t.classList.contains('m-tray') || t.classList.contains('m-coin'))) dispatch({ type: 'remove' });
   else if (st.note && t.closest && t.closest('.m-note')) dispatch({ type: 'checkNote' });
 });
+/* the coin drawer is pinned: the words block reserves the height of its tallest copy,
+   so the coins never move under a child's thumb from one question to the next */
+function measureWords() {
+  const w = $('words'); if (!w) return;
+  const keepJ = J, keepStarted = started, keepKey = lastKey;
+  w.style.minHeight = '0px';
+  measuring = true;
+  let max = 0;
+  /* only the screens that show the coin drawer decide its y: the make steps' questions,
+     including the long "too many" repair line */
+  const OVER = 'That makes 13, more than the 10 note. Tap the coin in the tray to put it back.';
+  for (let s = 1; s <= STEP_COUNT; s++) {
+    if (!steps[s - 1].make) continue;
+    for (const coins of [[], [1]]) for (const note of ['', OVER]) {
+      const p0 = steps[s - 1].p;
+      J = { step: s, screen: 'ask', coins, total: p0 + coins.length, last: coins.length ? { from: p0, to: p0 + coins.length } : null, note, replayed: false };
+      render();
+      max = Math.max(max, w.getBoundingClientRect().height);
+    }
+  }
+  measuring = false;
+  J = keepJ; started = keepStarted; lastKey = keepKey;
+  w.style.minHeight = Math.ceil(max) + 'px';
+  render();
+}
 render();
+measureWords();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => measureWords());
+
 note.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && note.getAttribute('role') === 'button') { e.preventDefault(); e.stopPropagation(); dispatch({ type: 'checkNote' }); }
 });
@@ -260,5 +288,5 @@ addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') { if (!ui.next.hidden) { e.preventDefault(); ui.next.click(); } }
   else if (J.step > 0) { e.preventDefault(); ui.back.click(); }
 });
-addEventListener('resize', () => { for (const k in hideByStep) delete hideByStep[k]; if (J.screen === 'ask') render(); });
+addEventListener('resize', () => { for (const k in hideByStep) delete hideByStep[k]; render(); measureWords(); });
 export {};

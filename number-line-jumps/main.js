@@ -84,7 +84,8 @@ function render() {
     const last = st.frames[st.frames.length - 1];
     const f = st.frames[Math.min(J.frame, st.frames.length - 1)];
     if (J.screen === 'ask') {
-      draw(noBanner(st.frames[0]), true); ui.cap.textContent = '';
+      /* the question state shows the setup, never the conclusion: the sign reads where the marker is */
+      draw({ ...st.frames[0], read: 'On ' + st.frames[0].at }, true); ui.cap.textContent = '';
       ui.q.textContent = st.q;
       if (st.teach) { ui.act.textContent = st.act; ui.act.dataset.do = 'teach'; show(ui.act, true); }
       else { chips(st, (i) => dispatch({ type: 'guess', choice: i })); show(ui.chips, true); }
