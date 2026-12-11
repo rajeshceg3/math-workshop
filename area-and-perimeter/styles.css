@@ -237,10 +237,20 @@ header .trail { gap: 6px; }
   #machine { border-radius: 0 !important; }
 }
 
-/* art fills its stage: the drawing's own box drives the height, no spare band above or below */
+/* the stage keeps one reserved height across every step, with the art centred inside it:
+   the card must not jump between steps, and nothing may fall below the fold on a small phone */
 @media (max-width: 899px) {
-  #stage { flex: 0 0 auto; }
-  #machine { flex: 0 0 auto; width: 100%; height: auto; aspect-ratio: auto !important; max-height: 62vh; }
+  #stage { flex: 0 0 auto; height: clamp(170px, 40vh, 330px); justify-content: center; align-items: center; }
+  #machine { flex: 0 0 auto; width: 100%; height: auto; aspect-ratio: auto !important; max-height: calc(100% - 46px); }
+  #stage #cap:empty { display: none; }
+  /* the stage is anchored at the top and the panel takes the rest: the card never re-centres between steps */
+  #bench { justify-content: flex-start; gap: 12px; }
+  #panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+  /* the action row stays pinned to the bottom of the panel, so Back is always reachable */
+  #bar { position: sticky; bottom: 0; background: var(--bench); padding: 6px 0 2px; }
+}
+@media (max-height: 640px) and (max-width: 899px) {
+  #stage { height: clamp(150px, 34vh, 210px); }
 }
 @media (min-width: 900px) and (min-height: 521px) {
   #machine { width: 100%; height: 100%; }
@@ -249,8 +259,4 @@ header .trail { gap: 6px; }
 /* reduced motion is honoured everywhere, including the button and chip transitions */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-}
-/* portrait: the art and its panel sit together, centred, instead of hugging the top */
-@media (max-width: 899px) {
-  #bench { justify-content: center; gap: 12px; }
 }

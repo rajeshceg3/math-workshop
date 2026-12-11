@@ -145,3 +145,17 @@ header .trail { gap: 6px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* phone: the stage keeps one reserved height across every step, so the tray never moves under the thumb */
+@media (max-width: 899px) {
+  #stage { flex: 0 0 auto; height: clamp(190px, 42vh, 340px); }
+  #machine { flex: 0 0 auto; height: 100%; }
+  /* the stage is anchored at the top and the panel takes the rest: no re-centring between steps */
+  #bench { justify-content: flex-start; }
+  #panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+  #bar { position: sticky; bottom: 0; background: var(--bench); padding: 6px 0 2px; }
+  #drawer { min-height: 60px; align-items: center; }
+}
+@media (max-height: 640px) and (max-width: 899px) {
+  #stage { height: clamp(160px, 34vh, 220px); }
+}
