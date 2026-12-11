@@ -370,10 +370,12 @@ const steps = [
       $("#spillmat").classList.toggle("hidden", L === LAYOUTS.wide);   // phone: beads spill onto a cloth laid over the bench
       const scatter = scatterPoints(14);
       scatter.forEach(([x, y]) => beads.push(makeBead(x, y)));
+      if (beads[0]) pulse(beads[0].el);
       let counted = 0;
       beadTap = b => {
         if (b.counted) return;
         b.counted = true; counted++;
+        b.el.classList.remove("pulsing");
         Sound.tick();
         if (!REDUCED) b.el.animate([{ transform: `translate(${b.x}px,${b.y}px) scale(1)` },
                       { transform: `translate(${b.x}px,${b.y - 18}px) scale(1.15)` },
@@ -385,6 +387,9 @@ const steps = [
           beadTap = null;
           say(`Fourteen. Slow work, and one slip means starting over.`, "");
           unlockNext();
+        } else {
+          const nxt = beads.find(o => !o.counted);
+          if (nxt) pulse(nxt.el);
         }
       };
       this.auto = async () => { for (const b of beads.slice()){ beadTap && beadTap(b); await wait(40); } };

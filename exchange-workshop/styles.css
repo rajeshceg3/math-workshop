@@ -152,7 +152,7 @@ body{
 #btn-next:hover .arr{transform:translateX(5px)}
 #btn-next:active{transform:translateY(4px) scale(.98); box-shadow:0 2px 0 var(--lesson-action-shadow), 0 4px 10px var(--shadow)}
 #btn-next:focus-visible, #overlay .bigfinish:focus-visible{outline:3px solid var(--lesson-action-focus); outline-offset:3px}
-#btn-next.locked{background:var(--lesson-action-off); color:var(--lesson-action-off-ink); border:2px dashed var(--lesson-action-off-ink); opacity:1; filter:none; pointer-events:none; box-shadow:0 2px 0 var(--lesson-action-off-shadow)}
+#btn-next.locked{background:var(--lesson-action-off); color:var(--lesson-action-off-ink); border:2px dashed var(--lesson-action-off-ink); opacity:1; filter:none; pointer-events:none; visibility:hidden; box-shadow:0 2px 0 var(--lesson-action-off-shadow)}
 #btn-next.pulse{animation:nextpulse 1.6s var(--settle) infinite}
 #btn-next.pulse:active{animation:none; transform:translateY(4px) scale(.98)}
 @keyframes nextpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
