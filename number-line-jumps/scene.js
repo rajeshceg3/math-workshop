@@ -37,7 +37,7 @@ export function createScene(svg) {
     return { PAD, signH, signW, signY, signBottom, rulerH, lineY, band, apex: signBottom + Math.max(6, band * 0.18) };
   }
   const sizeFor = (base) => Math.max(base, 14.5 / Math.max(0.001, sc));
-  const X = (v) => 24 + (v - f.lo) / (f.hi - f.lo) * 272;
+  const X = (v) => 36 + (v - f.lo) / (f.hi - f.lo) * 248; /* the first and last digits stay inside the band */
   function draw(fr) {
     f = fr; geo = geometry();
     ticks.textContent = ''; labels.textContent = ''; marks.textContent = ''; arcs.textContent = '';
