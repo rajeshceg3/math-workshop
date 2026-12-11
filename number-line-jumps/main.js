@@ -24,12 +24,14 @@ svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
 const scene = createScene(svg);
 /* the art fills its stage at every width: the viewBox is the drawing's own box,
    so the scene is never a small band floating in spare height, and never wider than the stage */
-const VB = [0, 131, 320, 157];
 function fit() {
-  const r = svg.getBoundingClientRect(); if (!r.width) return;
-  svg.setAttribute('viewBox', VB.join(' '));
-  const sc = r.width / VB[2];
-  scene.layout(380, sc);
+  const r = svg.getBoundingClientRect(); if (!r.width || !r.height) return;
+  const st = document.getElementById('stage').getBoundingClientRect();
+  const capH = (document.getElementById('cap').offsetHeight || 0);
+  const frameH = Math.max(90, st.height - capH);
+  const vh = Math.max(90, Math.min(900, 320 * frameH / st.width));
+  svg.setAttribute('viewBox', '0 0 320 ' + vh.toFixed(1));
+  scene.layout(vh, st.width / 320);
   draw(lastFrame, true);
 }
 let lastFrame = copy.coverFrame;

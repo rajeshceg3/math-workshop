@@ -6,15 +6,22 @@ export function createScene(svg) {
   const defs = el('defs'); /* a plain wall: no dot field */
   const bg = el('g'); bg.append(el('rect', { x: -3000, y: -3000, width: 6320, height: 6320, class: 'm-wall' })); /* no dot field */
   const g = el('g'), strips = el('g'), guide = el('g');
-  const plaque = el('rect', { x: 70, y: 244, width: 180, height: 34, rx: 8, class: 'm-win' });
-  const readout = el('text', { x: 160, y: 267, 'text-anchor': 'middle', class: 'm-read' });
+  const plaque = el('rect', { x: 70, y: 186, width: 180, height: 34, rx: 8, class: 'm-win' });
+  const readout = el('text', { x: 160, y: 209, 'text-anchor': 'middle', class: 'm-read' });
   g.append(strips, guide, plaque, readout); svg.append(defs, bg, g);
   let scale = 1, sc = 1;
-  const sizeFor = (b) => Math.max(b, 14.5 / (sc * scale));
-  function layout(vh, s) { sc = s; scale = Math.min(1.0, vh / 205); g.setAttribute('transform', `translate(${160 - 160 * scale} ${vh / 2 - 150 * scale}) scale(${scale})`); }
+  const sizeFor = (b) => Math.max(b, 14.5 / Math.max(0.001, sc * scale));
+  /* the stage is a fixed frame; the strips take its height and the drawing fits inside it */
+  let vh = 300;
+  function layout(h, s) { vh = h; sc = s; }
+  function fitTo(bb) {
+    const PAD = 10;
+    scale = Math.max(0.2, Math.min((320 - PAD * 2) / bb.width, (vh - PAD * 2) / bb.height));
+    g.setAttribute('transform', `translate(${160 - (bb.x + bb.width / 2) * scale} ${vh / 2 - (bb.y + bb.height / 2) * scale}) scale(${scale})`);
+  }
   function draw(f) {
     strips.textContent = ''; guide.textContent = '';
-    const rows = f.rows, H = 38, GAP = 14, total = rows.length * H + (rows.length - 1) * GAP, y0 = 150 - total / 2, X0 = 70, W = 238;
+    const rows = f.rows, H = Math.round(Math.min(130, 300 / rows.length)), GAP = Math.round(H * 0.28), total = rows.length * H + (rows.length - 1) * GAP, y0 = -total / 2, X0 = 70, W = 238;
     rows.forEach((r, i) => {
       const y = y0 + i * (H + GAP), w = W / r.n;
       for (let j = 0; j < r.n; j++) strips.append(el('rect', { x: X0 + j * w, y, width: w, height: H, class: j < r.k ? 'fs-on' : 'fs-off' }));
@@ -23,7 +30,9 @@ export function createScene(svg) {
     });
     if (f.line != null) guide.append(el('line', { x1: X0 + f.line * W, x2: X0 + f.line * W, y1: y0 - 10, y2: y0 + total + 10, class: 'fs-guide' }));
     readout.textContent = f.read || ''; const on = !!f.read;
-    plaque.style.display = on ? '' : 'none'; readout.style.display = on ? '' : 'none'; readout.style.fontSize = sizeFor(22) + 'px';
+    plaque.style.display = on ? '' : 'none'; readout.style.display = on ? '' : 'none'; readout.style.fontSize = '22px';
+    try { fitTo(g.getBBox()); } catch (e) {}
+    [...g.querySelectorAll('text')].forEach((n) => { n.style.fontSize = sizeFor(n === readout ? 22 : 16) + 'px'; });
   }
   return { layout, draw };
 }

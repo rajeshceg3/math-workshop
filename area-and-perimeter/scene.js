@@ -10,8 +10,15 @@ export function createScene(svg) {
   const readout = el('text', { x: 160, y: 267, 'text-anchor': 'middle', class: 'm-read' });
   g.append(board, plaque, readout); svg.append(defs, bg, g);
   let scale = 1, sc = 1;
-  const sizeFor = (b) => Math.max(b, 14.5 / (sc * scale));
-  function layout(vh, s) { sc = s; scale = Math.min(1.0, vh / 205); g.setAttribute('transform', `translate(${160 - 160 * scale} ${vh / 2 - 150 * scale}) scale(${scale})`); }
+  const sizeFor = (b) => Math.max(b, 14.5 / Math.max(0.001, sc * scale));
+  /* the stage is a fixed frame; the garden fits itself into that frame every state */
+  let vh = 300;
+  function layout(h, s) { vh = h; sc = s; }
+  function fitTo(bb) {
+    const PAD = 10;
+    scale = Math.max(0.2, Math.min((320 - PAD * 2) / bb.width, (vh - PAD * 2) / bb.height));
+    g.setAttribute('transform', `translate(${160 - (bb.x + bb.width / 2) * scale} ${vh / 2 - (bb.y + bb.height / 2) * scale}) scale(${scale})`);
+  }
   function draw(f) {
     board.textContent = '';
     const rs = f.rects, gap = 22, cols = rs.reduce((a, r) => a + r.w, 0), mh = Math.max(...rs.map((r) => r.h));
@@ -25,7 +32,9 @@ export function createScene(svg) {
       x += r.w * t + gap;
     });
     readout.textContent = f.read || ''; const on = !!f.read;
-    plaque.style.display = on ? '' : 'none'; readout.style.display = on ? '' : 'none'; readout.style.fontSize = sizeFor(22) + 'px';
+    plaque.style.display = on ? '' : 'none'; readout.style.display = on ? '' : 'none'; readout.style.fontSize = '22px';
+    try { fitTo(g.getBBox()); } catch (e) {}
+    [...g.querySelectorAll('text')].forEach((n) => { n.style.fontSize = sizeFor(n === readout ? 22 : 16) + 'px'; });
   }
   return { layout, draw };
 }
