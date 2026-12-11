@@ -3,10 +3,9 @@ const NS = 'http://www.w3.org/2000/svg';
 const el = (n, a = {}) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
 export function createScene(svg) {
   svg.textContent = '';
-  const defs = el('defs'), peg = el('pattern', { id: 'pegs', width: 24, height: 24, patternUnits: 'userSpaceOnUse' });
-  peg.append(el('circle', { cx: 12, cy: 12, r: 2.2, class: 'm-peg' })); defs.append(peg);
-  const bg = el('g'), wall = el('rect', { x: -3000, y: -3000, width: 6320, height: 6320, class: 'm-wall' }), pegs = el('rect', { x: -3000, y: -3000, width: 6320, height: 6320, fill: 'url(#pegs)' });
-  bg.append(wall, pegs);
+  const defs = el('defs'); /* a plain wall: no dot field */
+  const bg = el('g'), wall = el('rect', { x: -3000, y: -3000, width: 6320, height: 6320, class: 'm-wall' });
+  bg.append(wall);
   const ledge = el('g'), ledgeR = el('rect', { x: -3000, y: 232, width: 6320, height: 3000, class: 'm-ledge' }), ledgeT = el('rect', { x: -3000, y: 232, width: 6320, height: 7, class: 'm-ledge-top' });
   ledge.append(ledgeR, ledgeT);
   const g = el('g'), ruler = el('rect', { x: 10, y: 178, width: 300, height: 54, rx: 8, class: 'nl-ruler' });
@@ -21,7 +20,7 @@ export function createScene(svg) {
   const texts = [];
   function sizeFor(base) { return Math.max(base, 14.5 / (sc * scale)); }
   function layout(h, screenScale) {
-    vh = h; sc = screenScale; scale = Math.min(1.06, vh / 205);
+    vh = h; sc = screenScale; scale = Math.min(1.0, vh / 205);
     const ty = vh / 2 - 190 * scale, tx = 160 - 160 * scale;
     g.setAttribute('transform', `translate(${tx} ${ty}) scale(${scale})`);
     const ly = ty + 232 * scale; ledgeR.setAttribute('y', ly); ledgeT.setAttribute('y', ly);

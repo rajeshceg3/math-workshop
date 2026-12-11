@@ -3,9 +3,8 @@ const NS = 'http://www.w3.org/2000/svg';
 const el = (n, a = {}) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
 export function createScene(svg) {
   svg.textContent = '';
-  const defs = el('defs'), peg = el('pattern', { id: 'pegs', width: 24, height: 24, patternUnits: 'userSpaceOnUse' });
-  peg.append(el('circle', { cx: 12, cy: 12, r: 2.2, class: 'm-peg' })); defs.append(peg);
-  const bg = el('g'); bg.append(el('rect', { x: -3000, y: -3000, width: 6320, height: 6320, class: 'm-wall' }), el('rect', { x: -3000, y: -3000, width: 6320, height: 6320, fill: 'url(#pegs)' }));
+  const defs = el('defs'); /* a plain wall: no dot field */
+  const bg = el('g'); bg.append(el('rect', { x: -3000, y: -3000, width: 6320, height: 6320, class: 'm-wall' })); /* no dot field */
   const g = el('g'), strips = el('g'), guide = el('g');
   const plaque = el('rect', { x: 70, y: 244, width: 180, height: 34, rx: 8, class: 'm-win' });
   const readout = el('text', { x: 160, y: 267, 'text-anchor': 'middle', class: 'm-read' });

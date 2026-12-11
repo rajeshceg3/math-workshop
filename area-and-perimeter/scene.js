@@ -3,16 +3,15 @@ const NS = 'http://www.w3.org/2000/svg';
 const el = (n, a = {}) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
 export function createScene(svg) {
   svg.textContent = '';
-  const defs = el('defs'), peg = el('pattern', { id: 'pegs', width: 24, height: 24, patternUnits: 'userSpaceOnUse' });
-  peg.append(el('circle', { cx: 12, cy: 12, r: 2.2, class: 'm-peg' })); defs.append(peg);
-  const bg = el('g'); bg.append(el('rect', { x: -3000, y: -3000, width: 6320, height: 6320, class: 'm-wall' }), el('rect', { x: -3000, y: -3000, width: 6320, height: 6320, fill: 'url(#pegs)' }));
+  const defs = el('defs'); /* a plain wall: no dot field */
+  const bg = el('g'); bg.append(el('rect', { x: -3000, y: -3000, width: 6320, height: 6320, class: 'm-wall' })); /* no dot field */
   const g = el('g'), board = el('g');
   const plaque = el('rect', { x: 70, y: 244, width: 180, height: 34, rx: 8, class: 'm-win' });
   const readout = el('text', { x: 160, y: 267, 'text-anchor': 'middle', class: 'm-read' });
   g.append(board, plaque, readout); svg.append(defs, bg, g);
   let scale = 1, sc = 1;
   const sizeFor = (b) => Math.max(b, 14.5 / (sc * scale));
-  function layout(vh, s) { sc = s; scale = Math.min(1.0, vh / 205); g.setAttribute('transform', `translate(${160 - 160 * scale} ${vh / 2 - 150 * scale}) scale(${scale})`); }
+  function layout(vh, s) { sc = s; scale = Math.min(1.6, vh / 205); g.setAttribute('transform', `translate(${160 - 160 * scale} ${vh / 2 - 150 * scale}) scale(${scale})`); }
   function draw(f) {
     board.textContent = '';
     const rs = f.rects, gap = 22, cols = rs.reduce((a, r) => a + r.w, 0), mh = Math.max(...rs.map((r) => r.h));
