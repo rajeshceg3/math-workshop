@@ -45,8 +45,8 @@ export function createScene(svg) {
     ruler.setAttribute('x', 10); ruler.setAttribute('y', lineY);
     ruler.setAttribute('width', 300); ruler.setAttribute('height', rulerH); ruler.setAttribute('rx', Math.min(12, rulerH * 0.18));
     const span = f.hi - f.lo, step = span <= 30 ? 1 : 5;
-    const big = rulerH * 0.42, small = rulerH * 0.26;
-    const numFont = rulerH * 0.40, numY = lineY + rulerH * 0.94;
+    const big = rulerH * 0.36, small = rulerH * 0.22;
+    const numFont = rulerH * 0.38, numY = lineY + rulerH * 0.84; /* digits sit clear of the band's lower edge */
     for (let v = f.lo; v <= f.hi; v += step) {
       const major = v % f.label === 0;
       ticks.append(el('line', { x1: X(v), x2: X(v), y1: lineY, y2: lineY + (major ? big : small), class: major ? 'nl-tick big' : 'nl-tick' }));

@@ -128,7 +128,7 @@ header .trail { gap: 6px; }
 @media (prefers-reduced-motion:reduce){.nl-marker{transition:none!important}}
 #back,#theme-toggle{min-width:44px;min-height:44px;flex:0 0 auto}
 #cap{margin:0!important;padding:8px 12px;width:100%;box-sizing:border-box;background:var(--wood);border-top:0}
-#q:focus:not(:focus-visible),#coach:focus:not(:focus-visible){outline:none}
+#q:focus,#coach:focus{outline:none!important} /* programmatic focus targets, never tabbable: no ring, and no box around the question */
 @media (max-width: 899px) and (orientation: portrait) {
   #bench { justify-content: space-evenly; }
   #stage { flex: 0 1 auto; min-height: 0; }
