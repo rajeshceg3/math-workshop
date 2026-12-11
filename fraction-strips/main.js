@@ -84,7 +84,7 @@ function render() {
     const last = st.frames[st.frames.length - 1];
     const f = st.frames[Math.min(J.frame, st.frames.length - 1)];
     if (J.screen === 'ask') {
-      draw(noBanner(st.askFrame || st.frames[0]), true); ui.cap.textContent = '';
+      draw(st.askFrame || st.frames[0], true); ui.cap.textContent = ''; /* the readout stays: it states the setup, never the answer */
       ui.q.textContent = st.q;
       if (st.teach) { ui.act.textContent = st.act; ui.act.dataset.do = 'teach'; show(ui.act, true); }
       else { chips(st, (i) => dispatch({ type: 'guess', choice: i })); show(ui.chips, true); }
