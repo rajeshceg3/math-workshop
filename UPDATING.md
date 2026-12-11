@@ -8,6 +8,7 @@ Update loop for any app:
 2. Edit the folder. Gate the change (the fleet's two independent design gates).
 3. Deploy from the folder (Exchange Workshop: `npx vercel deploy --prod` inside the folder, linked to the existing exchange-workshop Vercel project): `npx wrangler pages deploy <folder> --project-name=<folder> --branch=main` with the fleet Cloudflare token. All five projects are direct-upload Cloudflare Pages; bundle-shop sits on the main Cloudflare account, the other four on the Pages Overflow account (deploy those through the dashboard: Workers and Pages, pick the project, Create deployment, upload a zip of the folder's contents; the current token cannot see the Overflow account).
 4. Verify live bytes match the folder: `scripts/verify-live.sh <folder> <live-url>`. If anything mismatches, redeploy; do not commit until live == folder.
+   The script enumerates the app's own file set (the folder, plus everything index.html, the CSS and the ES imports reference) and reads the HTTP status before it hashes anything. A non-200 is a FAIL, not a hash of the error page, and a filename the app does not have can no longer be reported as verified. It exits non-zero on any failure, and it notes files in the folder that nothing references.
 5. Commit and push this repo.
 
 Proven 2026-11-28: bundle-shop deployed from this repo's folder with wrangler; 7/7 live files identical to the folder after deploy.
