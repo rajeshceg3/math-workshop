@@ -272,3 +272,13 @@ header .trail { gap: 6px; }
 @media (min-width: 900px) and (min-height: 521px) {
   #stage { height: 66vh; align-self: center; }
 }
+
+/* the cut and the shade move like the siblings' scenes; reduced motion lands instantly on the end state */
+.fs-on, .fs-off { transform-box: fill-box; transform-origin: center; animation: fs-in .5s cubic-bezier(.3,.9,.3,1) both; transition: fill .4s ease; }
+.fs-guide { animation: fs-guide .45s ease-out both; }
+@keyframes fs-in { from { opacity: 0; transform: scaleY(.5) } to { opacity: 1; transform: none } }
+@keyframes fs-guide { from { opacity: 0 } to { opacity: 1 } }
+#machine.instant .fs-on, #machine.instant .fs-off, #machine.instant .fs-guide { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .fs-on, .fs-off, .fs-guide { animation: none !important; }
+}

@@ -10,6 +10,7 @@ export const steps = [
       'The bottom number counts the equal parts in the whole strip, which is 4. One shaded part out of 4 is 1/4.'
     ],
     act: 'Cut the strip', done: 'I saw it',
+    askFrame: { rows: [R(1, 0, 'whole'), R(2, 0, '2 parts'), R(4, 1, '4 parts')], read: '' },
     frames: [
       { rows: [R(1, 0, 'whole')], read: '1 whole', cap: 'One whole strip.' },
       { rows: [R(4, 0, '4 parts')], read: '4 equal parts', cap: 'Cut into 4 equal parts.' },
@@ -24,6 +25,7 @@ export const steps = [
       'The shaded parts are different lengths. 5 parts reach further than 3 parts, so 5/8 is longer.'
     ],
     act: 'Shade the parts', done: 'I saw it',
+    askFrame: { rows: [R(8, 3, '8 parts'), R(8, 5, '8 parts')], read: '' },
     frames: [
       { rows: [R(8, 0, '8 parts'), R(8, 0, '8 parts')], read: 'Same size parts', cap: 'Two strips, both in eighths.' },
       { rows: [R(8, 3), R(8, 0, '8 parts')], line: 3 / 8, read: '3/8 shaded', cap: 'The top strip has 3 parts shaded.' },
@@ -38,6 +40,7 @@ export const steps = [
       'In eighths, 3/4 is 6/8 and the other is 5/8. Six is not equal to five, so 3/4 is more.'
     ],
     act: 'Cut into eighths', done: 'I saw it',
+    askFrame: { rows: [R(4, 3, '3/4'), R(8, 5, '5/8')], read: '' },
     frames: [
       { rows: [R(4, 3), R(8, 5)], read: '3/4 and 5/8', cap: 'The parts are different sizes.' },
       { rows: [R(8, 6, '3/4'), R(8, 5)], line: 6 / 8, read: '3/4 is 6/8', cap: 'Each quarter is cut in two: 3/4 is 6/8.' },
@@ -52,6 +55,7 @@ export const steps = [
       'Three quarters is longer than 1/2. Two quarters match it.'
     ],
     act: 'Line them up', done: 'I saw it',
+    askFrame: { rows: [R(2, 1, '1/2'), R(4, 0, '4 parts')], read: '' },
     frames: [
       { rows: [R(2, 1), R(4, 0, '4 parts')], read: '1/2', cap: 'A strip in halves and a strip in quarters.' },
       { rows: [R(2, 1), R(4, 1)], line: 0.25, read: '1/4 is shorter', cap: 'One quarter is shorter than 1/2.' },
@@ -66,6 +70,7 @@ export const steps = [
       '8/4 would be more than the whole strip. Eighths come 8 to a whole, so 4 of them make a half.'
     ],
     act: 'Shade eighths', done: 'I saw it',
+    askFrame: { rows: [R(2, 1, '1/2'), R(8, 0, '8 parts')], read: '' },
     frames: [
       { rows: [R(2, 1), R(8, 0, '8 parts')], read: '1/2', cap: 'A strip in halves and a strip in eighths.' },
       { rows: [R(2, 1), R(8, 2)], line: 0.25, read: '2/8 is shorter', cap: 'Two eighths stop short of 1/2.' },
@@ -75,6 +80,7 @@ export const steps = [
     q: 'Why are 1/2 and 2/4 the same length? Say it out loud, then tap to hear one way to say it.',
     act: 'Show one way',
     reveal: 'A half is one of 2 equal parts. Cutting each half in two gives 4 equal parts, and the shaded length has not changed. So 1/2 is 2/4.',
+    askFrame: { rows: [R(2, 1, '1/2'), R(4, 2, '2/4')], line: 0.5, read: '' },
     frames: [ { rows: [R(2, 1), R(4, 2)], line: 0.5, read: '1/2 = 2/4', cap: 'The shaded lengths end at the same line.' } ] }
 ];
 export const copy = {
