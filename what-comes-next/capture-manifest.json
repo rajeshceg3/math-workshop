@@ -1,0 +1,61 @@
+{
+ "source_url": "https://what-comes-next.pages.dev/",
+ "final_url": "https://what-comes-next.pages.dev/",
+ "origin": "https://what-comes-next.pages.dev",
+ "captured_at": "2026-12-12T10:42:00.081Z",
+ "nav_error": null,
+ "dom_title": "What Comes Next",
+ "dom_html_sha256": "5fc2be8ff95765fa2ba280c42f19200d567541370e001487849858ecc772869c",
+ "dom_html_bytes": 8587,
+ "text_len": 80,
+ "canvas": 0,
+ "doc_status": 200,
+ "page_errors": [],
+ "console_errors": [],
+ "files": [
+  {
+   "path": "app.js",
+   "url": "https://what-comes-next.pages.dev/app.js",
+   "status": 200,
+   "mime": "application/javascript",
+   "type": "Script",
+   "size": 15065,
+   "sha256": "422e52a841ef8d365bdd97b274899e0e23a45cdf28189ce144658a0325498e54",
+   "error": null
+  },
+  {
+   "path": "index.html",
+   "url": "https://what-comes-next.pages.dev/",
+   "status": 200,
+   "mime": "text/html",
+   "type": "Document",
+   "size": 2828,
+   "sha256": "913f5fa7e5a2c38ef5685ce44098e33416c39d394973c1c560d0110f859236c2",
+   "error": null
+  },
+  {
+   "path": "kit.js",
+   "url": "https://what-comes-next.pages.dev/kit.js",
+   "status": 200,
+   "mime": "application/javascript",
+   "type": "Script",
+   "size": 5250,
+   "sha256": "eea65871f8c57729d01a1871f25334fd245264a81dda5accac752f81dc7484b3",
+   "error": null
+  },
+  {
+   "path": "styles.css",
+   "url": "https://what-comes-next.pages.dev/styles.css",
+   "status": 200,
+   "mime": "text/css",
+   "type": "Stylesheet",
+   "size": 10184,
+   "sha256": "431e7431e2435ebfc3ad34bb487b0f511367dbc429f06e8e8c42e9df77ede2b2",
+   "error": null
+  }
+ ],
+ "external": [],
+ "failures": [],
+ "filed_at": "2026-12-12",
+ "filed_into": "math-workshop/what-comes-next"
+}

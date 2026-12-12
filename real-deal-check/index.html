@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="color-scheme" content="light dark">
+<title>Deal Detective</title>
+<style>:root{--bg:#eaf0f8;--bg2:#dde6f3;--surf:#fff;--ink:#101828;--mute:#4a5568;--line:#2552e8;--sale:#d62d20;--good:#0a7f57;--bd:#c9d3e3;--btn:#101828;--btnt:#fff;--tag:#fff7d6;--tagi:#2a2200;--chipbg:#e3ebfa;--grid:#d5deec;--s:14px;--m:16px;--l:20px}
+[data-t=dark]{--bg:#0a0f1e;--bg2:#10172d;--surf:#141c36;--ink:#eef2ff;--mute:#aab5d3;--line:#7ba0ff;--sale:#ff7466;--good:#38d39f;--bd:#2a3558;--btn:#eef2ff;--btnt:#0a0f1e;--tag:#2a2411;--tagi:#ffe9a3;--chipbg:#1b2546;--grid:#222d4f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(120% 80% at 50% -10%,var(--bg2),var(--bg));color:var(--ink);font:var(--m)/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;overflow-x:hidden;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+#app{min-height:100%;display:flex;flex-direction:column;max-width:1040px;margin:0 auto;padding:8px 16px 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px}
+.brand{font-weight:800;letter-spacing:.2px;font-size:var(--m);white-space:nowrap}
+#theme{width:48px;height:48px;border-radius:10px;border:2px solid var(--bd);background:var(--surf);display:grid;place-items:center;flex:0 0 auto}
+#theme svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2}
+/* chapter-icon rail */
+ol#pips,ol.dots{list-style:none;margin:0;padding:0;display:flex;gap:4px;align-items:center}
+#pips{flex:1;justify-content:flex-end;min-width:0}
+.rl{position:relative;width:44px;height:44px;flex:0 0 44px;border-radius:8px;border:2px dashed var(--bd);background:transparent;color:var(--mute);display:grid;place-items:center;transition:background .3s,color .3s,border-color .3s}
+.rl svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rl.cur{border:3px solid var(--line);background:var(--line);color:#fff}
+[data-t=dark] .rl.cur{color:#0a0f1e}
+.rl.ok{border:2px solid var(--good);color:var(--good);background:var(--surf)}
+.rl.no{border:2px solid var(--sale);color:var(--sale);background:var(--surf)}
+.rl .mk{position:absolute;right:-4px;top:-6px;min-width:18px;height:18px;border-radius:4px;background:var(--good);color:#fff;font-size:14px;line-height:18px;text-align:center;font-weight:900}
+.rl.no .mk{background:var(--sale)}
+.rl:not(.ok):not(.no) .mk{display:none}
+#app:not(.pl) #pips{display:none}
+#app.pl .brand{display:none}
+main{flex:1;display:grid;gap:12px;align-content:start;margin-top:6px}
+.screen{display:none}.screen.on{display:block;animation:in .5s cubic-bezier(.2,1.2,.4,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#play{display:none;gap:12px;grid-template-columns:1fr}
+#play.on{display:grid}
+.card{background:var(--surf);border:2px solid var(--bd);border-radius:12px;padding:14px}
+#left{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:start}
+#icon{width:76px;height:76px;border-radius:10px;background:var(--chipbg);display:grid;place-items:center}
+#icon svg{width:52px;height:52px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#pname{font-size:var(--l);font-weight:800;line-height:1.2;margin:2px 0 4px}
+#pname:focus{outline:none}#pname:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+#pnote{color:var(--mute);font-size:var(--s)}
+#tagwrap{grid-column:1/-1;display:flex;justify-content:center;height:138px;perspective:600px;overflow:visible}
+.tg{position:relative;transform-origin:50% 0;width:210px;margin-top:0;will-change:transform}
+.tg .str{position:absolute;left:50%;top:-6px;width:2px;height:26px;background:var(--mute);transform:translateX(-50%)}
+.tg .body{margin-top:18px;background:var(--tag);color:var(--tagi);border-radius:10px;padding:26px 14px 12px;text-align:center;border:2px solid rgba(0,0,0,.12);box-shadow:0 10px 24px rgba(10,20,50,.22);position:relative}
+.tg .hole{position:absolute;left:50%;top:7px;width:14px;height:14px;border-radius:7px;background:var(--bg);transform:translateX(-50%);border:2px solid rgba(0,0,0,.2)}
+.tg .now{font-size:40px;font-weight:900;line-height:1}
+.tg .was{font-size:var(--m);margin-top:2px;opacity:.85}.tg .was s{text-decoration-thickness:2px}
+.tg .off{position:absolute;right:-14px;top:-12px;background:var(--sale);color:#fff;font-weight:900;font-size:var(--m);padding:6px 10px;border-radius:4px;transform:rotate(8deg);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.tg.pop .off{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}@keyframes pop{from{transform:rotate(8deg) scale(0)}}
+#chartcard{position:relative;padding:10px 10px 6px}
+#bub{position:absolute;top:8px;left:0;transform:translateX(-50%);background:var(--btn);color:var(--btnt);border-radius:6px;padding:4px 10px;font-weight:800;font-size:var(--s);white-space:nowrap;pointer-events:none;z-index:2}
+#chart{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#chart text{font:700 var(--s) system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--surf);stroke-width:5px;stroke-linejoin:round}
+#hint{height:24px;line-height:24px;text-align:center;font-weight:700;font-size:var(--s);color:var(--mute);white-space:nowrap;overflow:hidden}
+#ctl{display:grid;gap:10px;align-content:start}
+#ask{font-weight:800;font-size:var(--l);line-height:1.25}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{min-height:56px;border-radius:8px;border:2px solid var(--btn);background:var(--btn);color:var(--btnt);font-weight:800;font-size:var(--m);padding:0 14px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn:active{transform:scale(.96)}
+.btn:focus-visible,#theme:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+#res{display:none}
+#res.on{display:grid;gap:10px;animation:in .45s cubic-bezier(.2,1.2,.4,1)}
+#stamp{display:inline-block;justify-self:start;font-weight:900;font-size:var(--l);padding:4px 12px;border-radius:4px;border:3px solid currentColor;transform:rotate(-3deg);animation:stamp .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes stamp{from{transform:rotate(-14deg) scale(2.2);opacity:0}}
+#stamp.ok{color:var(--good)}#stamp.no{color:var(--sale)}
+#why{font-size:var(--m)}
+.stats{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:var(--s);color:var(--mute);border-top:2px solid var(--bd);padding-top:8px}
+.stats span b{color:var(--ink);font-weight:800}
+#intro,#end{text-align:left}
+h1{font-size:34px;line-height:1.1;margin:8px 0;font-weight:900;letter-spacing:-.5px}
+h2{font-size:28px;line-height:1.15;margin:6px 0;font-weight:900}
+h2#pname{font-size:var(--l);margin:2px 0 4px;line-height:1.2}
+p{margin:8px 0}
+.mute{color:var(--mute);font-size:var(--s)}
+.big{font-size:56px;font-weight:900;line-height:1}
+.fact{border-left:5px solid var(--line);padding:6px 12px;background:var(--chipbg);border-radius:0 8px 8px 0;font-size:var(--m)}
+a{color:var(--line);font-weight:700}
+ol.dots{margin:10px 0}ol.dots .rl{width:48px;height:48px;flex-basis:48px}ol.dots .rl svg{width:30px;height:30px}
+ul.tips{margin:8px 0;padding-left:20px}ul.tips li{margin:4px 0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,40px);background:var(--btn);color:var(--btnt);padding:10px 16px;border-radius:8px;font-weight:700;opacity:0;transition:.3s;font-size:var(--s);z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.rh{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.rh .btn{min-width:150px;flex:0 0 auto}
+.tg0{display:flex;justify-content:center;height:160px;margin:6px 0 0}
+.tg0 .tg{width:230px;animation:swing 3.6s ease-in-out infinite;transform:rotate(-7deg)}
+@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.tg0 .now{font-size:44px}
+#ln.dr{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1s cubic-bezier(.4,0,.2,1) forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.cf{position:fixed;width:9px;height:14px;border-radius:2px;pointer-events:none;z-index:8;animation:cf 1.1s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+#case{display:none;list-style:none;margin:6px 0 0;padding:0;width:100%}
+
+/* desktop */
+@media(min-width:900px){
+ :root{--s:16px;--m:20px;--l:28px}
+ #app{max-width:1240px;padding:14px 36px 24px}main{margin-top:6px;align-content:start}
+ .brand{font-size:var(--m)}#app.pl .brand{display:block}
+ h1{font-size:56px;letter-spacing:-1.5px}.card{padding:20px}.btn{min-height:64px}
+ #icon{width:96px;height:96px}#icon svg{width:64px;height:64px}
+ #play.on{grid-template-columns:minmax(380px,440px) 1fr;gap:24px;align-items:stretch}
+ #left{grid-template-columns:1fr;justify-items:start;align-content:start;gap:8px}
+ #tagwrap{height:240px;justify-self:center}.tg{width:320px}.tg .now{font-size:64px}.tg .off{padding:8px 14px}.tg .body{padding:36px 18px 16px}.tg .hole{width:18px;height:18px;border-radius:9px;top:10px}
+ #right{align-content:start}#chartcard{padding:16px 16px 8px}
+ #bub{padding:6px 14px;top:14px}
+ .rh .btn{min-width:180px}
+ .rl{width:48px;height:48px;flex-basis:48px}.rl svg{width:30px;height:30px}ol#pips{gap:6px}
+ #intro.on{display:grid;grid-template-columns:1.1fr .9fr;gap:8px 48px;align-items:center;max-width:1100px;margin:14px auto 0}
+ #intro>*{grid-column:1}#intro .tg0{grid-column:2;grid-row:1/7;height:min(380px,46vh);margin:0}#intro .tg0 .tg{width:360px}#intro .tg0 .now{font-size:76px}
+ #start{max-width:420px}
+ #end.on{display:grid;grid-template-columns:1fr 1fr;gap:8px 48px;align-items:start;max-width:1100px;margin:14px auto 0}
+ #end>*{grid-column:1}#end .fact,#end ul{grid-column:2}#end .fact{grid-row:1/4}#end ul{grid-row:4/6}#end .row{max-width:520px}.big{font-size:96px}h2{font-size:36px}
+ #app:not(.pl) main{align-content:center}
+ #case{display:block;border-top:2px solid var(--bd);padding-top:10px;width:100%}
+ #case li{display:flex;justify-content:space-between;align-items:center;font-size:var(--m);padding:4px 8px;color:var(--mute);font-weight:600;border-left:4px solid transparent}
+ #case li.now{color:var(--ink);border-left-color:var(--line);font-weight:800}
+ #case li b{font-size:var(--m)}#case li.ok b{color:var(--good)}#case li.no b{color:var(--sale)}#case li.ok,#case li.no{color:var(--ink)}
+}
+@media(min-width:900px) and (max-height:820px){
+ #icon,#pnote{display:none}#tagwrap{height:200px}.tg{width:280px}.tg .now{font-size:54px}.tg .body{padding:32px 16px 14px}
+ #case li{padding:2px 8px}.card{padding:14px}h1{font-size:48px}.big{font-size:80px}#intro .tg0{height:min(340px,42vh)}
+}
+/* phones, short */
+@media(max-height:790px) and (max-width:500px){
+ #tagwrap{height:124px}.tg{width:180px}.tg .now{font-size:34px}.tg .body{padding:22px 12px 10px}#icon{width:56px;height:56px}#icon svg{width:38px;height:38px}#left{grid-template-columns:56px 1fr}#pnote{display:none}
+ .card{padding:10px}h1{font-size:30px}.tg0{height:150px}.tg0 .tg{width:190px}
+}
+@media(max-height:600px) and (max-width:500px){
+ :root{--l:16px}
+ #left{grid-template-columns:1fr 150px;grid-template-areas:"i t" "n t";gap:0 8px;align-content:start}
+ #icon{grid-area:i;width:40px;height:40px;border-radius:8px}#icon svg{width:28px;height:28px}#left>div:nth-child(2){grid-area:n}#tagwrap{grid-area:t;height:100px}.tg{width:140px}.tg .now{font-size:28px}.tg .was{font-size:var(--s)}.tg .body{padding:20px 8px 8px}.tg .off{font-size:var(--s);right:-8px}
+ #pname{margin:4px 0 0}.btn{min-height:48px}h1{font-size:26px;margin:2px 0}.big{font-size:44px}main{gap:8px}#play.on{gap:8px}#right{gap:8px!important}
+ .tg0{height:104px;margin:0}.tg0 .tg{width:150px}.tg0 .now{font-size:28px}#intro .fact{display:none}
+ #res.on{gap:6px}#why{font-size:var(--s);line-height:1.35}#end ul{display:none}#end .fact{font-size:var(--s)}#end .big{font-size:40px}h2{font-size:22px}ol.dots{margin:6px 0}#intro p{margin:4px 0}
+ #stamp{white-space:nowrap;padding:2px 10px}.rh .btn{min-width:120px}.stats{padding-top:4px}
+ #play.rv #tagwrap{display:none}#play.rv #left{grid-template-columns:40px 1fr;grid-template-areas:none;align-items:center}#play.rv #icon{grid-area:auto}#play.rv #left>div:nth-child(2){grid-area:auto}#pname{margin:0}
+}
+@media(max-height:600px) and (max-width:500px){.rl{width:44px;height:44px;flex-basis:44px}.rl svg{width:26px;height:26px}}
+@media(max-width:340px){ol#pips{gap:2px}.rl{width:44px;flex-basis:44px}#theme{width:44px;height:44px}}
+@media(max-width:500px) and (min-height:601px){#tagwrap{transition:height .45s cubic-bezier(.3,1.2,.5,1),opacity .3s}#play.rv #tagwrap{height:0;opacity:0;overflow:hidden}}
+@media(max-height:720px) and (min-height:601px) and (max-width:500px){#tagwrap{height:108px}.tg{width:168px}.tg .now{font-size:30px}.tg .body{padding:20px 10px 8px}}
+#play.rv #left{row-gap:0}
+/* short landscape: chart, tag and the call buttons all side by side */
+@media(max-height:460px) and (orientation:landscape){
+ :root{--l:16px}
+ #app{padding:8px 12px 6px}header{min-height:48px}#theme{width:44px;height:44px}main{margin-top:0;gap:8px}
+ #app.pl .brand{display:none}
+ #play.on{grid-template-columns:128px 1fr;gap:8px;align-items:start}
+ #left{grid-template-columns:1fr;gap:2px;padding:6px 8px;position:static}#icon,#pnote{display:none}#pname{font-size:var(--m);margin:0;line-height:1.15}
+ #tagwrap{grid-column:1;height:96px}.tg{width:108px}.tg .now{font-size:24px}.tg .body{padding:18px 6px 6px}.tg .hole{width:10px;height:10px;top:5px}.tg .was{font-size:var(--s);margin-top:0}.tg .off{font-size:var(--s);right:-10px;padding:3px 6px}
+ #right{grid-template-columns:1fr 156px;gap:8px!important;align-items:stretch}
+ .card{padding:6px 8px}#chartcard{padding:6px 6px 2px}#ctl{align-content:start;gap:8px}#ask{line-height:1.2}
+ .row{grid-template-columns:1fr}.btn{min-height:44px}
+ #res.on{gap:6px}#stamp{padding:2px 8px}#why{font-size:var(--s);line-height:1.3}.rh{display:contents}
+ .stats{padding-top:4px;gap:2px 10px}.stats span:first-child{display:none}.rh .btn{min-width:0;width:100%}
+ #play.rv{grid-template-columns:1fr!important}#play.rv #left{display:none}#play.rv #right{grid-template-columns:1fr 230px}
+ #res.on{display:grid}
+ #intro.on{display:grid;grid-template-columns:1fr 200px;gap:2px 16px;align-items:center}#intro>*{grid-column:1}#intro .tg0{grid-column:2;grid-row:1/6;height:140px;margin:0;display:flex}.tg0 .tg{width:150px}.tg0 .now{font-size:28px}#intro .fact,#intro .mute{display:none}h1{font-size:26px;margin:0}#intro p{margin:2px 0}.big{font-size:32px}
+ #end.on{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px}#end .big{grid-column:1}#end h2{grid-column:1;font-size:20px}#end .dots{grid-column:1;margin:2px 0}#end .fact{grid-column:2;grid-row:1/5;font-size:var(--s)}#end ul{display:none}#end .row{grid-column:1}#end .mute{display:none}#end h2{font-size:var(--m);margin:0}#end .big{font-size:36px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><div id="app">
+<header><div class="brand">Deal Detective</div><ol id="pips" aria-label="Case progress"></ol>
+<button id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></header>
+<main>
+<section id="intro" class="screen on">
+ <div class="tg0" aria-hidden="true"><div class="tg"><div class="str"></div><div class="body"><div class="hole"></div><div class="now">₹499</div><div class="was">was <s>₹999</s></div><div class="off">-50%</div></div></div></div>
+ <h1>Is that sale price real?</h1>
+ <p>Five price tags. Drag the lens back through 90 days of price history, then call each one: grab it, or wait it out.</p>
+ <p class="fact">A UK study of 756 products over a year found that only 22% of offers hit their lowest price during the 2025 sales weeks.</p>
+ <p><button class="btn" id="start" style="width:100%">Start the case</button></p>
+ <p class="mute">Prices in the game are made up. Nothing is saved or tracked.</p>
+</section>
+<section id="play">
+ <div id="left" class="card">
+  <div id="icon"></div>
+  <div><h2 id="pname" tabindex="-1"></h2><div id="pnote">Price history, last 90 days</div></div>
+  <div id="tagwrap"><div id="tag" class="tg"><div class="str"></div><div class="body"><div class="hole"></div><div class="now"></div><div class="was"></div><div class="off"></div></div></div></div>
+  <ol id="case"></ol>
+ </div>
+ <div id="right" style="display:grid;gap:12px">
+  <div class="card" id="chartcard"><div id="bub"></div><svg id="chart" role="img" aria-label="Price history chart"></svg><div id="hint">Drag the lens back in time</div></div>
+  <div id="ctl" class="card">
+   <div id="ask">Is today the lowest price in 90 days?</div>
+   <div class="row" id="calls"><button class="btn" id="grab">Grab it</button><button class="btn alt" id="wait">Wait it out</button></div>
+   <div id="res" aria-live="polite"><div class="rh"><span id="stamp"></span><button class="btn" id="next"></button></div><div id="why"></div><div class="stats" id="stats"></div></div>
+  </div>
+ </div>
+</section>
+<section id="end" class="screen">
+ <div class="big" id="score"></div>
+ <h2 id="rank"></h2>
+ <ol class="dots" id="dots" aria-label="Your calls"></ol>
+ <p class="fact" id="src"></p>
+ <ul class="tips"><li>Check the price history before you buy.</li><li>Ask how long the "was" price really existed.</li><li>If it can wait, it often can get cheaper.</li></ul>
+ <div class="row"><button class="btn" id="share">Share my score</button><button class="btn alt" id="again">Play again</button></div>
+</section>
+</main></div>
+<div id="toast" role="status"></div>
+<script>(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var NS="http://www.w3.org/2000/svg";
+function rng(s){return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function rp(n){return "\u20B9"+Math.round(n).toLocaleString("en-IN")}
+var ICONS={
+ phones:'<path d="M12 30v-6a16 16 0 0 1 32 0v6"/><rect x="8" y="30" width="9" height="15" rx="4"/><rect x="39" y="30" width="9" height="15" rx="4"/>',
+ fryer:'<rect x="9" y="12" width="38" height="34" rx="10"/><circle cx="28" cy="31" r="9"/><path d="M16 19h8M36 19h4"/>',
+ shoe:'<path d="M8 38c0-8 4-12 8-14l6 5 6-4 12 8c4 1 8 3 8 8H8z"/><path d="M8 44h44"/>',
+ speaker:'<rect x="15" y="8" width="26" height="40" rx="10"/><circle cx="28" cy="32" r="8"/><circle cx="28" cy="18" r="2.5"/>',
+ kettle:'<path d="M14 20h24l4 24H12z"/><path d="M38 24c8 0 8 12 2 14M20 20c0-6 12-6 12 0M12 28L6 24"/>'
+};
+var CASES=[
+ {n:"Over-ear headphones",ic:"phones",was:6000,sale:4200,seed:11,f:function(d,r){var b=6000*(1+(r()-.5)*.03);if(d>=30&&d<=38)b=5700*(1+(r()-.5)*.02);return b}},
+ {n:"Air fryer",ic:"fryer",was:5200,sale:3640,seed:23,f:function(d,r){var b=3400;if(d>=70&&d<=82)b=5200;if(d>=83)b=3500;return b*(1+(r()-.5)*.02)}},
+ {n:"Running shoes",ic:"shoe",was:4300,sale:3600,seed:37,f:function(d,r){var b=4300;[14,36,58,79].forEach(function(s){if(d>=s&&d<=s+2)b=3550});return b*(1+(r()-.5)*.012)}},
+ {n:"Electric kettle",ic:"kettle",was:1800,sale:1540,seed:41,f:function(d,r){return 1800*(1+(r()-.5)*.03)-d*.0}},
+ {n:"Smart speaker",ic:"speaker",was:4000,sale:3400,seed:59,f:function(d,r){var b=4000;if(d>=20&&d<=28)b=2900;return b*(1+(r()-.5)*.012)}}
+];
+CASES.forEach(function(c){var r=rng(c.seed),s=[];for(var d=0;d<89;d++)s.push(Math.round(c.f(d,r)/10)*10);s.push(c.sale);c.s=s;analyse(c)});
+function analyse(c){
+ var p=c.s.slice(0,89),sorted=p.slice().sort(function(a,b){return a-b});
+ c.med=sorted[44];c.low=sorted[0];c.lowDay=p.indexOf(c.low);
+ c.atWas=p.filter(function(v){return v>=c.was*.97}).length;
+ var runs=0,inr=false;p.forEach(function(v){var h=v<=c.sale*1.02;if(h&&!inr)runs++;inr=h});c.runs=runs;
+ c.pct=Math.round((c.was-c.sale)/c.was*100);
+ c.vs=(c.med-c.sale)/c.med;
+ var fake=c.atWas<20&&c.vs<.08&&c.pct>=15&&c.was>c.med*1.15;
+ c.good=!fake&&runs<3&&c.sale<=c.low*1.01&&c.vs>=.08;
+ c.kind=fake?"fake":runs>=3?"again":c.sale>c.low*1.01?"before":c.vs<.08?"meh":"real";
+}
+var st={i:0,score:0,res:[],done:false,moved:false,tx:89,cx:89,drag:false};
+var W=300,H=200,PADL=8,PADR=12,PADT=34,PADB=26,lo,hi,LB=0;
+function X(d){return PADL+(W-PADL-PADR)*d/89}
+function Y(v){return PADT+LB+(H-PADT-PADB-2*LB)*(1-(v-lo)/(hi-lo))}
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+var chart=$("chart"),bub=$("bub"),hdl,lensLine,lensDot,lensHit,lensRing,lensHalo;
+function cur(){return CASES[st.i]}
+function kfmt(v){return v>=1000?"\u20B9"+(v/1000).toFixed(1)+"k":"\u20B9"+Math.round(v)}
+var SHORTP=function(){return innerHeight<=600&&innerWidth<=500};
+var LAND=function(){return innerHeight<=460&&innerWidth>innerHeight};
+function draw(){
+ var c=cur(),card=$("chartcard");var hadFocus=document.activeElement&&document.activeElement.id==="hdl";W=Math.max(180,card.clientWidth-20);
+ H=Math.round(Math.max(150,Math.min(270,W*.58)));
+ if(innerWidth>=900)H=Math.max(250,Math.min(500,innerHeight-480));
+ if(SHORTP())H=Math.max(100,Math.min(122,innerHeight-446));
+ if(LAND())H=Math.max(130,Math.min(230,innerHeight-122));
+ if(innerWidth<500&&innerHeight<=720&&!SHORTP()&&!st.done)H=Math.min(H,150);LB=H>=165?20:0;
+ PADL=W<340?50:56;PADR=12;PADT=innerWidth>=900?40:34;
+ chart.setAttribute("viewBox","0 0 "+W+" "+H);chart.setAttribute("width",W);chart.setAttribute("height",H);
+ chart.innerHTML="";
+ var mn=Math.min.apply(null,c.s),mx=Math.max.apply(null,c.s.concat([c.was]));lo=mn;hi=mx;
+ var defs=el("defs",{},chart),g=el("linearGradient",{id:"gr",x1:0,y1:0,x2:0,y2:1},defs);
+ el("stop",{offset:"0","stop-color":"var(--line)","stop-opacity":".35"},g);el("stop",{offset:"1","stop-color":"var(--line)","stop-opacity":"0"},g);
+ var pt=el("pattern",{id:"ht",width:7,height:7,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},defs);el("line",{x1:0,y1:0,x2:0,y2:7,stroke:"var(--line)","stroke-width":1.4,"stroke-opacity":".22"},pt);
+ /* sale week band */
+ el("rect",{x:X(82),y:PADT-4,width:X(89)-X(82)+PADR-2,height:H-PADB-PADT+4,rx:3,fill:"var(--sale)","fill-opacity":".11"},chart);
+ /* grid + y ticks */
+ for(var k=0;k<3;k++){var vv=hi-(hi-lo)*k/2,yy=Y(vv);el("line",{x1:PADL,x2:W-PADR,y1:yy,y2:yy,stroke:"var(--grid)","stroke-width":1},chart);var yt=el("text",{x:PADL-6,y:yy+5,"text-anchor":"end"},chart);yt.textContent=kfmt(vv)}
+ var d="M"+X(0)+" "+Y(c.s[0]);for(var i=1;i<90;i++)d+="L"+X(i).toFixed(1)+" "+Y(c.s[i]).toFixed(1);
+ var area=d+"L"+X(89)+" "+(H-PADB)+"L"+X(0)+" "+(H-PADB)+"Z";
+ el("path",{d:area,fill:"url(#gr)"},chart);el("path",{d:area,fill:"url(#ht)"},chart);
+ el("path",{id:"ln",pathLength:1,d:d,fill:"none",stroke:"var(--line)","stroke-width":3.5,"stroke-linejoin":"round","stroke-linecap":"round"},chart);
+ /* price-step markers */
+ for(i=1;i<89;i++){var ch=(c.s[i]-c.s[i-1])/c.s[i-1];if(Math.abs(ch)>.1){var mk=el("circle",{cx:X(i),cy:Y(c.s[i]),r:4.5,fill:"var(--surf)",stroke:ch>0?"var(--sale)":"var(--good)","stroke-width":2.5},chart)}}
+ var t1=el("text",{x:PADL,y:H-6},chart);t1.textContent=W<260?"90d ago":"90 days ago";
+ var t2=el("text",{x:W-PADR,y:H-6,"text-anchor":"end"},chart);t2.textContent="Today";
+ var tl=t2.getComputedTextLength?t2.getComputedTextLength():44;var sw=el("text",{x:W-PADR-tl-12,y:H-6,"text-anchor":"end"},chart);sw.setAttribute("style","fill:var(--sale)");sw.textContent=W<300?"sale":"sale week";
+ el("circle",{cx:X(89),cy:Y(c.s[89]),r:6,fill:"var(--sale)",stroke:"var(--surf)","stroke-width":2},chart);
+ if(st.done)reveal();
+ lensLine=el("line",{y1:PADT-6,y2:H-PADB,stroke:"var(--ink)","stroke-width":2,"stroke-dasharray":"4 4"},chart);
+ lensDot=el("circle",{r:9,fill:"var(--surf)",stroke:"var(--ink)","stroke-width":3.5},chart);
+ lensRing=el("circle",{r:17,fill:"none",stroke:"var(--line)","stroke-width":4,display:"none"},chart);lensHalo=el("circle",{r:21,fill:"none",stroke:"var(--surf)","stroke-width":3,display:"none"},chart);
+ lensHit=el("circle",{r:26,fill:"transparent",id:"hdl",tabindex:0,role:"slider","aria-label":"Price history lens, use arrow keys, Home and End","aria-valuemin":0,"aria-valuemax":89,style:"cursor:grab;outline:none"},chart);
+ lensHit.addEventListener("focus",function(){var k=true;try{k=lensHit.matches(":focus-visible")}catch(e){}if(k){lensRing.removeAttribute("display");lensHalo.removeAttribute("display")}});
+ lensHit.addEventListener("blur",function(){lensRing.setAttribute("display","none");lensHalo.setAttribute("display","none")});
+ lensHit.addEventListener("keydown",function(e){var m={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageDown:-7,PageUp:7,Home:-89,End:89}[e.key];if(m==null)return;e.preventDefault();st.tx=Math.max(0,Math.min(89,Math.round(st.tx)+m));st.moved=true;hint();loop()});
+ pos(st.cx);
+ if(hadFocus){lensHit.focus({preventScroll:true})}
+}
+function reveal(){
+ var c=cur(),yl=Y(c.low),yw=Y(Math.max(c.was,hi));
+ el("line",{x1:PADL,x2:W-PADR,y1:yl,y2:yl,stroke:"var(--good)","stroke-width":2,"stroke-dasharray":"6 5"},chart);
+ el("line",{x1:PADL,x2:W-PADR,y1:Y(c.was),y2:Y(c.was),stroke:"var(--sale)","stroke-width":2,"stroke-dasharray":"2 5","stroke-linecap":"round"},chart);
+ el("circle",{cx:X(c.lowDay),cy:yl,r:6,fill:"var(--good)",stroke:"var(--surf)","stroke-width":2},chart);
+ if(!LB)return;
+ var t1=c.kind==="fake"?"was "+rp(c.was)+" for "+c.atWas+" days":"was "+rp(c.was),t2="low "+rp(c.low);
+ var a=el("text",{x:PADL+4,y:Math.min(Y(c.was),Y(hi))-7},chart);a.setAttribute("style","fill:var(--sale)");a.textContent=t1;
+ var w2=t2.length*8.4,lx=Math.max(PADL+4,Math.min(X(86)-w2,X(c.lowDay)-w2/2));
+ var b=el("text",{x:lx,y:Math.max(yl,Y(lo))+17},chart);b.setAttribute("style","fill:var(--good)");b.textContent=t2}
+function pos(v){
+ var c=cur(),d=Math.round(v),x=X(v),pi=Math.round(Math.max(0,Math.min(89,d))),y=Y(c.s[pi]);
+ lensLine.setAttribute("x1",x);lensLine.setAttribute("x2",x);lensDot.setAttribute("cx",x);lensDot.setAttribute("cy",y);lensHit.setAttribute("cx",x);lensHit.setAttribute("cy",y);lensRing.setAttribute("cx",x);lensRing.setAttribute("cy",y);lensHalo.setAttribute("cx",x);lensHalo.setAttribute("cy",y);
+ lensHit.setAttribute("aria-valuenow",pi);lensHit.setAttribute("aria-valuetext",(pi===89?"Today":(89-pi)+" days ago")+", "+rp(c.s[pi]));
+ bub.textContent=(pi===89?"Today":(89-pi)+"d ago")+" \u00B7 "+rp(c.s[pi]);
+ var bw=bub.offsetWidth,cx=chart.getBoundingClientRect().left-$("chartcard").getBoundingClientRect().left+x;
+ bub.style.left=Math.max(bw/2+4,Math.min($("chartcard").clientWidth-bw/2-4,cx))+"px";
+}
+var raf=0,ang=0,vel=0,last=0,spring=0;
+function loop(){if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){
+ raf=0;var dx=st.tx-st.cx;
+ if(RM){st.cx=st.tx}else{st.cx+=dx*.28;if(Math.abs(st.tx-st.cx)<.02)st.cx=st.tx}
+ pos(st.cx);
+ if(!RM){vel+=-(st.cx-last)*.9;last=st.cx}
+ vel+=-ang*.08;vel*=.92;ang+=vel;ang=Math.max(-28,Math.min(28,ang));
+ if(RM)ang=0;
+ document.getElementById("tag").style.transform="rotate("+ang.toFixed(2)+"deg)";
+ if(st.cx!==st.tx||Math.abs(vel)>.02||Math.abs(ang)>.05)raf=requestAnimationFrame(tick);else{ang=0;document.getElementById("tag").style.transform=""}
+}
+function hint(){$("hint").textContent=st.moved?"Rings mark price jumps":"Drag the lens back in time"}
+function fromEvent(e){var r=chart.getBoundingClientRect(),x=(e.clientX-r.left)*(W/r.width);return Math.max(0,Math.min(89,(x-PADL)/(W-PADL-PADR)*89))}
+chart.addEventListener("pointerdown",function(e){st.drag=true;chart.setPointerCapture(e.pointerId);st.tx=fromEvent(e);st.moved=true;hint();loop();if(e.pointerType!=="mouse")e.preventDefault()});
+chart.addEventListener("pointermove",function(e){if(!st.drag)return;st.tx=fromEvent(e);loop()});
+chart.addEventListener("pointerup",function(){st.drag=false});chart.addEventListener("pointercancel",function(){st.drag=false});
+function show(id){$("app").classList.toggle("pl",id==="play");["intro","end"].forEach(function(s){$(s).classList.toggle("on",s===id)});$("play").classList.toggle("on",id==="play")}
+function rail(big){var h="";CASES.forEach(function(k,n){var r=st.res[n],cl=r===true?"ok":r===false?"no":(!big&&n===st.i?"cur":""),lb=(n+1)+", "+k.n+(r===true?", right":r===false?", missed":(!big&&n===st.i?", current":", not played yet"));
+ h+='<li class="rl '+cl+'" role="listitem" aria-label="'+lb+'"'+(cl==="cur"?' aria-current="step"':'')+'><svg viewBox="0 0 56 56" aria-hidden="true">'+ICONS[k.ic]+'</svg><span class="mk" aria-hidden="true">'+(r===true?"\u2713":r===false?"\u00D7":"")+'</span></li>'});return h}
+function pips(){var cs="";CASES.forEach(function(k,n){var r=st.res[n];cs+='<li class="'+(n===st.i?"now ":"")+(r===true?"ok":r===false?"no":"")+'"><span>'+(n+1)+". "+k.n+"</span><b>"+(r===true?"\u2713":r===false?"\u00D7":n===st.i?"now":"")+"</b></li>"});$("case").innerHTML=cs;$("pips").innerHTML=rail(false)}
+function round(){
+ var c=cur();$("play").classList.remove("rv");st.done=false;st.moved=false;st.tx=st.cx=89;ang=vel=0;
+ $("icon").innerHTML='<svg viewBox="0 0 56 56" aria-hidden="true">'+ICONS[c.ic]+'</svg>';
+ $("pname").textContent=c.n;
+ var t=$("tag");t.querySelector(".now").textContent=rp(c.sale);t.querySelector(".was").innerHTML="was <s>"+rp(c.was)+"</s>";t.querySelector(".off").textContent="-"+c.pct+"%";
+ t.classList.remove("pop");void t.offsetWidth;t.classList.add("pop");
+ $("res").classList.remove("on");$("calls").style.display="";$("ask").style.display="";
+ hint();pips();draw();try{$("pname").focus({preventScroll:true})}catch(e){}
+ if(!RM){st.cx=60;st.tx=89;loop()}
+}
+function call(grab){
+ if(st.done)return;var c=cur();st.done=true;st.tx=89;$("play").classList.add("rv");
+ var ok=grab===c.good;st.res[st.i]=ok;if(ok)st.score++;pips();
+ $("calls").style.display="none";$("ask").style.display="none";
+ var s=$("stamp");s.className=ok?"ok":"no";s.textContent=ok?"Good call":"Fooled";
+ var why;
+ if(c.kind==="fake")why="The \u201Cwas\u201D price of "+rp(c.was)+" lasted only "+c.atWas+" days. It usually costs "+rp(c.med)+", so the real saving is "+(c.vs>=0?Math.round(c.vs*100)+"%":"nothing: it costs "+Math.round(-c.vs*100)+"% more")+".";
+ else if(c.kind==="again")why="This price has come around "+c.runs+" times in the last 90 days. It is a regular dip, not a rare one.";
+ else if(c.kind==="before")why="It cost "+rp(c.low)+" "+(89-c.lowDay)+" days ago. Today\u2019s "+rp(c.sale)+" is not the lowest it has been.";
+ else why="Today is the lowest price in 90 days, "+Math.round(c.vs*100)+"% under what it usually costs ("+rp(c.med)+"). A real deal.";
+ $("why").textContent=why;
+ $("stats").innerHTML='<span>Tag <b>-'+c.pct+'%</b></span><span>Usual <b>'+rp(c.med)+'</b></span><span>Low <b>'+rp(c.low)+'</b></span>';
+ $("next").textContent=st.i<4?"Next tag":"See my case file";
+ $("res").classList.add("on");draw();$("next").focus({preventScroll:true});if(ok&&!RM)burst();
+ try{if(navigator.vibrate)navigator.vibrate(ok?[10,40,10]:30)}catch(e){}
+ if(!RM){vel=ok?-6:8;loop()}
+}
+function burst(){var r=$("stamp").getBoundingClientRect(),cs=["#0a7f57","#2552e8","#e8a400","#d62d20","#7a3cff"];
+ for(var i=0;i<18;i++){var e=document.createElement("i");e.className="cf";e.style.left=(r.left+r.width/2)+"px";e.style.top=(r.top+r.height/2)+"px";e.style.background=cs[i%5];
+  var a=Math.random()*6.28,d=60+Math.random()*90;e.style.setProperty("--dx",(Math.cos(a)*d)+"px");e.style.setProperty("--dy",(Math.sin(a)*d-20)+"px");e.style.setProperty("--r",(Math.random()*540-270)+"deg");document.body.appendChild(e);setTimeout(function(x){x.remove()},1200,e)}}
+function end(){
+ $("score").textContent=st.score+" of 5";
+ $("rank").textContent=st.score>=5?"Sharp eye. Nothing gets past you.":st.score>=3?"Good nose for a deal.":"The tags got you. Round two?";
+ $("dots").innerHTML=rail(true);
+ $("src").innerHTML='Which? (UK) tracked 250,000+ daily prices on 756 products over a year. Only 22% of offers hit their lowest price in the 2025 sales weeks and 44% only matched a price from earlier in the year. <a href="https://www.which.co.uk/policy-and-insight/article/only-one-in-five-deals-on-black-friday-at-lowest-price-of-the-year-which-finds-aap579s1D2Je" target="_blank" rel="noopener noreferrer">Source, 24 Nov 2026</a>. The prices in this game are made up.';
+ show("end");$("pips").innerHTML="";
+}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},2200)}
+$("start").onclick=function(){st.i=0;st.score=0;st.res=[];show("play");round()};
+$("grab").onclick=function(){call(true)};$("wait").onclick=function(){call(false)};
+$("next").onclick=function(){if(st.i<4){st.i++;round()}else end()};
+$("again").onclick=function(){st.i=0;st.score=0;st.res=[];show("play");round()};
+$("share").onclick=function(){var t="I read "+st.score+" of 5 Black Friday deals right in Deal Detective.";
+ if(navigator.share){navigator.share({text:t,url:location.href}).catch(function(){})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(t+" "+location.href).then(function(){toast("Copied")},function(){toast("Could not copy")})}else toast("Sharing is not available here")};
+var dark=matchMedia("(prefers-color-scheme: dark)").matches;
+function theme(){document.documentElement.setAttribute("data-t",dark?"dark":"light")}
+$("theme").onclick=function(){dark=!dark;theme()};theme();
+var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if($("play").classList.contains("on"))draw()},80)});
+window.__st=st;window.__cases=CASES;
+})();
+</script></body></html>

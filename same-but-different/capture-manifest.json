@@ -1,0 +1,61 @@
+{
+ "source_url": "https://same-but-different.pages.dev/",
+ "final_url": "https://same-but-different.pages.dev/",
+ "origin": "https://same-but-different.pages.dev",
+ "captured_at": "2026-12-12T10:40:48.791Z",
+ "nav_error": null,
+ "dom_title": "Same But Different",
+ "dom_html_sha256": "b58f49f0388cca7f92a08f8277fdcade892f4808adbb11531e1dce3f1e79d677",
+ "dom_html_bytes": 6615,
+ "text_len": 96,
+ "canvas": 0,
+ "doc_status": 200,
+ "page_errors": [],
+ "console_errors": [],
+ "files": [
+  {
+   "path": "app.js",
+   "url": "https://same-but-different.pages.dev/app.js",
+   "status": 200,
+   "mime": "application/javascript",
+   "type": "Script",
+   "size": 14436,
+   "sha256": "385fa7b542f2fbd109c029bc1d60fef6cd83c7f7ab2aaf949743d6126ef76a48",
+   "error": null
+  },
+  {
+   "path": "index.html",
+   "url": "https://same-but-different.pages.dev/",
+   "status": 200,
+   "mime": "text/html",
+   "type": "Document",
+   "size": 2673,
+   "sha256": "f9fda747d6f704c30c7e632efcf2d63444a79fc60785c6de7e5e7ecf20846907",
+   "error": null
+  },
+  {
+   "path": "kit.js",
+   "url": "https://same-but-different.pages.dev/kit.js",
+   "status": 200,
+   "mime": "application/javascript",
+   "type": "Script",
+   "size": 5252,
+   "sha256": "2a2ea46b0458555f19757bdf2f955aba816bd8590f682097600f8805af78676d",
+   "error": null
+  },
+  {
+   "path": "styles.css",
+   "url": "https://same-but-different.pages.dev/styles.css",
+   "status": 200,
+   "mime": "text/css",
+   "type": "Stylesheet",
+   "size": 10136,
+   "sha256": "73ec65b5f11f97af992030a5be3b8dff4a53214ff1f107b6f6dc75136fca1257",
+   "error": null
+  }
+ ],
+ "external": [],
+ "failures": [],
+ "filed_at": "2026-12-12",
+ "filed_into": "math-workshop/same-but-different"
+}

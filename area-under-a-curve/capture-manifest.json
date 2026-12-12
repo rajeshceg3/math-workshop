@@ -1,0 +1,54 @@
+{
+ "source_url": "https://area-under-a-curve.pages.dev/",
+ "final_url": "https://area-under-a-curve.pages.dev/",
+ "origin": "https://area-under-a-curve.pages.dev",
+ "captured_at": "2026-12-12T10:30:58.575Z",
+ "nav_error": null,
+ "dom_title": "Area Under a Curve",
+ "dom_html_sha256": "c7f55cdf9a2f4d8e85a7c90bb64ae8590daee3f507a5ebdbd3b6979cd90d0e30",
+ "dom_html_bytes": 47558,
+ "text_len": 104,
+ "canvas": 0,
+ "doc_status": 200,
+ "page_errors": [],
+ "console_errors": [],
+ "files": [
+  {
+   "path": "favicon.ico",
+   "url": "https://area-under-a-curve.pages.dev/favicon.ico",
+   "status": 200,
+   "mime": "text/html",
+   "type": "Other",
+   "size": 43951,
+   "sha256": "9ccb0cd29ad112c0629d8ffd1942180e920c018ec616025176afff966f59c7a1",
+   "error": null
+  },
+  {
+   "path": "index.html",
+   "url": "https://area-under-a-curve.pages.dev/",
+   "status": 200,
+   "mime": "text/html",
+   "type": "Document",
+   "size": 43951,
+   "sha256": "9ccb0cd29ad112c0629d8ffd1942180e920c018ec616025176afff966f59c7a1",
+   "error": null
+  }
+ ],
+ "external": [
+  {
+   "url": "https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap",
+   "status": 200,
+   "mime": "text/css",
+   "type": "Stylesheet"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/quicksand/v37/6xKtdSZaM9iE8KbpRA_hK1QN.woff2",
+   "status": 200,
+   "mime": "font/woff2",
+   "type": "Font"
+  }
+ ],
+ "failures": [],
+ "filed_at": "2026-12-12",
+ "filed_into": "math-workshop/area-under-a-curve"
+}

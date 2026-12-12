@@ -1,0 +1,41 @@
+{
+ "source_url": "https://real-deal-check-3hp.pages.dev/",
+ "final_url": "https://real-deal-check-3hp.pages.dev/",
+ "origin": "https://real-deal-check-3hp.pages.dev",
+ "captured_at": "2026-12-12T10:40:46.263Z",
+ "nav_error": null,
+ "dom_title": "Deal Detective",
+ "dom_html_sha256": "18fd2b65b6a94081ede639383a441ab12512427442dc0765140271de887935c1",
+ "dom_html_bytes": 33753,
+ "text_len": 374,
+ "canvas": 0,
+ "doc_status": 200,
+ "page_errors": [],
+ "console_errors": [],
+ "files": [
+  {
+   "path": "favicon.ico",
+   "url": "https://real-deal-check-3hp.pages.dev/favicon.ico",
+   "status": 200,
+   "mime": "text/html",
+   "type": "Other",
+   "size": 33748,
+   "sha256": "b668cd921b84bfb06ad0a3aaa5cceb2a1c21cbe73e33a4787bdb9b9e2d32d7ff",
+   "error": null
+  },
+  {
+   "path": "index.html",
+   "url": "https://real-deal-check-3hp.pages.dev/",
+   "status": 200,
+   "mime": "text/html",
+   "type": "Document",
+   "size": 33748,
+   "sha256": "b668cd921b84bfb06ad0a3aaa5cceb2a1c21cbe73e33a4787bdb9b9e2d32d7ff",
+   "error": null
+  }
+ ],
+ "external": [],
+ "failures": [],
+ "filed_at": "2026-12-12",
+ "filed_into": "math-workshop/real-deal-check"
+}

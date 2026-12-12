@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f8f8">
+<title>Definite Integrals</title>
+<style>
+  :root{
+    --bg:#f6f8f8; --panel:#ffffff; --ink:#21313b; --muted:#5d7078;
+    --blue:#2e8bc0; --blue-deep:#1d6a97; --blue-soft:#c2e0f0; --blue-tint:#e0f0f8;
+    --coral:#e86a4a; --coral-tint:#fbe9e3; --gold:#e9a13b; --line:#d9e2e4; --stage-edge:#e8eeee;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:Carlito,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:18px; line-height:1.4;
+    -webkit-font-smoothing:antialiased; overscroll-behavior:none;
+  }
+  .stage{max-width:520px; margin:0 auto; height:100dvh; display:flex; flex-direction:column; position:relative;}
+  section.screen{display:none; flex:1; min-height:0; flex-direction:column; padding:calc(env(safe-area-inset-top,0px) + 14px) 20px 0; overflow:hidden;}
+  section.screen.on{display:flex;}
+  h1.display{font-size:44px; line-height:1.05; font-weight:800; letter-spacing:-0.5px;}
+  h2{font-size:24px; font-weight:800; letter-spacing:-0.3px; flex:none; padding-right:56px;}
+  .caption{font-size:17px; color:var(--muted); margin-top:8px; min-height:22px; flex:none;}
+  .readout{font-size:22px; font-weight:700; margin-top:8px; min-height:28px; flex:none; font-variant-numeric:tabular-nums;}
+  .art{flex:0 0 auto; min-height:0; display:flex; align-items:flex-start; justify-content:center; width:calc(100% + 40px); margin-left:-20px;}
+  .art svg{width:100%; height:auto; aspect-ratio:var(--ar,4/3); max-height:100%; display:block; touch-action:none; user-select:none; -webkit-user-select:none;}
+  section[data-s="0"] .art svg{max-height:calc(100svh - 300px);}
+  section[data-s="1"] .art svg, section[data-s="2"] .art svg, section[data-s="3"] .art svg{max-height:calc(100svh - 226px);}
+  section[data-s="4"] .art svg{max-height:calc(100svh - 226px);}
+  section[data-s="5"] .art svg{max-height:calc(100svh - 336px);}
+  section[data-s="6"] .art svg{max-height:calc(100svh - 380px);}
+  section[data-s="0"] .art{flex:1 1 0;}
+  .readout:empty{display:none;}
+  .caption:empty{display:none;}
+
+  /* row layout: figure gets a full-height right column on short landscape and wide desktop */
+  @media (orientation:landscape) and (max-height:560px), (min-width:1100px){
+    .stage{max-width:none;}
+    section.screen{position:relative; padding-right:0;}
+    section.screen > h1.display, section.screen > h2, section.screen > .eqblock{
+      width:34%; max-width:520px; margin-left:20px;
+    }
+    section.screen > .art{position:absolute; top:0; right:0; bottom:0; width:58%; margin-left:0;}
+    .btn{white-space:nowrap;}
+    section.screen > .nav{width:58%; max-width:none;}
+    section.screen > .readout, section.screen > .caption, section.screen > .intro-lines{
+      width:34%; max-width:520px; margin-left:20px;
+    }
+    section.screen > .squig{margin-left:20px;}
+    section.screen > h1.display, section.screen > h2{margin-top:50px;}
+    #answerRow{width:34%; max-width:520px; margin-left:20px;}
+    section.screen > .art svg{width:100%; height:100%; aspect-ratio:auto; max-height:none;}
+  }
+  .nav{margin-top:auto; flex:none; display:flex; align-items:center; justify-content:space-between; padding:10px 4px calc(env(safe-area-inset-bottom,0px) + 14px); position:relative; z-index:2; pointer-events:none;}
+  .nav>*{pointer-events:auto;}
+  .btn{
+    min-width:44px; min-height:44px; border:none; border-radius:14px; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center;
+    font:inherit; font-weight:700; font-size:18px; color:#fff; background:#1d6a97;
+    padding:10px 20px; box-shadow:0 3px 0 #124e73; white-space:nowrap;
+  }
+  .btn:active{transform:translateY(2px); box-shadow:0 1px 0 #124e73;}
+  .btn.ghost{background:var(--panel); color:var(--ink); box-shadow:0 3px 0 var(--line);}
+  .btn.ghost:active{box-shadow:0 1px 0 var(--line);}
+  #themeBtn{
+    position:absolute; top:calc(env(safe-area-inset-top,0px) + 12px); right:14px; z-index:5;
+    width:44px; height:44px; border-radius:50%; border:none; cursor:pointer;
+    background:var(--panel); box-shadow:0 2px 0 var(--line); font-size:20px; line-height:1;
+  }
+  html[data-theme="dark"] #themeBtn{font-size:22px; color:var(--ink); background:#27333a;}
+  html[data-theme="dark"] .btn.ghost{background:#36454e; box-shadow:0 3px 0 var(--line), inset 0 0 0 1px #49595f;}
+  html[data-theme="dark"] .pill-quiet{box-shadow:0 2px 0 var(--line), inset 0 0 0 1px #49595f;}
+  @keyframes lockPulse{0%{transform:scale(1);}35%{transform:scale(1.025);}70%{transform:scale(0.997);}100%{transform:scale(1);}}
+  .lock{animation:lockPulse .6s ease-out;}
+  @keyframes cuePulse{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
+  .cue{animation:cuePulse 1.6s ease-in-out infinite; transform-box:fill-box; transform-origin:center;}
+  @media (prefers-reduced-motion:reduce){ .lock,.cue{animation:none;} }
+  .pill-quiet{
+    min-width:44px; min-height:44px; border:none; border-radius:999px; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center;
+    font:inherit; font-weight:700; font-size:16px; color:var(--muted); background:var(--panel);
+    padding:10px 22px; box-shadow:0 2px 0 var(--line);
+  }
+  .pill-quiet:active{transform:translateY(1px); box-shadow:0 1px 0 var(--line);}
+  html[data-theme="dark"] .pill-quiet{background:#36454e; color:var(--ink);}
+  /* portrait: the nav row never moves, whatever the caption does */
+  @media (orientation:portrait){
+    section.screen{padding-bottom:92px;}
+    section.screen > .nav{position:fixed; left:0; right:0; bottom:0; margin:0 auto; max-width:600px; background:var(--bg); padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 14px);}
+  }
+  /* about sheet */
+  #aboutSheet{position:fixed; inset:0; z-index:50;}
+  #aboutSheet[hidden]{display:none;}
+  .about-dim{position:absolute; inset:0; background:rgba(20,30,35,.45);}
+  .about-panel{position:absolute; left:50%; bottom:0; transform:translateX(-50%); width:100%; max-width:520px; max-height:calc(100svh - 8px); overflow-y:auto; background:var(--panel); color:var(--ink); border-radius:22px 22px 0 0; padding:22px 22px calc(env(safe-area-inset-bottom,0px) + 18px); box-shadow:0 -8px 30px rgba(0,0,0,.18);}
+  .about-panel h2{font-size:22px; margin:0 0 8px;}
+  .about-panel h3{font-size:15px; margin:16px 0 4px; color:var(--muted);}
+  .about-panel p{font-size:15.5px; line-height:1.45; margin:0;}
+  .about-link{display:flex; align-items:center; min-height:44px; font-size:15.5px; font-weight:700; color:#1d6a97; text-decoration:none; border-bottom:1px solid var(--line);}
+  html[data-theme="dark"] .about-link{color:#5cb3dd;}
+  .about-panel .btn{margin-top:16px; width:100%;}
+  .squig{display:block; margin-top:6px;}
+  .eqblock{flex:none; text-align:center; margin-top:6px;}
+  .big-eq{font-size:40px; font-weight:800; text-align:center; letter-spacing:-0.5px;}
+  .intro-lines{font-size:22px; color:var(--muted); margin-top:12px;}
+  section[data-s="6"] > .readout, section[data-s="6"] > .caption{text-align:center;}
+  .hidden{display:none !important;}
+  circle[role="slider"]:focus{outline:none; stroke:var(--gold); stroke-width:7px;}
+  /* answer dial on your-turn */
+  #answerRow{flex:none; display:flex; align-items:center; gap:14px; margin-top:10px;}
+  #answerDial{
+    flex:1; min-height:64px; border:none; border-radius:18px; cursor:grab;
+    background:var(--panel); box-shadow:0 3px 0 var(--line);
+    font:inherit; font-size:30px; font-weight:800; color:var(--ink);
+    display:flex; align-items:center; justify-content:center; touch-action:none;
+    user-select:none; -webkit-user-select:none; font-variant-numeric:tabular-nums;
+  }
+  #answerDial:active{transform:translateY(2px); box-shadow:0 1px 0 var(--line);}
+  #answerDial.right{background:var(--blue-tint); box-shadow:0 3px 0 var(--blue);}
+  #answerDial.wrong{background:var(--coral-tint); box-shadow:0 3px 0 var(--coral);}
+  html[data-theme="dark"] #answerDial{background:#36454e;}
+  #s6fin{flex:1 1 auto; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:14px; margin-top:14px;}
+  .fin-primary{
+    border:none; border-radius:18px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;
+    font:inherit; font-weight:800; font-size:24px; color:#fff; background:#1d6a97;
+    padding:14px 24px; min-height:56px; box-shadow:0 4px 0 #124e73; letter-spacing:-0.3px;
+  }
+  .fin-primary:active{transform:translateY(2px); box-shadow:0 2px 0 #124e73;}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none !important; animation:none !important; scroll-behavior:auto !important;}
+  }
+  @media (min-width:760px){
+    body{background:var(--stage-edge);}
+    .stage{max-width:820px; background:var(--bg); box-shadow:0 0 0 1px var(--line);}
+    h1.display{font-size:60px;}
+    h2{font-size:28px;}
+  }
+  @media (min-width:1200px){
+    .stage{max-width:1080px;}
+    h1.display{font-size:72px;}
+    h2{font-size:32px;}
+    .big-eq{font-size:52px;}
+  }
+  @media (max-width:350px){
+    .big-eq{font-size:27px;}
+  }
+  @media (max-width:560px){
+    .btn{font-size:16px; padding:10px 14px;}
+  }
+  @media (orientation:landscape) and (max-height:560px){
+    section.screen{padding-top:calc(env(safe-area-inset-top,0px) + 6px);}
+    section.screen > .art{bottom:58px;}
+    #s6fin{flex-direction:column; gap:6px; margin-top:6px; align-items:flex-start; width:34%; max-width:520px; margin-left:20px;}
+    #s6fin .fin-primary{font-size:15px; min-height:44px; padding:6px 14px; letter-spacing:-0.2px;}
+    #s6fin .pill-quiet{min-height:44px; padding:6px 12px; font-size:14px;}
+    section[data-s="6"] .caption{font-size:14px; line-height:1.25;}
+    section[data-s="6"] .eqblock{margin-top:0;}
+    section[data-s="6"] .big-eq{font-size:26px;}
+    section[data-s="6"] .eqblock svg{height:8px; margin-top:4px;}
+    section[data-s="6"] .readout{font-size:18px; margin-top:2px;}
+    h1.display{font-size:34px;}
+    h2{font-size:20px;}
+    section.screen > h1.display, section.screen > h2{margin-top:8px;}
+    section.screen > .art{top:56px;}
+    .caption{font-size:16px; margin-top:4px; min-height:0;}
+    .readout{font-size:20px; margin-top:4px; min-height:0;}
+    .intro-lines{font-size:15px; line-height:1.3; margin-top:4px;}
+    .big-eq{font-size:30px;}
+    .nav{padding:4px 12px calc(env(safe-area-inset-bottom,0px) + 12px) 4px;}
+    .btn{padding:8px 16px; font-size:16px;}
+    section.screen > .nav{width:100%;}
+    section.screen[data-s="0"] > h1.display{margin-top:auto;}
+    section.screen > .caption, section.screen > .intro-lines{color:var(--ink);}
+    section.screen > .squig{width:118px;}
+    #themeBtn{top:calc(env(safe-area-inset-top,0px) + 6px);}
+    #answerDial{min-height:48px; font-size:22px;}
+    .about-panel{padding:10px 18px calc(env(safe-area-inset-bottom,0px) + 10px);}
+    .about-panel h2{font-size:17px; margin:0 0 2px;}
+    .about-panel h3{font-size:14px; margin:6px 0 2px;}
+    .about-panel p{font-size:14px; line-height:1.25;}
+    .about-link{min-height:44px; font-size:14px;}
+    .about-panel .btn{margin-top:8px;}
+  }
+  @media (min-width:1100px){
+    .stage{max-width:1100px;}
+    section.screen > .art{bottom:84px;}
+    section.screen > .nav{width:100%; padding-right:20px; padding-bottom:calc(env(safe-area-inset-bottom,0px) + 27px);}
+    section.screen[data-s="0"] > h1.display{margin-top:auto;}
+    section[data-s="0"] h1.display{font-size:84px;}
+    section[data-s="0"] .squig{width:190px; height:auto;}
+    section.screen[data-s="1"] > h2, section.screen[data-s="2"] > h2, section.screen[data-s="3"] > h2, section.screen[data-s="4"] > h2{margin-top:auto;}
+    .btn{min-height:48px; min-width:140px; font-size:20px; padding:12px 26px;}
+    #themeBtn{width:48px; height:48px; top:12px; right:12px; font-size:22px;}
+    .readout{font-size:28px;}
+    .caption{font-size:20px;}
+    section[data-s="6"] > h2{width:100%; max-width:none; margin-left:0; text-align:center;}
+    section[data-s="6"] > .art{position:static; width:100%; max-width:760px; margin:0 auto;}
+    section[data-s="6"] > .art svg{height:auto; aspect-ratio:var(--ar,400/300); max-height:44vh;}
+    section[data-s="6"] > .readout, section[data-s="6"] > .caption{width:100%; max-width:none; margin-left:0; text-align:center;}
+    #s6fin{align-items:center; width:100%; max-width:760px; margin:14px auto 0; gap:12px;}
+    #s6fin .fin-primary{font-size:28px;}
+    #answerRow{width:34%; max-width:520px;}
+    #answerDial{min-height:72px; font-size:34px;}
+  }
+  @media (min-width:1100px) and (max-height:820px){
+    section[data-s="6"] > .art svg{max-height:calc(100svh - 440px);}
+    #s6fin{margin-top:8px; gap:10px;}
+  }
+  @media (min-width:1200px){
+    section[data-s="0"] h1.display{font-size:96px;}
+    .big-eq{font-size:52px;}
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <button id="themeBtn" aria-label="toggle dark mode">&#9790;</button>
+
+  <div id="aboutSheet" hidden>
+    <div class="about-dim" id="aboutDim"></div>
+    <div class="about-panel" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle">About Definite Integrals</h2>
+      <p>A hands-on lesson about the definite integral: a tap that fills a tank, slices that hug a changing flow, and a meter whose end reading minus start reading says how much water came.</p>
+      <h3>Sources and further reading</h3>
+      <a class="about-link" href="https://betterexplained.com/articles/a-calculus-analogy-integrals-as-multiplication/" target="_blank" rel="noopener">Better Explained &#8212; A Calculus Analogy: Integrals as Multiplication</a>
+      <a class="about-link" href="https://www.3blue1brown.com/topics/calculus" target="_blank" rel="noopener">3Blue1Brown &#8212; Essence of Calculus</a>
+      <a class="about-link" href="https://en.wikipedia.org/wiki/Fundamental_theorem_of_calculus" target="_blank" rel="noopener">Wikipedia &#8212; Fundamental theorem of calculus</a>
+      <button class="btn ghost" id="aboutClose" type="button">Close</button>
+    </div>
+  </div>
+
+  <!-- 0 - cover -->
+  <section class="screen on" data-s="0">
+    <div class="art" style="align-items:flex-end;">
+      <svg id="introArt" style="--ar:400/260" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet"></svg>
+    </div>
+    <h1 class="display">Definite<br>integrals</h1>
+    <svg class="squig" width="150" height="14" viewBox="0 0 150 14" aria-hidden="true">
+      <path d="M8 9 Q 24 3, 42 8 T 76 8 T 110 8 T 142 8" fill="none" stroke="#e9a13b" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <p class="intro-lines">A tap, a tank, and one question: how much water?</p>
+    <div class="nav">
+      <span><button class="pill-quiet" id="aboutBtn" type="button">About</button></span>
+      <button class="btn" data-go="1">Begin</button>
+    </div>
+  </section>
+
+  <!-- 1 - steady tap -->
+  <section class="screen" data-s="1">
+    <h2>How much water by 4 o&#8217;clock?</h2>
+    <div class="art"><svg id="s1" style="--ar:400/620" viewBox="0 0 400 620" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="readout" id="s1read"></div>
+    <p class="caption" id="s1cap">The tap is still closed. The coral knob sets its rate.</p>
+    <div class="nav">
+      <button class="btn ghost" data-go="0">Back</button>
+      <button class="btn hidden" data-go="2" id="s1next">Next</button>
+    </div>
+  </section>
+
+  <!-- 2 - changing tap, slices -->
+  <section class="screen" data-s="2">
+    <h2>What if the tap keeps speeding up?</h2>
+    <div class="art"><svg id="s2" style="--ar:400/600" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="readout" id="s2read"></div>
+    <p class="caption" id="s2cap">One flat rate won’t do now. The coral knob slices the afternoon thinner.</p>
+    <div class="nav">
+      <button class="btn ghost" data-go="1">Back</button>
+      <button class="btn hidden" data-go="3" id="s2next">Next</button>
+    </div>
+  </section>
+
+  <!-- 3 - the meter -->
+  <section class="screen" data-s="3">
+    <h2>Do we have to count a million slices?</h2>
+    <div class="art"><svg id="s3" style="--ar:400/600" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="readout" id="s3read"></div>
+    <p class="caption" id="s3cap">A meter reads the water so far. The marker walks the hours.</p>
+    <div class="nav">
+      <button class="btn ghost" data-go="2">Back</button>
+      <button class="btn hidden" data-go="4" id="s3next">Next</button>
+    </div>
+  </section>
+
+  <!-- 4 - which meter fits -->
+  <section class="screen" data-s="4">
+    <h2>Which meter fits this tap?</h2>
+    <div class="art"><svg id="s4" style="--ar:400/600" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="readout" id="s4read"></div>
+    <p class="caption" id="s4cap">Three meters, three steepnesses. A sideways pull swaps them.</p>
+    <div class="nav">
+      <button class="btn ghost" data-go="3">Back</button>
+      <button class="btn hidden" data-go="5" id="s4next">Next</button>
+    </div>
+  </section>
+
+  <!-- 5 - your turn -->
+  <section class="screen" data-s="5">
+    <h2>Your turn: a tap that runs 3x&#178;</h2>
+    <div class="art" id="s5artWrap"><svg id="s5" style="--ar:400/440" viewBox="0 0 400 440" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="readout" id="s5read"></div>
+    <div id="answerRow" class="hidden">
+      <button id="answerDial" aria-label="drag to set your answer">0 L</button>
+      <button class="btn" id="s5check">Check</button>
+    </div>
+    <p class="caption" id="s5cap">First, fit a meter. A sideways pull swaps them.</p>
+    <div class="nav">
+      <button class="btn ghost" data-go="4">Back</button>
+      <button class="btn hidden" data-go="6" id="s5next">See the name</button>
+    </div>
+  </section>
+
+  <!-- 6 - the name -->
+  <section class="screen" data-s="6">
+    <div class="eqblock">
+      <div class="big-eq">&#8747;<sub>1</sub>&#179; 2x dx = 8</div>
+      <svg width="120" height="14" viewBox="0 0 120 14" aria-hidden="true" style="margin-top:8px; margin-left:auto; margin-right:auto; display:block;">
+        <path d="M8 8 Q 32 2, 60 8 T 112 8" fill="none" stroke="#e9a13b" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="art" id="s6artWrap"><svg id="s6" style="--ar:400/300" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="readout" id="s6read">The definite integral</div>
+    <p class="caption" id="s6cap">&#8747; is a stretched S, for Sum of slices. dx is one thin slice. You measured a flow: slices, a meter, end minus start.</p>
+    <div id="s6fin">
+      <button class="fin-primary" id="s6replay">I measured the flow</button>
+      <button class="pill-quiet" id="s6again">Start again</button>
+    </div>
+    <div class="nav">
+      <button class="btn ghost" data-go="5">Back</button>
+      <span></span>
+    </div>
+  </section>
+
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const SVGNS="http://www.w3.org/2000/svg";
+
+/* ---------- theme ---------- */
+const THEME_VARS=["bg","panel","ink","muted","blue","blue-deep","blue-soft","blue-tint","coral","coral-tint","gold","line","stage-edge","coral-text","blue-text"];
+const THEMES={
+  light:{bg:"#f6f8f8",panel:"#ffffff",ink:"#21313b",muted:"#5d7078",blue:"#2e8bc0","blue-deep":"#1d6a97","blue-soft":"#c2e0f0","blue-tint":"#e0f0f8",coral:"#e86a4a","coral-tint":"#fbe9e3",gold:"#e9a13b",line:"#d9e2e4","stage-edge":"#e8eeee","coral-text":"#bf4a2c","blue-text":"#1d6a97"},
+  dark:{bg:"#141b1f",panel:"#212b31",ink:"#ecf4f7",muted:"#9aadb5",blue:"#5cb3dd","blue-deep":"#3f8ab0","blue-soft":"#2a4a5c","blue-tint":"#22404f",coral:"#f08363","coral-tint":"#4a2e26",gold:"#e9a13b",line:"#35454d","stage-edge":"#0e1417","coral-text":"#f08363","blue-text":"#5cb3dd"},
+};
+let P={};
+const REDRAW=[];
+const RESET=[];
+function applyTheme(name,persist){
+  const t=THEMES[name]||THEMES.light;
+  for(const k of THEME_VARS){
+    document.documentElement.style.setProperty("--"+k,t[k]);
+    P[k.replace(/-([a-z])/g,(m,c)=>c.toUpperCase())]=t[k];
+  }
+  document.querySelector('meta[name="theme-color"]').setAttribute("content",t.bg);
+  $("themeBtn").innerHTML=(name==="dark")?"&#9788;":"&#9790;";
+  document.documentElement.dataset.theme=name;
+  if(persist!==false) try{localStorage.setItem("di-theme",name);}catch(e){}
+  REDRAW.forEach(f=>{if(f)f();});
+}
+(function(){
+  let t="light"; /* standing rule: light on first load regardless of OS; dark only via toggle */
+  try{t=localStorage.getItem("di-theme")||"light";}catch(e){}
+  applyTheme(t,false);
+})();
+$("themeBtn").addEventListener("click",()=>{
+  const cur=(P.bg===THEMES.dark.bg)?"dark":"light";
+  applyTheme(cur==="dark"?"light":"dark");
+});
+$("aboutBtn").addEventListener("click",()=>{$("aboutSheet").hidden=false;});
+$("aboutClose").addEventListener("click",()=>{$("aboutSheet").hidden=true;});
+$("aboutDim").addEventListener("click",()=>{$("aboutSheet").hidden=true;});
+
+/* ---------- router ---------- */
+const screens=[...document.querySelectorAll("section.screen")];
+let cur=0;
+function show(n){
+  cur=n;
+  screens.forEach(s=>s.classList.toggle("on",+s.dataset.s===n));
+  if(REDRAW[n])REDRAW[n]();
+}
+window.addEventListener("resize",()=>{ if(REDRAW[cur])REDRAW[cur](); });
+let lastGo=-1,lastGoAt=0;
+function go(n){
+  const now=performance.now();
+  if(n===lastGo&&now-lastGoAt<400)return; /* click and pointerup can both fire for one tap */
+  lastGo=n; lastGoAt=now;
+  show(n);
+}
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");
+  if(g) go(+g.dataset.go);
+});
+/* after a touch drag some engines swallow the next tap's compatibility click;
+   pointerup still lands, so let it activate nav buttons too (guarded by go()) */
+document.addEventListener("pointerup",e=>{
+  if(e.pointerType!=="touch")return;
+  const g=e.target.closest("[data-go]");
+  if(g) go(+g.dataset.go);
+});
+/* arrow keys step the app: Right fires the stop's forward control, Left fires Back.
+   a focused knob keeps slider semantics: its handler preventDefaults, so this skips it */
+document.addEventListener("keydown",e=>{
+  if(e.defaultPrevented) return;
+  if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft") return;
+  if(e.target&&e.target.closest&&e.target.closest('[role="slider"]')) return;
+  const sec=screens[cur];
+  const btn=e.key==="ArrowRight"
+    ? sec.querySelector(".nav .btn:not(.ghost):not(.hidden), #s6fin:not(.hidden) .fin-primary")
+    : sec.querySelector(".nav .btn.ghost");
+  if(btn){ e.preventDefault(); btn.click(); }
+});
+
+/* ---------- svg helpers ---------- */
+function el(name,attrs,parent){
+  const e=document.createElementNS(SVGNS,name);
+  for(const k in attrs) e.setAttribute(k,attrs[k]);
+  if(parent) parent.appendChild(e);
+  return e;
+}
+function mkPlot(svg,x0,x1,y0,y1,W,H,padL,padB,padT,padR){
+  const sx=v=>padL+(v-x0)/(x1-x0)*(W-padL-padR);
+  const sy=v=>H-padB-(v-y0)/(y1-y0)*(H-padB-padT);
+  return {sx,sy};
+}
+function knobR(svg){
+  const w=svg.getBoundingClientRect().width;
+  if(!w) return 26;
+  return Math.min(Math.max(26/(w/400),16),48);
+}
+function hitR(svg,base){
+  const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;
+  if(!r.width||!r.height||!vb.width||!vb.height) return Math.max(base,30);
+  const s=Math.min(r.width/vb.width,r.height/vb.height);
+  return Math.max(base,22/s);
+}
+function curvePath(f,x0,x1,plot,steps){
+  let d="";
+  for(let i=0;i<=steps;i++){
+    const x=x0+(x1-x0)*i/steps;
+    d+=(i?"L":"M")+plot.sx(x).toFixed(1)+","+plot.sy(f(x)).toFixed(1)+" ";
+  }
+  return d.trim();
+}
+/* drag state lives on the svg (which survives redraws); only pointerdown sits on the
+   recreated node, so a redraw mid-drag never kills capture or listeners */
+function drag(svg,node,onMove,opts={}){
+  const pt=svg.createSVGPoint();
+  let st=svg.__dragState;
+  if(!st){
+    st=svg.__dragState={onMove:null,end:null};
+    svg.addEventListener("pointermove",ev=>{
+      if(!st.onMove)return;
+      pt.x=ev.clientX; pt.y=ev.clientY;
+      const p=pt.matrixTransform(svg.getScreenCTM().inverse());
+      st.onMove(p.x,p.y,ev);
+    });
+    const up=()=>{ const e=st.end; st.onMove=null; st.end=null; if(e)e(); };
+    svg.addEventListener("pointerup",up);
+    svg.addEventListener("pointercancel",up);
+  }
+  node.addEventListener("pointerdown",ev=>{
+    st.onMove=onMove; st.end=opts.end||null;
+    /* no preventDefault: touch-action:none + user-select:none already guard the drag,
+       and preventing default here poisons the NEXT tap's click on some engines */
+    svg.setPointerCapture(ev.pointerId);
+  });
+}
+function sliderize(svg,knob,get,set,min,max,step,label){
+  knob.setAttribute("tabindex","0");
+  knob.setAttribute("role","slider");
+  knob.setAttribute("aria-label",label);
+  knob.setAttribute("aria-valuemin",min);
+  knob.setAttribute("aria-valuemax",max);
+  knob.setAttribute("aria-valuenow",String(+get().toFixed(3)));
+  knob.addEventListener("keydown",ev=>{
+    const refocus=()=>{const k=svg.querySelector('circle[role="slider"]'); if(k)k.focus();};
+    if(ev.key==="Home"){ev.preventDefault(); set(min); refocus(); return;}
+    if(ev.key==="End"){ev.preventDefault(); set(max); refocus(); return;}
+    let d=0;
+    if(ev.key==="ArrowRight"||ev.key==="ArrowUp")d=step;
+    else if(ev.key==="ArrowLeft"||ev.key==="ArrowDown")d=-step;
+    else return;
+    ev.preventDefault();
+    set(get()+d);
+    const k=svg.querySelector('circle[role="slider"]');
+    if(k)k.focus();
+  });
+}
+/* small text helper; diagram words grow in short landscape so they stay readable */
+const LANDMQ=window.matchMedia("(orientation:landscape) and (max-height:560px)");
+function landOn(){return LANDMQ.matches;}
+function svgScale(svg){
+  const r=svg.getBoundingClientRect();
+  const vb=svg.viewBox&&svg.viewBox.baseVal;
+  if(r&&r.height>10&&vb&&vb.height>0)return r.height/vb.height;
+  const h=window.innerHeight||390;
+  const w=window.innerWidth||390;
+  return LANDMQ.matches?Math.max(0.3,Math.min(0.85,h/780)):Math.max(0.5,Math.min(1.1,w/400));
+}
+function txt(svg,x,y,str,attrs){
+  attrs=attrs||{};
+  let fs=attrs["font-size"]||15;
+  if(fs<=30){
+    const need=14.2/(svgScale(svg)*fs);
+    if(need>1)fs=Math.round(fs*Math.min(need,3.5)*10)/10;
+  }
+  const t=el("text",Object.assign({x:x,y:y,"font-size":fs,fill:P.muted,"text-anchor":"middle"},attrs,{"font-size":fs}),svg);
+  t.textContent=str;
+  return t;
+}
+
+/* ---------- intro art ---------- */
+(function(){
+  const svg=$("introArt");
+  function draw(){
+    svg.innerHTML="";
+    /* tank */
+    el("rect",{x:36,y:96,width:128,height:140,rx:16,fill:P.blueTint,stroke:P.ink,"stroke-width":2.5},svg);
+    el("rect",{x:44,y:150,width:112,height:78,rx:10,fill:P.blueSoft},svg);
+    /* tap */
+    el("rect",{x:76,y:40,width:48,height:22,rx:8,fill:P.line,stroke:P.ink,"stroke-width":2.5},svg);
+    el("rect",{x:92,y:62,width:16,height:30,rx:6,fill:P.line,stroke:P.ink,"stroke-width":2.5},svg);
+    el("path",{d:"M100 92 L100 148",stroke:P.blue,"stroke-width":5,"stroke-linecap":"round",opacity:0.75},svg);
+    /* rising curve with strips */
+    const plot=mkPlot(svg,0,2,0,4.6,400,260,204,26,84,12);
+    for(let i=0;i<8;i++){
+      const w=2/8,x=i*w,h=2*(x+w);
+      el("rect",{x:plot.sx(x),y:plot.sy(h),width:plot.sx(x+w)-plot.sx(x)-3,height:plot.sy(0)-plot.sy(h),rx:5,fill:P.blueSoft,opacity:0.55+i*0.05},svg);
+    }
+    el("path",{d:"M"+plot.sx(0)+","+plot.sy(0)+" L"+plot.sx(2)+","+plot.sy(0),stroke:P.ink,"stroke-width":2.5,"stroke-linecap":"round",fill:"none"},svg);
+    el("path",{d:curvePath(x=>2*x,0,2,plot,40),stroke:P.coral,"stroke-width":4,"stroke-linecap":"round",fill:"none"},svg);
+  }
+  REDRAW[0]=draw; draw();
+})();
+
+/* ---------- screen 1: the steady tap ---------- */
+(function(){
+  const svg=$("s1"),read=$("s1read"),cap=$("s1cap"),next=$("s1next");
+  const W=400,H=620;
+  const plot=mkPlot(svg,0,3.4,0,4.4,W,H,40,40,330,18);
+  let r=2,moved=false;
+  const fmt=v=>(Math.round(v*2)/2).toString().replace(/\.5$/,"\u00bd");
+  function draw(){
+    svg.innerHTML="";
+    /* tank */
+    const tx=56,tw=140,ttop=44,tbot=300;
+    const litres=3*r, maxL=12;
+    const wy=tbot-(litres/maxL)*(tbot-ttop-16);
+    el("rect",{x:76,y:8,width:56,height:24,rx:9,fill:P.line,stroke:P.ink,"stroke-width":2.5},svg);
+    el("rect",{x:95,y:32,width:18,height:26,rx:7,fill:P.line,stroke:P.ink,"stroke-width":2.5},svg);
+    el("path",{d:"M104 58 L104 "+(wy-6),stroke:P.blue,"stroke-width":5,"stroke-linecap":"round",opacity:0.75},svg);
+    el("rect",{x:tx,y:ttop,width:tw,height:tbot-ttop,rx:18,fill:P.blueTint,stroke:P.ink,"stroke-width":2.5},svg);
+    el("rect",{x:tx+8,y:wy,width:tw-16,height:tbot-wy-8,rx:10,fill:P.blueSoft,stroke:P.blue,"stroke-width":1.5,"stroke-opacity":0.5},svg);
+    el("path",{d:"M"+(tx+8)+" "+wy+" L"+(tx+tw-8)+" "+wy,stroke:P.blue,"stroke-width":3,"stroke-linecap":"round"},svg);
+    txt(svg,tx+tw+34,tbot-6,"0",{ "font-size":13});
+    txt(svg,tx+tw+34,ttop+16,"12 L",{"font-size":13});
+    el("path",{d:"M"+(tx+tw+4)+" "+(ttop+12)+" L"+(tx+tw+14)+" "+(ttop+12),stroke:P.muted,"stroke-width":2},svg);
+    /* graph */
+    el("path",{d:"M"+plot.sx(0)+","+plot.sy(0)+" L"+plot.sx(3.3)+","+plot.sy(0),stroke:P.ink,"stroke-width":2.5,"stroke-linecap":"round"},svg);
+    /* the rectangle IS the water */
+    el("rect",{x:plot.sx(0)+1,y:plot.sy(r),width:plot.sx(3)-plot.sx(0)-2,height:plot.sy(0)-plot.sy(r),rx:6,fill:P.blueSoft,stroke:P.blue,"stroke-width":1.5,"stroke-opacity":0.4},svg);
+    el("path",{d:"M"+plot.sx(0)+","+plot.sy(r)+" L"+plot.sx(3)+","+plot.sy(r),stroke:P.blue,"stroke-width":4.5,"stroke-linecap":"round"},svg);
+    txt(svg,plot.sx(0),plot.sy(0)+26,"1pm",{"font-size":14});
+    txt(svg,plot.sx(3),plot.sy(0)+26,"4pm",{"font-size":14});
+    txt(svg,plot.sx(0)+2,plot.sy(4.4)+14,"L/h",{"font-size":13,"text-anchor":"start"});
+    /* knob on the flat line */
+    const kr=knobR(svg);
+    const kx=plot.sx(2.35),ky=plot.sy(r);
+    const hit=el("circle",{cx:kx,cy:ky,r:hitR(svg,kr),fill:"transparent",style:"cursor:grab"},svg);
+    const knob=el("circle",{cx:kx,cy:ky,r:kr,fill:P.coral,stroke:P.bg,"stroke-width":5,class:moved?"":"cue",style:"cursor:grab;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))"},svg);
+    const grab=el("rect",{x:0,y:330,width:W,height:H-330,fill:"transparent",style:"cursor:grab"},svg);
+    function setFromPy(px,py){
+      const f=(plot.sy(0)-py)/(plot.sy(0)-plot.sy(4.4))*4.4;
+      r=Math.min(4,Math.max(1,Math.round(f*2)/2));
+      draw();
+    }
+    drag(svg,knob,setFromPy);
+    drag(svg,hit,setFromPy);
+    drag(svg,grab,setFromPy);
+    sliderize(svg,knob,()=>r,v=>{r=Math.min(4,Math.max(1,Math.round(v*2)/2));draw();},1,4,0.5,"tap rate, litres each hour");
+    read.textContent=fmt(r)+" L/h \u00d7 3 h = "+fmt(litres)+" L";
+    knob.addEventListener("pointerdown",()=>{ if(!moved){moved=true;} });
+    grab.addEventListener("pointerdown",()=>{ if(!moved){moved=true;} });
+    if(moved){
+      cap.textContent="Rate \u00d7 time. And look: the water is exactly this rectangle.";
+      next.classList.remove("hidden");
+    }
+  }
+  REDRAW[1]=draw; draw();
+  RESET[1]=()=>{r=2;moved=false;cap.textContent="The tap is still closed. The coral knob sets its rate.";next.classList.add("hidden");draw();};
+  window.__set1=v=>{r=v;moved=true;draw();};
+})();
+
+/* ---------- screen 2: the changing tap, sliced ---------- */
+(function(){
+  const svg=$("s2"),read=$("s2read"),cap=$("s2cap"),next=$("s2next");
+  const W=400,H=600;
+  const plot=mkPlot(svg,0.8,3.25,0,7.2,W,H,44,46,26,16);
+  let n=1,maxN=44,done=false;
+  function sum(n){const w=2/n;let s=0;for(let i=1;i<=n;i++)s+=2*(1+i*w)*w;return s;}
+  function draw(){
+    svg.innerHTML="";
+    el("path",{d:"M"+plot.sx(1)+","+plot.sy(0)+" L"+plot.sx(3.2)+","+plot.sy(0),stroke:P.ink,"stroke-width":2.5,"stroke-linecap":"round"},svg);
+    const w=2/n;
+    for(let i=0;i<n;i++){
+      const x=1+i*w,h=2*(x+w);
+      el("rect",{x:plot.sx(x)+1,y:plot.sy(h),width:Math.max(plot.sx(x+w)-plot.sx(x)-2,2),height:plot.sy(0)-plot.sy(h),rx:Math.min(6,(plot.sx(x+w)-plot.sx(x))/2.5),fill:P.blueSoft,stroke:P.blue,"stroke-width":1,"stroke-opacity":0.35},svg);
+    }
+    el("path",{d:curvePath(x=>2*x,1,3.02,plot,60),stroke:P.coral,"stroke-width":4.5,"stroke-linecap":"round",fill:"none"},svg);
+    txt(svg,plot.sx(1),plot.sy(0)+26,"1pm",{"font-size":14});
+    txt(svg,plot.sx(3),plot.sy(0)+26,"3pm",{"font-size":14});
+    txt(svg,plot.sx(0.92),plot.sy(7.2)+14,"L/h",{"font-size":13,"text-anchor":"start"});
+    const kr=knobR(svg);
+    const f=(n-1)/(maxN-1),kx=plot.sx(1+2*f),ky=plot.sy(2*(1+2*f));
+    const hit=el("circle",{cx:kx,cy:ky,r:hitR(svg,kr),fill:"transparent",style:"cursor:grab"},svg);
+    const knob=el("circle",{cx:kx,cy:ky,r:kr,fill:P.coral,stroke:P.bg,"stroke-width":5,class:(done||n>1)?"":"cue",style:"cursor:grab;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))"},svg);
+    const grab=el("rect",{x:0,y:0,width:W,height:H-40,fill:"transparent",style:"cursor:grab"},svg);
+    function setFromPx(px){
+      const fr=Math.min(Math.max((px-plot.sx(1))/(plot.sx(3)-plot.sx(1)),0),1);
+      n=Math.min(maxN,Math.max(1,Math.round(1+fr*(maxN-1))));
+      draw();
+    }
+    const settle=()=>{ if(n>=1+0.9*(maxN-1)){ n=maxN; draw(); } };
+    drag(svg,knob,setFromPx,{end:settle});
+    drag(svg,hit,setFromPx,{end:settle});
+    drag(svg,grab,setFromPx,{end:settle});
+    sliderize(svg,knob,()=>n,v=>{n=Math.min(maxN,Math.max(1,Math.round(v)));draw();},1,maxN,2,"slice count");
+    read.textContent=n+(n===1?" slice":" slices")+" \u00b7 about "+sum(n).toFixed(2)+" L";
+    if(!done&&sum(n)<=8.12){
+      done=true;
+      cap.textContent="Each thin slice is almost steady, so rate \u00d7 time works on each one. The slices settle on 8 litres.";
+      next.classList.remove("hidden");
+    }else if(!done&&n>10){
+      cap.textContent="Thinner. The strips hug the flow.";
+    }
+  }
+  REDRAW[2]=draw; draw();
+  RESET[2]=()=>{n=1;done=false;cap.textContent="One flat rate won\u2019t do now. The coral knob slices the afternoon thinner.";next.classList.add("hidden");draw();};
+  window.__set2=v=>{n=v;draw();};
+})();
+
+/* ---------- screen 3: the meter ---------- */
+(function(){
+  const svg=$("s3"),read=$("s3read"),cap=$("s3cap"),next=$("s3next");
+  const W=400,H=600;
+  const top=mkPlot(svg,0.8,3.25,0,7.2,W,270,44,26,20,16);
+  const bot=mkPlot(svg,0.8,3.25,0,9.6,W,H,44,34,310,16);
+  let xm=1.6,done=false;
+  function draw(){
+    svg.innerHTML="";
+    /* top: the flow, water piling up from 1pm to the marker */
+    el("path",{d:"M"+top.sx(1)+","+top.sy(0)+" L"+top.sx(3.2)+","+top.sy(0),stroke:P.ink,"stroke-width":2.5,"stroke-linecap":"round"},svg);
+    if(xm>1.001){
+      const cnt=Math.max(1,Math.round(24*(xm-1)/2)),w=(xm-1)/cnt;
+      for(let i=0;i<cnt;i++){
+        const x=1+i*w,h=2*Math.min(x+w,xm);
+        el("rect",{x:top.sx(x)+1,y:top.sy(h),width:Math.max(top.sx(x+w)-top.sx(x)-2,2),height:top.sy(0)-top.sy(h),rx:3,fill:P.blueSoft,stroke:P.blue,"stroke-width":1,"stroke-opacity":0.3},svg);
+      }
+    }
+    el("path",{d:curvePath(x=>2*x,1,3.02,top,60),stroke:P.coral,"stroke-width":4.5,"stroke-linecap":"round",fill:"none"},svg);
+    txt(svg,top.sx(1),top.sy(0)+22,"1pm",{"font-size":13});
+    txt(svg,top.sx(3),top.sy(0)+22,"3pm",{"font-size":13});
+    /* bottom: the meter, water so far */
+    el("path",{d:"M"+bot.sx(1)+","+bot.sy(0)+" L"+bot.sx(3.2)+","+bot.sy(0),stroke:P.ink,"stroke-width":2.5,"stroke-linecap":"round"},svg);
+    el("path",{d:curvePath(x=>x*x-1,1,3.02,bot,60),stroke:P.muted,"stroke-width":3.5,"stroke-dasharray":"0.5 11","stroke-linecap":"round",fill:"none",opacity:0.85},svg);
+    if(xm>1.001){
+      el("path",{d:curvePath(x=>x*x-1,1,xm,bot,Math.max(2,Math.round((xm-1)*40))),stroke:P.blue,"stroke-width":4.5,"stroke-linecap":"round",fill:"none"},svg);
+    }
+    txt(svg,bot.sx(1),bot.sy(0)+24,"1pm",{"font-size":13});
+    txt(svg,bot.sx(3),bot.sy(0)+24,"3pm",{"font-size":13});
+    txt(svg,bot.sx(1)-16,bot.sy(9.2),"water so far",{"font-size":13,"text-anchor":"start"});
+    if(done){
+      const dx=bot.sx(3),dy=bot.sy(8);
+      el("circle",{cx:dx,cy:dy,r:7,fill:P.gold,stroke:P.bg,"stroke-width":3},svg);
+      txt(svg,dx-2,dy-16,"8 L at 3pm",{"font-size":14,fill:P.ink,"font-weight":"700"});
+      txt(svg,bot.sx(1)+36,bot.sy(0)+18,"0 at 1pm",{"font-size":13,"text-anchor":"start"});
+    }
+    /* marker */
+    const kr=knobR(svg);
+    const mx=top.sx(Math.max(xm,1.02)),my=top.sy(2*Math.max(xm,1.02));
+    const mhit=el("circle",{cx:mx,cy:my,r:hitR(svg,kr),fill:"transparent",style:"cursor:grab"},svg);
+    const marker=el("circle",{cx:mx,cy:my,r:kr,fill:P.coral,stroke:P.bg,"stroke-width":5,class:(done||xm>1.05)?"":"cue",style:"cursor:grab;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))"},svg);
+    const grab=el("rect",{x:0,y:0,width:W,height:280,fill:"transparent",style:"cursor:grab"},svg);
+    function setFromPx(px){
+      xm=Math.min(Math.max(1+(px-top.sx(1))/(top.sx(3)-top.sx(1))*2,1),3);
+      draw();
+    }
+    const settle=()=>{ if(xm>=2.9){ xm=3; draw(); } };
+    drag(svg,marker,setFromPx,{end:settle});
+    drag(svg,mhit,setFromPx,{end:settle});
+    drag(svg,grab,setFromPx,{end:settle});
+    sliderize(svg,marker,()=>xm,v=>{xm=Math.min(3,Math.max(1,v));draw();},1,3,0.05,"marker hour");
+    read.textContent="Meter reads "+(xm*xm-1).toFixed(2)+" L";
+    if(!done&&xm>=2.98){
+      done=true;
+      read.textContent="Meter reads 8 L";
+      cap.textContent="No slice counting: end reading minus start reading, 8 \u2212 0 = 8 L. A meter like this is a running total.";
+      next.classList.remove("hidden");
+    }else if(!done&&xm>1.4){
+      cap.textContent="The meter climbs as the water piles up.";
+    }
+  }
+  REDRAW[3]=draw; draw();
+  RESET[3]=()=>{xm=1.6;done=false;cap.textContent="A meter reads the water so far. The marker walks the hours.";next.classList.add("hidden");draw();};
+  window.__set3=v=>{xm=v;draw();};
+})();
+
+/* ---------- screen 4: which meter fits ---------- */
+(function(){
+  const svg=$("s4"),read=$("s4read"),cap=$("s4cap"),next=$("s4next");
+  const W=400,H=600;
+  const top=mkPlot(svg,0.8,3.25,0,7.2,W,270,44,26,20,16);
+  const bot=mkPlot(svg,0.8,3.25,0,10.4,W,H,44,34,310,16);
+  const cands=[
+    {f:x=>2*x, df:x=>2, label:"2x", dflabel:"2"},
+    {f:x=>x*x, df:x=>2*x, label:"x\u00b2", dflabel:"2x", ok:true},
+    {f:x=>x*x*x, df:x=>3*x*x, label:"x\u00b3", dflabel:"3x\u00b2"},
+  ];
+  let idx=0,done=false,touched=false;
+  function draw(){
+    svg.innerHTML="";
+    const c=cands[idx];
+    el("path",{d:"M"+top.sx(1)+","+top.sy(0)+" L"+top.sx(3.2)+","+top.sy(0),stroke:P.ink,"stroke-width":2.5,"stroke-linecap":"round"},svg);
+    if(c.ok){
+      el("path",{d:curvePath(x=>2*x,1,3.02,top,60),stroke:P.gold,"stroke-width":9,"stroke-linecap":"round",fill:"none",opacity:0.45},svg);
+    }
+    el("path",{d:curvePath(x=>2*x,1,3.02,top,60),stroke:P.coral,"stroke-width":4,"stroke-dasharray":"10 7","stroke-linecap":"round",fill:"none"},svg);
+    el("path",{d:curvePath(c.df,1,Math.min(3.02,2.4),top,60),stroke:P.blue,"stroke-width":4.5,"stroke-linecap":"round",fill:"none"},svg);
+    txt(svg,top.sx(1),top.sy(0)+22,"1pm",{"font-size":13});
+    txt(svg,top.sx(3),top.sy(0)+22,"3pm",{"font-size":13});
+    txt(svg,landOn()?top.sx(2.86):top.sx(2.62),landOn()?top.sy(3.4):top.sy(6.55),"tap",{"font-size":13,fill:P.coralText,"text-anchor":"middle","font-weight":"700"});
+    const xe=(idx===2)?Math.sqrt(7.0/3):2.4;
+    if(landOn()){
+      const twoX=(idx===2)?155:8;
+      txt(svg,twoX,top.sy(6.7),"meter\u2019s",{"font-size":13,fill:P.blueText,"text-anchor":"start","font-weight":"700"});
+      txt(svg,twoX,top.sy(5.15),"steepness",{"font-size":13,fill:P.blueText,"text-anchor":"start","font-weight":"700"});
+    }else{
+      txt(svg,top.sx(1.55),top.sy(0.95),"meter\u2019s steepness",{"font-size":13,fill:P.blueText,"text-anchor":"middle","font-weight":"700"});
+    }
+    /* bottom: the candidate meter */
+    el("path",{d:"M"+bot.sx(1)+","+bot.sy(0)+" L"+bot.sx(3.2)+","+bot.sy(0),stroke:P.ink,"stroke-width":2.5,"stroke-linecap":"round"},svg);
+    if(c.ok){
+      [1,2].forEach(g=>{
+        el("path",{d:curvePath(x=>x*x+g,1,3.02,bot,50),stroke:P.blue,"stroke-width":3,fill:"none",opacity:0.3,"stroke-linecap":"round"},svg);
+      });
+    }
+    el("path",{d:curvePath(c.f,1,(idx===2?2.18:3.02),bot,60),stroke:P.blue,"stroke-width":5,"stroke-linecap":"round",fill:"none"},svg);
+    txt(svg,bot.sx(1),bot.sy(0)+24,"1pm",{"font-size":13});
+    txt(svg,bot.sx(3),bot.sy(0)+24,"3pm",{"font-size":13});
+    if(landOn()){
+      txt(svg,46,435,"meter reading",{"font-size":13,"text-anchor":"middle",transform:"rotate(-90 46 435)"});
+    }else{
+      txt(svg,bot.sx(1)-16,bot.sy(9.35),"meter reading",{"font-size":13,"text-anchor":"start"});
+    }
+    if(c.ok){
+      const p1x=bot.sx(1),p1y=bot.sy(1),p3x=bot.sx(3),p3y=bot.sy(9);
+      el("circle",{cx:p1x,cy:p1y,r:7,fill:P.gold,stroke:P.bg,"stroke-width":3},svg);
+      el("circle",{cx:p3x,cy:p3y,r:7,fill:P.gold,stroke:P.bg,"stroke-width":3},svg);
+      txt(svg,p1x+16,p1y+5,"reads 1",{"font-size":14,fill:P.ink,"font-weight":"700","text-anchor":"start"});
+      txt(svg,p3x-16,p3y+2,"reads 9",{"font-size":14,fill:P.ink,"font-weight":"700","text-anchor":"end"});
+    }
+    /* carousel drag */
+    const grab=el("rect",{x:0,y:0,width:W,height:H,fill:"transparent",style:"cursor:grab"},svg);
+    function setFromPx(px){
+      const i=Math.min(2,Math.max(0,Math.floor(px/W*3)));
+      touched=true;
+      if(i!==idx){ idx=i; draw(); }
+    }
+    drag(svg,svg,setFromPx);
+    read.textContent="meter "+c.label+" \u00b7 steepness "+c.dflabel;
+    if(c.ok){
+      done=true;
+      cap.textContent="Its steepness is exactly the tap, at every hour. This running total is F = x\u00b2, so the water is end minus start. Any starting level cancels.";
+      next.classList.remove("hidden");
+      read.textContent="9 \u2212 1 = 8 L";
+    }else if(touched&&idx===0){
+      cap.textContent="Too flat. By 3pm the tap runs at 6, but this meter\u2019s steepness never leaves 2.";
+    }else if(touched){
+      cap.textContent="Too steep. It outruns the tap long before 3pm.";
+    }
+  }
+  REDRAW[4]=draw; draw();
+  RESET[4]=()=>{idx=0;done=false;touched=false;cap.textContent="Three meters, three steepnesses. A sideways pull swaps them.";next.classList.add("hidden");draw();};
+  window.__set4=i=>{idx=Math.min(2,Math.max(0,i|0));draw();};
+})();
+
+/* ---------- screen 5: your turn ---------- */
+(function(){
+  const svg=$("s5"),read=$("s5read"),cap=$("s5cap"),art=$("s5artWrap"),row=$("answerRow"),dial=$("answerDial"),check=$("s5check"),next=$("s5next");
+  const W=400,H=440;
+  const top=mkPlot(svg,0.85,2.25,0,13.8,W,196,40,22,14,14);
+  const bot=mkPlot(svg,0.85,2.25,0,9.6,W,H,40,26,226,14);
+  const cands=[
+    {f:x=>x*x, df:x=>2*x, label:"x\u00b2", dflabel:"2x"},
+    {f:x=>x*x*x, df:x=>3*x*x, label:"x\u00b3", dflabel:"3x\u00b2", ok:true},
+    {f:x=>2*x*x*x, df:x=>6*x*x, label:"2x\u00b3", dflabel:"6x\u00b2"},
+  ];
+  let idx=0,fitted=false,solved=false,answer=0,touched=false;
+  const fmt=v=>(Math.round(v*2)/2).toString().replace(/\.5$/,"\u00bd");
+  function celebrate(){ art.classList.remove("lock"); void art.offsetWidth; art.classList.add("lock"); }
+  function draw(){
+    svg.innerHTML="";
+    const c=cands[idx];
+    el("path",{d:"M"+top.sx(1)+","+top.sy(0)+" L"+top.sx(2.2)+","+top.sy(0),stroke:P.ink,"stroke-width":2.5,"stroke-linecap":"round"},svg);
+    if(c.ok){
+      el("path",{d:curvePath(x=>3*x*x,1,2.02,top,60),stroke:P.gold,"stroke-width":8,"stroke-linecap":"round",fill:"none",opacity:0.45},svg);
+    }
+    el("path",{d:curvePath(x=>3*x*x,1,2.02,top,60),stroke:P.coral,"stroke-width":4,"stroke-dasharray":"10 7","stroke-linecap":"round",fill:"none"},svg);
+    el("path",{d:curvePath(c.df,1,(idx===2?1.52:2.02),top,60),stroke:P.blue,"stroke-width":4.5,"stroke-linecap":"round",fill:"none"},svg);
+    txt(svg,top.sx(1),top.sy(0)+20,"1pm",{"font-size":13});
+    txt(svg,top.sx(2),top.sy(0)+20,"2pm",{"font-size":13});
+    el("path",{d:"M"+bot.sx(1)+","+bot.sy(0)+" L"+bot.sx(2.2)+","+bot.sy(0),stroke:P.ink,"stroke-width":2.5,"stroke-linecap":"round"},svg);
+    el("path",{d:curvePath(c.f,1,(idx===2?1.7:2.02),bot,60),stroke:P.blue,"stroke-width":5,"stroke-linecap":"round",fill:"none"},svg);
+    txt(svg,bot.sx(1),bot.sy(0)+22,"1pm",{"font-size":13});
+    txt(svg,bot.sx(2),bot.sy(0)+22,"2pm",{"font-size":13});
+    if(c.ok){
+      const p1x=bot.sx(1),p1y=bot.sy(1),p2x=bot.sx(2),p2y=bot.sy(8);
+      el("circle",{cx:p1x,cy:p1y,r:7,fill:P.gold,stroke:P.bg,"stroke-width":3},svg);
+      el("circle",{cx:p2x,cy:p2y,r:7,fill:P.gold,stroke:P.bg,"stroke-width":3},svg);
+      txt(svg,p1x+16,p1y+5,"reads 1",{"font-size":14,fill:P.ink,"font-weight":"700","text-anchor":"start"});
+      txt(svg,p2x-16,p2y+2,"reads 8",{"font-size":14,fill:P.ink,"font-weight":"700","text-anchor":"end"});
+    }
+    const grab=el("rect",{x:0,y:0,width:W,height:H,fill:"transparent",style:"cursor:grab"},svg);
+    function setFromPx(px){
+      const i=Math.min(2,Math.max(0,Math.floor(px/W*3)));
+      touched=true;
+      if(i!==idx){ idx=i; draw(); }
+    }
+    drag(svg,svg,setFromPx);
+    if(c.ok&&!fitted){
+      fitted=true;
+      read.textContent="";
+      cap.textContent="It fits. Now the water: end minus start. The dial holds your answer.";
+      row.classList.remove("hidden");
+    }else if(!c.ok&&!fitted){
+      read.textContent="meter "+c.label+" \u00b7 steepness "+c.dflabel;
+      if(touched) cap.textContent=idx===0?"Too flat for this tap.":"Too steep. It outruns the tap.";
+    }
+  }
+  /* the answer dial */
+  let dStart=0,dVal=0;
+  dial.addEventListener("pointerdown",ev=>{
+    dStart=ev.clientY; dVal=answer;
+    dial.setPointerCapture(ev.pointerId);
+  });
+  dial.addEventListener("pointermove",ev=>{
+    if(!dial.hasPointerCapture(ev.pointerId))return;
+    answer=Math.min(14,Math.max(0,Math.round((dVal+(dStart-ev.clientY)/9)*2)/2));
+    dial.textContent=fmt(answer)+" L";
+  });
+  dial.addEventListener("keydown",ev=>{
+    let d=0;
+    if(ev.key==="ArrowUp"||ev.key==="ArrowRight")d=0.5;
+    else if(ev.key==="ArrowDown"||ev.key==="ArrowLeft")d=-0.5;
+    else return;
+    ev.preventDefault();
+    answer=Math.min(14,Math.max(0,answer+d));
+    dial.textContent=fmt(answer)+" L";
+  });
+  check.addEventListener("click",()=>{
+    if(solved)return;
+    if(answer===7){
+      solved=true;
+      dial.classList.remove("wrong");
+      dial.classList.add("right");
+      read.textContent="F(2) \u2212 F(1) = 8 \u2212 1 = 7 L";
+      cap.textContent="You measured the flow.";
+      next.classList.remove("hidden");
+      celebrate();
+    }else{
+      dial.classList.remove("wrong"); void dial.offsetWidth; dial.classList.add("wrong");
+      cap.textContent="The meter reads 8 at 2pm and 1 at 1pm. End minus start?";
+      setTimeout(()=>dial.classList.remove("wrong"),900);
+    }
+  });
+  REDRAW[5]=draw; draw();
+  RESET[5]=()=>{idx=0;fitted=false;solved=false;answer=0;touched=false;dial.textContent="0 L";dial.classList.remove("right","wrong");row.classList.add("hidden");next.classList.add("hidden");cap.textContent="First, fit a meter. A sideways pull swaps them.";read.textContent="";draw();};
+  window.__set5m=i=>{idx=Math.min(2,Math.max(0,i|0));draw();};
+  window.__set5a=v=>{answer=v;dial.textContent=fmt(v)+" L";};
+})();
+
+/* ---------- screen 6: the name ---------- */
+(function(){
+  const svg=$("s6"),art=$("s6artWrap"),replay=$("s6replay"),again=$("s6again");
+  function draw(){
+    svg.innerHTML="";
+    const plot=mkPlot(svg,0.8,3.25,0,7.2,400,300,40,30,20,14);
+    const g=el("g",{class:"strips"},svg);
+    const n=12,w=2/n;
+    for(let i=0;i<n;i++){
+      const x=1+i*w,h=2*(x+w);
+      el("rect",{x:plot.sx(x)+1,y:plot.sy(h),width:Math.max(plot.sx(x+w)-plot.sx(x)-2,2),height:plot.sy(0)-plot.sy(h),rx:4,fill:P.blueSoft,stroke:P.blue,"stroke-width":1,"stroke-opacity":0.35},g);
+    }
+    el("path",{d:curvePath(x=>2*x,1,3.02,plot,60),stroke:P.coral,"stroke-width":4,"stroke-linecap":"round",fill:"none"},g);
+    el("path",{d:"M"+plot.sx(1)+","+plot.sy(0)+" L"+plot.sx(3.2)+","+plot.sy(0),stroke:P.ink,"stroke-width":2.5,"stroke-linecap":"round"},g);
+    const t=el("text",{x:200,y:168,"text-anchor":"middle","font-size":150,"font-family":"Georgia, 'Times New Roman', serif",fill:P.gold,class:"intg"},svg);
+    t.textContent="\u222b";
+    svg.classList.remove("fused");
+    clearTimeout(svg.__fuseT);
+    svg.__fuseT=setTimeout(()=>svg.classList.add("fused"),550);
+  }
+  replay.addEventListener("click",draw);
+  again.addEventListener("click",()=>{ RESET.forEach(f=>{if(f)f();}); go(0); });
+  REDRAW[6]=draw; draw();
+  RESET[6]=()=>{draw();};
+})();
+
+/* test hooks: #s=1&s1r=3 / #s=2&s2n=40 / #s=3&s3x=3 / #s=4&s4m=1 / #s=5&s5m=1&s5a=7 / &theme=dark */
+(function(){
+  const h=new URLSearchParams(location.hash.slice(1));
+  if(h.has("theme"))applyTheme(h.get("theme"),false);
+  if(h.has("s1r")&&window.__set1)__set1(+h.get("s1r"));
+  if(h.has("s2n")&&window.__set2)__set2(+h.get("s2n"));
+  if(h.has("s3x")&&window.__set3)__set3(+h.get("s3x"));
+  if(h.has("s4m")&&window.__set4)__set4(+h.get("s4m"));
+  if(h.has("s5m")&&window.__set5m)__set5m(+h.get("s5m"));
+  if(h.has("s5a")&&window.__set5a)__set5a(+h.get("s5a"));
+  if(h.has("s"))show(+h.get("s"));
+})();
+</script>
+</body>
+</html>

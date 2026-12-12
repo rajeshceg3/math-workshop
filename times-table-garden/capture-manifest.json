@@ -1,0 +1,61 @@
+{
+ "source_url": "https://times-table-garden.pages.dev/",
+ "final_url": "https://times-table-garden.pages.dev/",
+ "origin": "https://times-table-garden.pages.dev",
+ "captured_at": "2026-12-12T10:41:53.697Z",
+ "nav_error": null,
+ "dom_title": "Times-Table Garden",
+ "dom_html_sha256": "8ec83671d7165eb75966b5800a2f1850cfa660c28723a187fab9d91285cfe012",
+ "dom_html_bytes": 4077,
+ "text_len": 103,
+ "canvas": 0,
+ "doc_status": 200,
+ "page_errors": [],
+ "console_errors": [],
+ "files": [
+  {
+   "path": "app.js",
+   "url": "https://times-table-garden.pages.dev/app.js",
+   "status": 200,
+   "mime": "application/javascript",
+   "type": "Script",
+   "size": 11200,
+   "sha256": "399b93c5ba94f139a379301953787dd592a7861fbb662379ebe25189b89e536d",
+   "error": null
+  },
+  {
+   "path": "index.html",
+   "url": "https://times-table-garden.pages.dev/",
+   "status": 200,
+   "mime": "text/html",
+   "type": "Document",
+   "size": 3199,
+   "sha256": "6d16b9646ce0c3b2e6d02a0e6158c02e6700935920b576d41314b10c8a5100cf",
+   "error": null
+  },
+  {
+   "path": "kit.js",
+   "url": "https://times-table-garden.pages.dev/kit.js",
+   "status": 200,
+   "mime": "application/javascript",
+   "type": "Script",
+   "size": 5252,
+   "sha256": "c77602ae2e17724705e652966805f51639cb355bdc0b57466a58ab18aaf0d09c",
+   "error": null
+  },
+  {
+   "path": "styles.css",
+   "url": "https://times-table-garden.pages.dev/styles.css",
+   "status": 200,
+   "mime": "text/css",
+   "type": "Stylesheet",
+   "size": 10177,
+   "sha256": "aa19ba3cd23953684f2a947a1abe88d897b631057e0efa921fbcb2303a9ab78c",
+   "error": null
+  }
+ ],
+ "external": [],
+ "failures": [],
+ "filed_at": "2026-12-12",
+ "filed_into": "math-workshop/times-table-garden"
+}

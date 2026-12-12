@@ -1,0 +1,41 @@
+{
+ "source_url": "https://integral-calculus.pages.dev/",
+ "final_url": "https://integral-calculus.pages.dev/",
+ "origin": "https://integral-calculus.pages.dev",
+ "captured_at": "2026-12-12T10:38:17.754Z",
+ "nav_error": null,
+ "dom_title": "Integral Calculus",
+ "dom_html_sha256": "5cd92d5a69159ac34b848e95d32f3c86bf076f3d8a8e156ba68ead4d586ac80c",
+ "dom_html_bytes": 411226,
+ "text_len": 441,
+ "canvas": 0,
+ "doc_status": 200,
+ "page_errors": [],
+ "console_errors": [],
+ "files": [
+  {
+   "path": "favicon.ico",
+   "url": "https://integral-calculus.pages.dev/favicon.ico",
+   "status": 200,
+   "mime": "text/html",
+   "type": "Other",
+   "size": 408757,
+   "sha256": "2c2af10d3c079c3b975774e789e9143fc6c78e8f03b8a70a40a1433ffe13d5fc",
+   "error": null
+  },
+  {
+   "path": "index.html",
+   "url": "https://integral-calculus.pages.dev/",
+   "status": 200,
+   "mime": "text/html",
+   "type": "Document",
+   "size": 408757,
+   "sha256": "2c2af10d3c079c3b975774e789e9143fc6c78e8f03b8a70a40a1433ffe13d5fc",
+   "error": null
+  }
+ ],
+ "external": [],
+ "failures": [],
+ "filed_at": "2026-12-12",
+ "filed_into": "math-workshop/integral-calculus"
+}

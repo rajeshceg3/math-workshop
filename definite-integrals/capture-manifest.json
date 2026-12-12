@@ -1,0 +1,41 @@
+{
+ "source_url": "https://definite-integrals.pages.dev/",
+ "final_url": "https://definite-integrals.pages.dev/",
+ "origin": "https://definite-integrals.pages.dev",
+ "captured_at": "2026-12-12T10:32:45.779Z",
+ "nav_error": null,
+ "dom_title": "Definite Integrals",
+ "dom_html_sha256": "cf1a07d891ffbd7e3d8315026c06ef4103ed15cba1204c885aac9383666c5d5e",
+ "dom_html_bytes": 71229,
+ "text_len": 83,
+ "canvas": 0,
+ "doc_status": 200,
+ "page_errors": [],
+ "console_errors": [],
+ "files": [
+  {
+   "path": "favicon.ico",
+   "url": "https://definite-integrals.pages.dev/favicon.ico",
+   "status": 200,
+   "mime": "text/html",
+   "type": "Other",
+   "size": 49295,
+   "sha256": "2196c012ddf789d26e274ec1eb6039ffa58d38d091159ac53b1145b66d352458",
+   "error": null
+  },
+  {
+   "path": "index.html",
+   "url": "https://definite-integrals.pages.dev/",
+   "status": 200,
+   "mime": "text/html",
+   "type": "Document",
+   "size": 49295,
+   "sha256": "2196c012ddf789d26e274ec1eb6039ffa58d38d091159ac53b1145b66d352458",
+   "error": null
+  }
+ ],
+ "external": [],
+ "failures": [],
+ "filed_at": "2026-12-12",
+ "filed_into": "math-workshop/definite-integrals"
+}
